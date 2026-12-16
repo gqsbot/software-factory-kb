@@ -94,3 +94,10 @@ Append-only log of all operations.
 - Compiled into 11 articles. The Kubernetes factory (case studies, reference architecture, security, playbook) now cites @piotr_minkowski's posts instead of the research dump. New material: Lauren Tan's seven layers and Giorgio Piatti's lint-vs-doc result (agent readiness), Anthropic's 7x merges with fewer reverts (human attention, vendor), /eval-builder (verification, vendor), Budi's 150K-line cut and context ablation (entropy, outer loop), World Canvas (case studies).
 - CONTRADICTION flagged in what-is-a-software-factory: Lauren Tan's X post calls the term "a meaningless weasel word"; on the stream four days later she says she didn't.
 - Fixed an older misquote in factory-reference-architecture (Kiro: "keeps churning"). All 74 quotations added today match their sources verbatim.
+
+- **2026-12-16T23:03:16.255Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/ericzakariasson/status/2132605256504955043 → raw/ericzakariasson-2132605256504955043.md (108 replies)
+- **2026-12-16T23:03:17.650Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=50903585 → raw/news-ycombinator-com-item-50903585.md
+- **2026-12-16T23:03:18.488Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/hexudong08/status/2133020291752235089 → raw/hexudong08-2133020291752235089.md (28 replies)
+- **2026-12-16T23:03:19.318Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/hexudong08/status/2132838435173843139 → raw/hexudong08-2132838435173843139.md (4 replies)
+- **2026-12-16T23:03:20.093Z** — Ingested tweet via x_api_v2_text: https://x.com/pauldix/status/2132961835397664934 → raw/pauldix-2132961835397664934.md (4 replies)
+- **2026-12-16T23:03:20.100Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
