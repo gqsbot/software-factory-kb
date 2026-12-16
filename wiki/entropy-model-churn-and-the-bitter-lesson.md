@@ -21,9 +21,10 @@ sources:
   - raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md
   - raw/github-com-clickhouse-loom-issue-3498.md
   - raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md
-source_count: 18
+  - raw/budivoogt-2131128360344473939.md
+source_count: 19
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # Entropy, Model Churn and the Bitter Lesson
@@ -59,6 +60,8 @@ The same argument is used against factories as products. In "Why doesn't Anthrop
 Practitioners also feel churn in their own setups. Asked whether "the model is eating the harness", Florian Buetow agreed: he started as "a big fan of guardrails", found they "became just a blocker" for frontier models and loosened the leash, yet expects hard guardrails to stay for cheaper open-weight models and cost reduction. He also argues a factory helps against churn, since a skill set that works today is beaten "three months later", and a factory that logs everything can rerun old work under a new workflow for a direct comparison [Source: raw/youtube-tnokpn0xs8c.md]. Snowflake's Vivek Raghunathan deliberately builds "the shady thing" that works 30% of the time, expecting models to reach 100% within three to six months, and says a company's mission "cannot be to chase your tail on which model is out" [Source: raw/youtube-dx9WXeDSg7I.md]. A speaker in the JetBrains interview notes engineers default to one model for everything because "everything is just moving so fast" [Source: raw/youtube-hk0wDHSJ8nA.md].
 
 > CONTRADICTION: The bitter-lesson camp (Yegge, Stryker, tptacek, myk9001) says scaffolding is temporary and models will absorb it. The architecture camp says some of it cannot be absorbed: latentsea argues "there are parts of the car that are inedible to the model" (CI/CD, control structures) [Source: raw/news-ycombinator-com-item-50859956.md], and Osmani says the maintainability safety net "has to live outside the model, because the model won't supply it" [Source: raw/addyosmani-com-blog-software-factories.md]. The sources roughly agree on a split: scaffolding that compensates for a model's weakness is disposable; scaffolding that records your intent, constraints and verification is not.
+
+Instruction files rot the same way. Budi (@budivoogt) reports "Cut 150K lines of code today" after taking up @poteto's view that "there's little point in keeping unstructured text in a codebase". He had kept that text so older models could "track progress and plans across long-horizon sessions with many compactions", and "New models don't need this" [Source: raw/budivoogt-2131128360344473939.md]. His audit prompt deletes dead plans and archives ("git history is the archive") and prose that restates code, converts anything enforceable into a type, lint or CI test before deleting the prose, and shrinks the root instruction file "into a thin router". In replies he says Anthropic and OpenAI models "have a tendency not to want to delete code", so the prompt has to be explicit. The 150K figure is his own; asked about token spend, he named only the model [Source: raw/budivoogt-2131128360344473939.md].
 
 ## Harness-independent project state
 
@@ -97,6 +100,7 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 - [raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md](../raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md): atrophy of the knowledge needed to debug failures.
 - [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md): demand for keeping human understanding of agent code.
 - [raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md](../raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md): r/ClaudeAI advice on agent-independent project state (no primary file).
+- [raw/budivoogt-2131128360344473939.md](../raw/budivoogt-2131128360344473939.md): cutting 150K lines of agent text; audit prompt (X post)
 
 ## Related
 

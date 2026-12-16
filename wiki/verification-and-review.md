@@ -29,9 +29,10 @@ sources:
   - raw/agentrail-co-software-factory.md
   - raw/github-com-clickhouse-loom-issue-3498.md
   - raw/kiro-dev-blog-software-factory-human-attention.md
-source_count: 26
+  - raw/ClaudeDevs-2132635379463537078.md
+source_count: 27
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # Verification and Review
@@ -104,6 +105,8 @@ Stanford's CodeX objects that satisfaction is judged by AI, that "Existing legal
 
 One consultant runs designs past five reviewer agents (Attacker, Integrator, Night Shift, Compliance Officer, Client's Voice) who read separately and in parallel; a sixth chairs, checks that every checklist question was answered, and returns go, go after fixes, or redesign, while the human settles disagreements [Source: raw/reddit-com-r-ai-agents-comments-1yfx397-before-i-build-an-ai-system-for.md]. Commenters proposed testing the board on an old design with a known incident, making each reviewer cite the line behind a conclusion, and adding a standing dissenter, and warned that a merged verdict can launder a real disagreement [Source: raw/reddit-com-r-ai-agents-comments-1yfx397-before-i-build-an-ai-system-for.md]. In the chief-of-staff setup, a reviewer "whose job is to say no" rejected a working fix with 227 of 227 tests green because it would bill customers for a sick day as 8 hours of work [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md].
 
+Grading a reviewer on known past failures, which the commenters above proposed for the board, now ships as a tool for code review. Anthropic (a vendor, about its own product) says /eval-builder in Claude Code "finds PRs that introduced a bug you later fixed and builds a test set", runs /code-review on them and shows "which bugs it caught and which it missed"; the stated use is to test the reviewer "on your own code before you roll it out to your team" [Source: raw/ClaudeDevs-2132635379463537078.md]. The reviewer is graded on bugs that actually reached the repo.
+
 ## Comprehension debt: what review is still for
 
 Osmani defines comprehension debt as "the widening gap between how much code exists and how much any human still understands"; a dark factory "takes it on as fast as it can, with the tests green the whole way" [Source: raw/addyosmani-com-blog-software-factories.md]. His test for running a loop lights-out: the check must be cheap, frequent and hard to fake (green-or-red oracles, type gates, property tests, a review agent with a real rubric), and the loop short, since by Dex Horthy's rule of thumb agents hold up for three to ten steps and lose the thread past twenty [Source: raw/addyosmani-com-blog-software-factories.md]. In ClickHouse Loom's survey, 86 people asked for help keeping their understanding of agent-written code; holtkam2: the bottleneck is "how fast humans can construct their understanding" [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Qodo's summary metric: "Measure the factory by what it stops, not by what it ships" [Source: raw/qodo-ai-blog-software-factory-checklist.md].
@@ -136,6 +139,7 @@ Osmani defines comprehension debt as "the widening gap between how much code exi
 - [raw/agentrail-co-software-factory.md](../raw/agentrail-co-software-factory.md) — offline verifier container, separation-of-duties rules (product README)
 - [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md) — HN-derived demand for evidence and for keeping human understanding
 - [raw/kiro-dev-blog-software-factory-human-attention.md](../raw/kiro-dev-blog-software-factory-human-attention.md) — verifiable output page; human review kept on main (vendor engineering blog)
+- [raw/ClaudeDevs-2132635379463537078.md](../raw/ClaudeDevs-2132635379463537078.md) — /eval-builder: grading code review on past bug-fix PRs (vendor X post)
 
 ## Related
 

@@ -25,9 +25,10 @@ sources:
   - raw/youtube-hk0wDHSJ8nA.md
   - raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
-source_count: 22
+  - raw/poteto-2130046873268334977.md
+source_count: 23
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # What Is a Software Factory?
@@ -59,7 +60,9 @@ Addy Osmani traces the phrase to Bob Bemer's 1968 paper "The economics of progra
 
 **Product definitions.** Warp describes "open, flexible infrastructure for building your own software factory": configured agents called workers, a foreman that coordinates them, and blueprints that define stages and where people decide [Source: raw/docs-warp-dev-platform-software-factory.md]. Mastra's founders say "For us Factory is a configurable agentic kanban board that's @-taggable in Slack" [Source: raw/news-ycombinator-com-item-50548660.md].
 
-**Ambiguous label.** Lauren Tan denies calling the term a weasel word but says it is "so broad that you can really contort it to mean anything," creating an air of mystery about whether you must buy one. It "makes it sound fancier than it really is"; a factory is automation, and automating a low-trust loop only yields a thousand bad pull requests (PRs) to review. "The software factory is a byproduct for improving the thing that you're creating" [Source: raw/youtube-7_kbBlaCQ9k.md]. A summary of her talk says she prefers the image of a Michelin kitchen, where a person stays responsible for what reaches the table [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. Hacker News critics call it "the current flavor of the month" and "harness work" [Source: raw/news-ycombinator-com-item-50859956.md]; under the Mastra launch one wrote "We used to call this software development" [Source: raw/news-ycombinator-com-item-50548660.md].
+**Ambiguous label.** In an X post on 2026-12-07 Lauren Tan called the term "so semantically diffused to become a meaningless weasel word" and hoped it "dies off soon"; the best "factories", she wrote, "are the ones you build and design yourself with your own code" [Source: raw/poteto-2130046873268334977.md]. On a stream four days later she said "I didn't call it a weasel word" and that "in hindsight that was a bit too harsh of a term", but that it is "so broad that you can really contort it to mean anything," creating an air of mystery about whether you must buy one. It "makes it sound fancier than it really is"; a factory is automation, and automating a low-trust loop only yields a thousand bad pull requests (PRs) to review. "The software factory is a byproduct for improving the thing that you're creating" [Source: raw/youtube-7_kbBlaCQ9k.md]. A summary of her talk says she prefers the image of a Michelin kitchen, where a person stays responsible for what reaches the table [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. Hacker News critics call it "the current flavor of the month" and "harness work" [Source: raw/news-ycombinator-com-item-50859956.md]; under the Mastra launch one wrote "We used to call this software development" [Source: raw/news-ycombinator-com-item-50548660.md].
+
+> CONTRADICTION: Lauren Tan's X post (2026-12-07) calls "software factory" "a meaningless weasel word" [Source: raw/poteto-2130046873268334977.md]; on the 2026-12-11 stream she says "I didn't call it a weasel word" [Source: raw/youtube-7_kbBlaCQ9k.md]. The post is the written record; the stream reads as a walk-back of the phrase, not of the view that the term is too vague.
 
 ### What the definitions share and where they split
 
@@ -151,6 +154,7 @@ Evidence for the second meaning is thin in this corpus. Say which one you mean.
 - [raw/youtube-hk0wDHSJ8nA.md](../raw/youtube-hk0wDHSJ8nA.md): JetBrains CEO on vibe-coded factories and the hard platform parts
 - [raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md](../raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md): virtual intern to virtual department ladder
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): Warp inner and outer loop quote; "AI Employee Factory" and voice-agent items
+- [raw/poteto-2130046873268334977.md](../raw/poteto-2130046873268334977.md): Lauren Tan's post calling the term a weasel word, and her seven layers (X post)
 
 ## Related
 

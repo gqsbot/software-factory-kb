@@ -25,9 +25,11 @@ sources:
   - raw/drawsolve-com-blog-building-with-ai.md
   - raw/youtube-tnokpn0xs8c.md
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
-source_count: 22
+  - raw/poteto-2130046873268334977.md
+  - raw/giorgiopiatti-2130941488796193062.md
+source_count: 24
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # Agent Readiness: Preparing the Codebase
@@ -61,6 +63,20 @@ Osmani lists the unglamorous architecture that becomes "a cheap and hard-to-fake
 The 1,430-PR developer's rule: "Every time a model slipped on an invariant twice, I deleted the reminder from prompts and wrote a test or schema check instead" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. A commenter on that thread put the reason bluntly: a line in AGENTS.md "does not catch a delay that comes back as 0... the glossary never runs" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. AccuMate: "A rule in a document is a hope. A rule in a test is a check"; when a new rule breaks existing code, current offenders go on a frozen exception list and a companion test fails on any entry that no longer breaks the rule, so the list "can only shrink" [Source: raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md]. Tan's first reaction to tech debt is a lint rule, to "Stop the bleeding first" and let agents clean up later; in the livestream she adds that deterministic checks cost no tokens and cannot be forgotten the way a rule or skill can [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md] [Source: raw/youtube-7_kbBlaCQ9k.md].
 
 Qodo's checklist (vendor) asks which three review comments a team repeats every week and why they are not rules yet; a commenter warns that an agent can turn a test green through a dependency the architecture forbids, so boundaries belong in CI and the rest is "prompt hope." The catch: "An agent cannot respect a boundary nobody wrote down," and most boundaries live in a few senior engineers' heads [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Ahmed Hassan adds a discipline for the rules that remain prose: each of his 47 rules carries a "Prevents" line naming the incident behind it, because "A rule without its story gets argued away" [Source: raw/dev-to-ahmedhassan-eng-who-checks-the-ai-software-factory-293i.md].
+
+Lauren Tan's list of techniques, posted as a substitute for the word "factory", is the fullest version of this idea in the KB. Most of them "push agent judgment into determinism", which she says makes results more predictable and saves tokens "as your codebase governs itself", without locking you into a vendor's products [Source: raw/poteto-2130046873268334977.md]. Her seven layers:
+
+1. **Codebase shape:** type systems that make illegal states unrepresentable, deep modules with clear boundaries, codemods that edit the syntax tree, and deleting dead code and legacy APIs "so agents can't copy the wrong pattern".
+2. **Static analysis:** type checking, custom lint rules, architecture and import-boundary checks, dead-code detection.
+3. **Testing:** integration and end-to-end tests ("less unit tests"), snapshot and golden tests, property-based, model-based and differential testing, and mutation testing to check that the tests would catch a bug.
+4. **Formal methods:** TLA+, Lean or Coq, SMT solvers such as Z3, design by contract.
+5. **Runtime:** assertions and invariants, deterministic simulation testing, record and replay, tracing, feature flags, canary releases.
+6. **The feedback loop:** CI gates, hermetic builds, sandboxes, fast test loops and evals.
+7. **Agent judgment:** rules, skills, prompts and code review "only for things no tool above can decide", and these "need to be eval-ed" [Source: raw/poteto-2130046873268334977.md].
+
+In replies she added statecharts and state machines to the list, and said her team has started writing TLA+ and Lean specs for parts of its code: they are "still difficult to keep them in sync with the actual code" but have helped find and fix distributed-system bugs [Source: raw/poteto-2130046873268334977.md].
+
+A small test points the same way. Giorgio Piatti reports that with a verbose testing doc, "6 of 6 trials skipped unit tests"; with "8 lint rules + 6 ci checks instead, all 3 models ... scored higher" (Gemini 4 Neon, Grok 4.7 and Opus 5.5): "a longer testing doc meant fewer tests". It is one post with no published method, so treat it as an anecdote [Source: raw/giorgiopiatti-2130941488796193062.md].
 
 ## Tests and a runnable app
 
@@ -119,6 +135,8 @@ Large legacy repositories are the hard case. Böckeler doubts retrofitting a har
 - [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md) — scaffolding made obsolete by new models
 - [raw/youtube-tnokpn0xs8c.md](../raw/youtube-tnokpn0xs8c.md) — guardrails as blockers (transcript)
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md) — research dump: X summary of Tan's readiness checklist
+- [raw/poteto-2130046873268334977.md](../raw/poteto-2130046873268334977.md) — Lauren Tan's seven layers of checks (X post)
+- [raw/giorgiopiatti-2130941488796193062.md](../raw/giorgiopiatti-2130941488796193062.md) — verbose testing doc vs lint rules and CI checks (X post)
 
 ## Related
 

@@ -12,7 +12,6 @@ sources:
   - raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md
   - raw/news-ycombinator-com-item-50645541.md
   - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
-  - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
   - raw/tej-as-blog-ai-software-factories-were-a-mistake.md
   - raw/kiro-dev-blog-software-factory-human-attention.md
   - raw/qodo-ai-blog-software-factory-checklist.md
@@ -25,9 +24,10 @@ sources:
   - raw/youtube-SRhXgeNluIk.md
   - raw/addyosmani-com-blog-software-factories.md
   - raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md
+  - raw/piotr_minkowski-2125346335046119426.md
 source_count: 22
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # Getting Started Playbook: Building Your First Software Factory
@@ -60,7 +60,7 @@ Build a single agent loop for the chosen work type and put verification outside 
 
 ## Step 3: Add a queue, a coordinator and a WIP limit
 
-Only now add parallelism. @piotr_minkowski's factory shows the minimal shape: a scheduled job scans requirement issues, a planning agent breaks them down and sets dependencies, at most three issues run at a time, and coding agents write implementation plans before coding [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]. Isolate every agent: the 1,070-run coordinator's worst failures came from shared state (shared temp file names, a cleanup that deleted another agent's live folder), fixed by giving each agent its own checkout, run folder and data folder [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Keep the WIP limit honest: Tejas Kumar's retrospective on his factory starts with "70 tickets 'In Progress' at the same time" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md], and the 1,070-run coordinator's rule is "Merge first, then start new work" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Default to one primary agent with short-lived subagents; practitioners who split work across peer agents report fragile handoffs and token-burning loops [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md].
+Only now add parallelism. @piotr_minkowski's factory shows the minimal shape: a scheduled job scans requirement issues, a planning agent breaks them down and sets dependencies, at most three issues run at a time, and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. Isolate every agent: the 1,070-run coordinator's worst failures came from shared state (shared temp file names, a cleanup that deleted another agent's live folder), fixed by giving each agent its own checkout, run folder and data folder [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Keep the WIP limit honest: Tejas Kumar's retrospective on his factory starts with "70 tickets 'In Progress' at the same time" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md], and the 1,070-run coordinator's rule is "Merge first, then start new work" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Default to one primary agent with short-lived subagents; practitioners who split work across peer agents report fragile handoffs and token-burning loops [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md].
 
 - **Build:** a work queue (issues or a task board), a planner, a WIP cap, per-agent worktrees or sandboxes, role prompts kept in files.
 - **Signal:** merges keep pace with new work; nothing sits "in progress" that no one can explain.
@@ -130,7 +130,6 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md](../raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md) — audit findings turned into AGENTS.md rules
 - [raw/news-ycombinator-com-item-50645541.md](../raw/news-ycombinator-com-item-50645541.md) — fresh-context review; fleet skepticism
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md) — isolation, reports as claims, merge before new work
-- [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md) — @piotr_minkowski's planner and WIP limit (X post text)
 - [raw/tej-as-blog-ai-software-factories-were-a-mistake.md](../raw/tej-as-blog-ai-software-factories-were-a-mistake.md) — 70 tickets in progress
 - [raw/kiro-dev-blog-software-factory-human-attention.md](../raw/kiro-dev-blog-software-factory-human-attention.md) — attention as the limit; over-escalation
 - [raw/qodo-ai-blog-software-factory-checklist.md](../raw/qodo-ai-blog-software-factory-checklist.md) — revert test for human sign-off (vendor)
@@ -143,6 +142,7 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md) — garbage mountain and rebuilds
 - [raw/addyosmani-com-blog-software-factories.md](../raw/addyosmani-com-blog-software-factories.md) — comprehension debt
 - [raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md](../raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md) — fragile peer-agent splits
+- [raw/piotr_minkowski-2125346335046119426.md](../raw/piotr_minkowski-2125346335046119426.md) — @piotr_minkowski's planner and WIP limit (X post)
 
 ## Related
 

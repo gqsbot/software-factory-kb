@@ -15,7 +15,6 @@ compiled_to:
   - wiki/economics-org-change-and-the-human-role.md
   - wiki/factory-reference-architecture.md
   - wiki/factory-security-and-governance.md
-  - wiki/getting-started-playbook.md
   - wiki/human-attention-and-approval-gates.md
   - wiki/multi-agent-coordination-failure-modes.md
   - wiki/outer-loop-improving-the-factory.md

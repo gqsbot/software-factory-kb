@@ -29,9 +29,10 @@ sources:
   - raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md
   - raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
-source_count: 26
+  - raw/ClaudeDevs-2130803209757458886.md
+source_count: 27
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # Human Attention and Approval Gates
@@ -63,6 +64,8 @@ His design for safe auto-approval has six parts: a review signal with severity a
 Qodo (vendor) sets the review tier by blast radius and offers a test for anything off its never-touch list: "if a PR revert does not undo it, a human signs off." A rubber stamp is fine when the system can show the blast radius is small; the failure is a rubber stamp on a high-blast-radius change [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Kiro first escalated whenever review rounds stopped converging and found the factory "stopping to ask too often"; it now settles choices "an ordinary change could undo", states the choice and alternative at the top of the PR, and escalates only hard-to-undo ones such as persisted data, public interfaces or security behavior [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Tejas Kumar reaches the same rule from failure, using Jeff Bezos's terms: his factory "treats a lot of two-way doors like one-way doors" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. Osmani frames it as a light switch per loop: all dark and you tear everything down months later, all lit and "no one can get reviews done in time" [Source: raw/addyosmani-com-blog-software-factories.md].
 
 Autonomy is widened by evidence, not assumed. Qodo's 30-day plan runs one class of change fully supervised and lowers its review tier only "When people have stopped changing the outcome" [Source: raw/qodo-ai-blog-software-factory-checklist.md]; one commenter keeps a human approval gate until a workflow reaches "100% unedited acceptance over a few weeks" [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]; Kiro runs an internal edge build where the factory may make mistakes while "nothing ships without a person's review" on main [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
+
+Anthropic reports the approach working at scale in its own engineering (a vendor describing its own process): "From June to October we merged 7x as many changes across Claude Code and our apps, while our revert rate fell by two thirds." Its write-up covers "how we decide which PRs still need a human review, and how we test that against a year of real incidents and reverts" [Source: raw/ClaudeDevs-2130803209757458886.md]. The write-up itself is linked from the post but is not in this KB, so the policy and the measurement behind "two thirds" are unchecked.
 
 ## Dim factories: checks that stop the line
 
@@ -122,6 +125,7 @@ Qodo proposes measuring "human attention per change, not PRs merged", using revi
 - [raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md](../raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md) — "Automate execution, not accountability"
 - [raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md](../raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md) — investor letter: Chief of Staff vision, human tasks as bottleneck (fund's forecast)
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md) — research dump: Ask HN poster who stopped reviewing but keeps big-picture decisions
+- [raw/ClaudeDevs-2130803209757458886.md](../raw/ClaudeDevs-2130803209757458886.md) — Anthropic's 7x merges with fewer reverts; review policy tested on a year of incidents (vendor X post)
 
 ## Related
 
@@ -141,3 +145,4 @@ Qodo proposes measuring "human attention per change, not PRs merged", using revi
 - Does a chief-of-staff approver agent reduce risk or just move the rubber stamp? The one public account is a forum post with no error rate beyond "once or twice a week".
 - Plan review vs tested-code review: which gives more assurance per minute of attention? Sources disagree and none measured it.
 - Is the mental-load problem transitional (better question queues, WIP limits) or inherent in a job made of only hard decisions?
+- Anthropic's write-up on which PRs skip human review (linked from its 7x-merges post) is not fetched. Which PRs skip review, and how does the incident and revert test work?

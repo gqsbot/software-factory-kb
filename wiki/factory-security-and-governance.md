@@ -21,9 +21,10 @@ sources:
   - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
   - raw/drawsolve-com-blog-building-with-ai.md
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
-source_count: 18
+  - raw/piotr_minkowski-2129880619702256030.md
+source_count: 19
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # Factory Security and Governance
@@ -50,7 +51,7 @@ Security discussions about software factories converge on one rule: the model's 
 
 ### 1. Sandbox the agent and keep credentials outside
 
-The agentrail Software Factory (open-source project README) states a "Rule of Two": no single component "handles untrusted input, holds write credentials, and mutates external state". Its sandboxes hold zero forge tokens, deploy keys or model API keys; egress is deny-by-default through scoped proxies; each run gets a throwaway home directory that never mounts `~/.claude` or `~/.codex`; agents push only to `factory/<run>/` branches; every commit is re-checked in an offline (`--network=none`) verifier container; and a red-team suite attacks the gates with a simulated compromised agent [Source: raw/agentrail-co-software-factory.md]. The cos-kit HPMA (highly persistent multi-agent) toolkit runs headless workers with permission prompts disabled, scoped instead by an isolated VM (virtual machine) and `zone.json` guardrails [Source: raw/elsehow-cos-kit.md]. Piotr Minkowski reports every agent in his Kubernetes factory runs "in an OpenShell sandbox with declarative policies" (X post known only from the research dump) [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]. Raghunathan says most enterprises heavily restrict and sandbox agents, while Silicon Valley is "a little more laissez-faire" [Source: raw/youtube-dx9WXeDSg7I.md].
+The agentrail Software Factory (open-source project README) states a "Rule of Two": no single component "handles untrusted input, holds write credentials, and mutates external state". Its sandboxes hold zero forge tokens, deploy keys or model API keys; egress is deny-by-default through scoped proxies; each run gets a throwaway home directory that never mounts `~/.claude` or `~/.codex`; agents push only to `factory/<run>/` branches; every commit is re-checked in an offline (`--network=none`) verifier container; and a red-team suite attacks the gates with a simulated compromised agent [Source: raw/agentrail-co-software-factory.md]. The cos-kit HPMA (highly persistent multi-agent) toolkit runs headless workers with permission prompts disabled, scoped instead by an isolated VM (virtual machine) and `zone.json` guardrails [Source: raw/elsehow-cos-kit.md]. Piotr Mińkowski reports every agent in his Kubernetes factory runs "in an OpenShell sandbox with declarative policies", one isolated sandbox pod per agent run [Source: raw/piotr_minkowski-2129880619702256030.md]. Raghunathan says most enterprises heavily restrict and sandbox agents, while Silicon Valley is "a little more laissez-faire" [Source: raw/youtube-dx9WXeDSg7I.md].
 
 ### 2. One identity and least privilege per agent
 
@@ -114,7 +115,8 @@ Stanford CodeX notes that StrongDM, which builds access-management software, run
 - [raw/news-ycombinator-com-item-50548660.md](../raw/news-ycombinator-com-item-50548660.md): agent identity choices in Mastra Factory.
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md): run-level commit trailers.
 - [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md): "the risk is in the loop" counterpoint.
-- [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): Minkowski's OpenShell sandboxes, auto-approve thread, SANS write-up (no primary files).
+- [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): auto-approve thread, SANS write-up (no primary files).
+- [raw/piotr_minkowski-2129880619702256030.md](../raw/piotr_minkowski-2129880619702256030.md): Mińkowski's OpenShell sandboxes (X post)
 
 ## Related
 

@@ -27,9 +27,13 @@ sources:
   - raw/github-com-clickhouse-loom-issue-3498.md
   - raw/news-ycombinator-com-item-50645541.md
   - raw/firecrawl-dev-blog-ai-software-factory.md
-source_count: 24
+  - raw/piotr_minkowski-2123697657936007565.md
+  - raw/piotr_minkowski-2125346335046119426.md
+  - raw/piotr_minkowski-2129880619702256030.md
+  - raw/TheCoderBtw-2125272904233525667.md
+source_count: 28
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # Case Studies and Implementations
@@ -79,7 +83,11 @@ His first version chased full autonomy (remote workflows, parallel agents, one g
 
 ### Kubernetes factory (@piotr_minkowski)
 
-Known only from X post text in the research dump (the posts were not fetched). An issue or PR review triggers a GitHub webhook to Tekton, which pulls context and starts an agent in a pipeline that calls a vLLM model in the same cluster. Later updates: a CronJob scans requirement issues, a planning agent splits them and defines dependencies, a maximum of 3 issues run at a time, coding agents plan before coding, every agent runs in an OpenShell sandbox with declarative policies on Kubernetes, and failed runs auto-retry [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md].
+Piotr Mińkowski describes the factory in three X posts and publishes the code (`piomin/ai-software-factory`, plus a showcase repo). Opening an issue or reviewing a PR fires a GitHub webhook at Tekton, which "pulls the context and starts an agent in a pipeline"; the agent talks to a vLLM model "in the same cluster" [Source: raw/piotr_minkowski-2123697657936007565.md]. Four days later he added intake and pacing: a CronJob scans requirements issues, a planning agent "breaks them down and defines deps", at most 3 issues run at a time, and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. By December every agent ran "in an OpenShell sandbox with declarative policies", one isolated sandbox pod per agent run (OpenShell plus the Kubernetes Agent Sandbox), and failed runs auto-retry [Source: raw/piotr_minkowski-2129880619702256030.md]. In the replies, one reader said a model in the cluster with "nothing going out except calls to GitHub" suits shops that won't send their code to a model API [Source: raw/piotr_minkowski-2123697657936007565.md], and another asked how conflicts are resolved when two of the three parallel tasks touch overlapping files [Source: raw/piotr_minkowski-2125346335046119426.md]. The posts show the design, not results: they give no throughput, merge or failure figures.
+
+### Factory-floor UI (@TheCoderBtw)
+
+A solo builder took up @poteto's line that "agent UIs of the future will look like Factorio" and built World Canvas v1 for a hackathon project: a live map across several repos instead of chat tabs, with each agent drawn as a flat machine that stays "gray at rest so color only appears for active agents, waits, and clashes", wired together by belts. He tested it with up to 34 machines in one repo. He first went 3D, "the worst decision I made", until an engineer from Factory (the company) pulled him back to 2D, and says poteto's /reframe skill finally got agents to understand the look he wanted [Source: raw/TheCoderBtw-2125272904233525667.md]. It is a first version of an interface, with no usage data.
 
 ### The 1,070-run coordinator (Reddit)
 
@@ -137,7 +145,7 @@ The Kiro agent team turns task-board items into released changes through schedul
 
 - **Humans become the bottleneck.** Yegge, Kumar, the 1,070-run coordinator and Snowflake all hit review or decision capacity before generation capacity [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md] [Source: raw/youtube-dx9WXeDSg7I.md].
 - **The reviewer must not be the author.** Orbi's second agent, the "Production VP," agentrail's offline verifier and StrongDM's hidden scenarios all separate checking from generating [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md] [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md] [Source: raw/agentrail-co-software-factory.md] [Source: raw/simonwillison-net-2026-feb-7-software-factory.md].
-- **Cap work in progress.** Max 3 issues (piotr_minkowski), WIP of 3 (Kumar), WIP=1 (canvas), merge before new work (1,070 runs) [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md] [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md].
+- **Cap work in progress.** Max 3 issues (piotr_minkowski), WIP of 3 (Kumar), WIP=1 (canvas), merge before new work (1,070 runs) [Source: raw/piotr_minkowski-2125346335046119426.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md] [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md].
 - **Done is a claim.** Three independent builders arrived at the same rule: trust the commit, the user or the reporter, not the agent's report [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md].
 - **Factories rot and get rebuilt.** Yegge every two months, Iusztin's abandoned first Squid [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
 
@@ -150,7 +158,7 @@ The Kiro agent team turns task-board items into released changes through schedul
 - [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md): Gas Town and Wheelhouse
 - [raw/tej-as-blog-ai-software-factories-were-a-mistake.md](../raw/tej-as-blog-ai-software-factories-were-a-mistake.md): Daiku postmortem
 - [raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md](../raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md): Squid; Factory.ai positioning
-- [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): piotr_minkowski's X posts; Matan Grinberg podcast excerpt
+- [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): Matan Grinberg podcast excerpt
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md): 1,070-run coordinator
 - [raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md](../raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md): Chief of Staff approver
 - [raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md](../raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md): Orbi test audit
@@ -169,6 +177,10 @@ The Kiro agent team turns task-board items into released changes through schedul
 - [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md): needs survey of 139 HN threads
 - [raw/news-ycombinator-com-item-50645541.md](../raw/news-ycombinator-com-item-50645541.md): reception of the GRIMM essay
 - [raw/firecrawl-dev-blog-ai-software-factory.md](../raw/firecrawl-dev-blog-ai-software-factory.md): secondhand Stripe, Spotify and Faire examples (vendor blog)
+- [raw/piotr_minkowski-2123697657936007565.md](../raw/piotr_minkowski-2123697657936007565.md): Kubernetes factory: webhook, Tekton, vLLM (X post)
+- [raw/piotr_minkowski-2125346335046119426.md](../raw/piotr_minkowski-2125346335046119426.md): Kubernetes factory: planner, max 3 issues (X post)
+- [raw/piotr_minkowski-2129880619702256030.md](../raw/piotr_minkowski-2129880619702256030.md): Kubernetes factory: OpenShell sandboxes, auto-retry (X post)
+- [raw/TheCoderBtw-2125272904233525667.md](../raw/TheCoderBtw-2125272904233525667.md): World Canvas factory-floor UI (X post)
 
 ## Related
 
@@ -187,7 +199,7 @@ The Kiro agent team turns task-board items into released changes through schedul
 - Nearly every number here is self-reported. Which cases have any external check (Mastra's PR counts are verifiable on GitHub; GRIMM, Snowflake and StrongDM spend figures are not)?
 - Yegge's figures come from auto-captions ("five billion a day of tokens," 22 accounts). Confirm against slides or a written source.
 - The Matan Grinberg material is a ~1,000-word caption excerpt plus chapter titles; the "70% AI-written" claim needs the full transcript.
-- piotr_minkowski's factory is known only from truncated X post text; fetch the posts when X access works.
+- piotr_minkowski's posts describe the design only. Does the public repo show the factory running, and how does the planner keep the three parallel issues off the same files?
 - The 1,070-run poster's 22k-star claim was challenged in comments; is the project attribution correct?
 - lispm's four phases all merged on the day the roadmap issue opened. Is this a working runtime or a retroactive write-up?
 - agentrail says its full live loop is untested end to end; has anyone run it in production?

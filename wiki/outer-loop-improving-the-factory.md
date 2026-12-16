@@ -24,9 +24,10 @@ sources:
   - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
   - raw/github-com-clickhouse-loom-issue-3498.md
   - raw/drawsolve-com-blog-building-with-ai.md
-source_count: 21
+  - raw/budivoogt-2131128360344473939.md
+source_count: 22
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-16
 ---
 
 # The Outer Loop: Improving the Factory
@@ -88,6 +89,8 @@ Böckeler expects shared "harness templates" of guides and sensors, but predicts
 
 A factory that logs everything can rerun old work under a new workflow. Buetow: "you can rerun everything in a software factory with a different workflow at any time", run two workflows in parallel on the same task, and let "opinionated ideas die quickly" [Source: raw/youtube-tnokpn0xs8c.md]. Warp Benchmarks "compare configurations on the same tasks" [Source: raw/docs-warp-dev-platform-software-factory.md]; the Beyond Coding host describes splitting factory workloads "similar to how I would do an A, B test" [Source: raw/youtube-hk0wDHSJ8nA.md]. Kiro gives the factory an internal edge build where it is allowed to make mistakes, so the team can see where it goes wrong before loosening review on main [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Canvas plans offline fixtures with negative controls for "evaluator failure, spec drift, stale evidence, budget exhaustion and repeated failure" [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md].
 
+The same discipline applies to the factory's own instructions. Budi's audit prompt ends in "a blinded context ablation": pre-register a prune rule, export clean snapshots that differ only in the instruction text (full, pruned, minimal), "Run 3 fresh isolated replicates per condition", grade with automated checks plus "a separate-family blinded judge", delete whatever fails the rule, and "turn recurring failure modes into tests or lints, never new prose" [Source: raw/budivoogt-2131128360344473939.md].
+
 ## What to measure
 
 Sources converge on measuring human attention and stopped failures rather than output volume.
@@ -138,6 +141,7 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md) — role prompts with traps, throughput is not progress
 - [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md) — check evidence per run, lesson review queue demand
 - [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md) — scaffolding made obsolete by new models
+- [raw/budivoogt-2131128360344473939.md](../raw/budivoogt-2131128360344473939.md) — blinded context ablation of instruction files (X post)
 
 ## Related
 

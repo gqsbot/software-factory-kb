@@ -76,3 +76,21 @@ Append-only log of all operations.
 - scripts/ingest.js synced to kb-skills branch fix/kb-ingest-hn-items-and-github-issues (548dbca): Hacker News items via the Algolia API, GitHub issues and PRs via the GitHub API, collision-safe file names. CLAUDE.md source-type notes updated to match.
 - **2026-12-15** — Added CONTRIBUTING.md and .gitattributes (LF endings) to prepare the repo for outside contributors.
 - **2026-12-16** — Prepared for publishing: CLAUDE.md no longer names local paths, links to the harness KB point at GitHub, and the history starts fresh as one commit under the noreply address. Published as github.com/newton20/software-factory-kb.
+
+- **2026-12-16T06:40:35.344Z** — Ingested tweet via x_api_v2_text: https://x.com/ClaudeDevs/status/2130803209757458886 → raw/ClaudeDevs-2130803209757458886.md (107 replies)
+- **2026-12-16T06:40:36.110Z** — Ingested tweet via x_api_v2_text: https://x.com/giorgiopiatti/status/2130941488796193062 → raw/giorgiopiatti-2130941488796193062.md (0 replies)
+- **2026-12-16T06:40:40.111Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/poteto/status/2130046873268334977 → raw/poteto-2130046873268334977.md (109 replies)
+- **2026-12-16T06:40:41.149Z** — Ingested tweet via x_api_v2_text: https://x.com/ClaudeDevs/status/2132635379463537078 → raw/ClaudeDevs-2132635379463537078.md (110 replies)
+- **2026-12-16T06:40:41.991Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/budivoogt/status/2131128360344473939 → raw/budivoogt-2131128360344473939.md (33 replies)
+- **2026-12-16T06:40:46.106Z** — Ingested tweet via x_api_v2_text: https://x.com/piotr_minkowski/status/2123697657936007565?s=20 → raw/piotr_minkowski-2123697657936007565.md (28 replies)
+- **2026-12-16T06:40:51.209Z** — Ingested tweet via x_api_v2_text: https://x.com/piotr_minkowski/status/2125346335046119426?s=20 → raw/piotr_minkowski-2125346335046119426.md (42 replies)
+- **2026-12-16T06:40:55.648Z** — Ingested tweet via x_api_v2_text: https://x.com/piotr_minkowski/status/2129880619702256030?s=20 → raw/piotr_minkowski-2129880619702256030.md (13 replies)
+- **2026-12-16T06:41:00.058Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/TheCoderBtw/status/2125272904233525667?s=20 → raw/TheCoderBtw-2125272904233525667.md (32 replies)
+- **2026-12-16T06:41:00.062Z** — Batch ingest complete: 9 fetched, 0 skipped, 0 failed from 9 URLs
+## 2026-12-16 | Scout PR #1 and the day-one X posts
+
+- Merged gqsbot's PR #1 (5 X posts) with --no-ff. Its figures matched the fetched posts: dates (Pacific), reply counts, Article status and every number quoted. Its "PRs that introduced bugs later fixed" wording for /eval-builder comes from ClaudeDevs's own reply.
+- Fetched 9 X posts through the X API with replies: the 5 from PR #1 and the 4 that failed on 2026-12-15 (3 by @piotr_minkowski, 1 by @TheCoderBtw). Those 4 failed because a template placeholder X_BEARER_TOKEN in the local .env shadowed the shared token, not because the token had expired; kb-skills PR #5 makes ingest.js ignore placeholders.
+- Compiled into 11 articles. The Kubernetes factory (case studies, reference architecture, security, playbook) now cites @piotr_minkowski's posts instead of the research dump. New material: Lauren Tan's seven layers and Giorgio Piatti's lint-vs-doc result (agent readiness), Anthropic's 7x merges with fewer reverts (human attention, vendor), /eval-builder (verification, vendor), Budi's 150K-line cut and context ablation (entropy, outer loop), World Canvas (case studies).
+- CONTRADICTION flagged in what-is-a-software-factory: Lauren Tan's X post calls the term "a meaningless weasel word"; on the stream four days later she says she didn't.
+- Fixed an older misquote in factory-reference-architecture (Kiro: "keeps churning"). All 74 quotations added today match their sources verbatim.

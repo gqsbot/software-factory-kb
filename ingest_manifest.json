@@ -133,24 +133,50 @@
     "fetched_at": "2026-12-16T04:57:04.478Z"
   },
   "https://x.com/piotr_minkowski/status/2123697657936007565?s=20": {
-    "status": "failed",
-    "error": "X API 401 Unauthorized (shared bearer token); no fallback key. Post text is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
-    "fetched_at": "2026-12-16T04:57:05.288Z"
+    "status": "fetched",
+    "file": "raw/piotr_minkowski-2123697657936007565.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://github.com/piomin/ai-software-factory"
+    ],
+    "fetched_at": "2026-12-16T06:40:46.106Z",
+    "replies_fetched": 28
   },
   "https://x.com/piotr_minkowski/status/2125346335046119426?s=20": {
-    "status": "failed",
-    "error": "X API 401 Unauthorized (shared bearer token); no fallback key. Post text is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
-    "fetched_at": "2026-12-16T04:57:05.912Z"
+    "status": "fetched",
+    "file": "raw/piotr_minkowski-2125346335046119426.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://github.com/piomin/ai-software-factory",
+      "https://github.com/piomin/ai-software-factory-showcase"
+    ],
+    "fetched_at": "2026-12-16T06:40:51.208Z",
+    "replies_fetched": 42
   },
   "https://x.com/piotr_minkowski/status/2129880619702256030?s=20": {
-    "status": "failed",
-    "error": "X API 401 Unauthorized (shared bearer token); no fallback key. Post text is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
-    "fetched_at": "2026-12-16T04:57:06.568Z"
+    "status": "fetched",
+    "file": "raw/piotr_minkowski-2129880619702256030.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://github.com/piomin/ai-software-factory-showcase",
+      "https://github.com/piomin/ai-software-factory"
+    ],
+    "fetched_at": "2026-12-16T06:40:55.648Z",
+    "replies_fetched": 13
   },
   "https://x.com/TheCoderBtw/status/2125272904233525667?s=20": {
-    "status": "failed",
-    "error": "X API 401 Unauthorized (shared bearer token); no fallback key. Post text is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
-    "fetched_at": "2026-12-16T04:57:07.280Z"
+    "status": "fetched",
+    "file": "raw/TheCoderBtw-2125272904233525667.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/poteto/status/2108716166210539824"
+    ],
+    "fetched_at": "2026-12-16T06:41:00.058Z",
+    "replies_fetched": 32
   },
   "https://drawsolve.com/blog/building-with-ai": {
     "status": "fetched",
@@ -382,5 +408,56 @@
     "type": "research_report",
     "source_method": "last30days_engine",
     "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://x.com/ClaudeDevs/status/2130803209757458886": {
+    "status": "fetched",
+    "file": "raw/ClaudeDevs-2130803209757458886.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+    ],
+    "fetched_at": "2026-12-16T06:40:35.343Z",
+    "replies_fetched": 107
+  },
+  "https://x.com/giorgiopiatti/status/2130941488796193062": {
+    "status": "fetched",
+    "file": "raw/giorgiopiatti-2130941488796193062.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://twitter.com/poteto/status/2128595523787431957"
+    ],
+    "fetched_at": "2026-12-16T06:40:36.110Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/poteto/status/2130046873268334977": {
+    "status": "fetched",
+    "file": "raw/poteto-2130046873268334977.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://www.youtube.com/watch?v=O_zcc6Xl12g"
+    ],
+    "fetched_at": "2026-12-16T06:40:40.111Z",
+    "replies_fetched": 109
+  },
+  "https://x.com/ClaudeDevs/status/2132635379463537078": {
+    "status": "fetched",
+    "file": "raw/ClaudeDevs-2132635379463537078.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [],
+    "fetched_at": "2026-12-16T06:40:41.149Z",
+    "replies_fetched": 110
+  },
+  "https://x.com/budivoogt/status/2131128360344473939": {
+    "status": "fetched",
+    "file": "raw/budivoogt-2131128360344473939.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-16T06:40:41.991Z",
+    "replies_fetched": 33
   }
 }
