@@ -1,0 +1,139 @@
+---
+title: "Agent Readiness: Preparing the Codebase"
+type: wiki
+tags: [agent-readiness, codebase, static-analysis, testing, agents-md, decision-log, architecture, maturity-model]
+sources:
+  - raw/youtube-LJawI1UspTw.md
+  - raw/youtube-EbZHAgYglbw.md
+  - raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md
+  - raw/youtube-7_kbBlaCQ9k.md
+  - raw/qodo-ai-blog-software-factory-checklist.md
+  - raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md
+  - raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md
+  - raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md
+  - raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md
+  - raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md
+  - raw/addyosmani-com-blog-software-factories.md
+  - raw/firecrawl-dev-blog-ai-software-factory.md
+  - raw/reddit-com-r-ai-agents-comments-1ykrhmf-agent-written-code-keeps-doing-.md
+  - raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md
+  - raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md
+  - raw/dev-to-ahmedhassan-eng-who-checks-the-ai-software-factory-293i.md
+  - raw/kiro-dev-blog-software-factory-human-attention.md
+  - raw/github-com-clickhouse-loom-issue-3498.md
+  - raw/github-com-lispmachinelab-lispm-issue-221.md
+  - raw/drawsolve-com-blog-building-with-ai.md
+  - raw/youtube-tnokpn0xs8c.md
+  - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
+source_count: 22
+status: draft
+last_compiled: 2026-12-15
+---
+
+# Agent Readiness: Preparing the Codebase
+
+Before a factory can run unattended, the repository has to be something agents can safely extend. The sources agree that the codebase is both the agent's memory and its strongest control: agents copy whatever patterns exist, obey enforced checks more reliably than prose rules, and need trustworthy tests and a runnable app to prove their work. "Agent readiness" therefore means navigable docs, tests that fail only for real reasons, rules turned into lint and architecture tests, one paved road per pattern, and a decision log that stops settled questions from being reopened; some teams now score it and run daily jobs to keep it from decaying.
+
+## Why readiness comes before the factory
+
+Linear CEO Karri Saarinen says a software factory is largely "also just your codebase": the right tests and the right environment in place, which he thinks "a lot of companies are missing" because their codebase is not set up to support agent work [Source: raw/youtube-EbZHAgYglbw.md]. Lauren Tan's argument is that throughput comes from trust, not from opening more agents: without it, 100 cloud agents produce "a pile of garbage pull requests, regressions, and bugs", and automation on a repository that has not been locked down "amplifies garbage PRs" [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. In her livestream she puts it as quality before throughput: do not automate a loop that produces slop [Source: raw/youtube-7_kbBlaCQ9k.md]. The App Vitals hosts, who sell a factory product, say plainly "don't just turn it on"; their first problem was PRs that looked right while the build went red on flaky, agent-written tests [Source: raw/youtube-LJawI1UspTw.md].
+
+Readiness work pays off measurably. Microsoft's dotnet/runtime team (as compiled by Firecrawl's vendor guide) moved agent success from 41.7% to a sustained 71% by adding a `.github/copilot-instructions.md` file and firewall configuration, "a bigger gain than any model upgrade in the same period" [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Birgitta Böckeler, reviewing OpenAI's harness write-up, notes that increasing trust "required constraining the solution space: specific architectural patterns, enforced boundaries, standardized structures", and that the team spent five months on the harness [Source: raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md].
+
+## The codebase is the agent's memory
+
+Tan treats the repository as memory: agents continue in the style of whatever they have read, so a small workaround "gets copied into a de facto standard within days or weeks." Her rule is "agents love shortcuts, so make the shortcut the correct path" [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. In the Dune framework her team built, the import graph makes it impossible for main-process code to land in the renderer, and comments are banned because agents were using them to paper over bugs; the practices behind it are to delete existing tech debt (agents will copy it), leave one paved road per pattern, and have someone act as "the gardener" who pinches off what creeps in [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md].
+
+Practitioners see the same copying. A team that lost about 300 units of inventory to agent-written read-modify-write code was told "agents copy whatever patterns already exist in the codebase", so the fix is structural: expose narrow write functions so "the agent reaches for the function that already exists", and give agents "the exact replacement shape, not just a warning" because "Agents follow patterns better than prohibitions" [Source: raw/reddit-com-r-ai-agents-comments-1ykrhmf-agent-written-code-keeps-doing-.md].
+
+Osmani lists the unglamorous architecture that becomes "a cheap and hard-to-fake safety net": good types and signatures, test seams, a layout where the next reader finds things, short call stacks, tight component boundaries, dependency injection [Source: raw/addyosmani-com-blog-software-factories.md]. A solo developer who kept a four-app monorepo maintainable past 1,430 merged PRs credits "boring" architecture with explicit contracts between apps, and daily immutable Parquet files that make agent debugging easier than mutable database state [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. A game developer makes the simulation deterministic (all gameplay randomness seeded) so "a failing test is a real failure and not 'flaky'", keeps one step function shared by game, tests and tools, and replaces hand-kept lists with one table a test checks [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md].
+
+## Turn rules into checks
+
+| Prose rule | Enforced version | Source |
+|---|---|---|
+| "Every route checks the caller" | 551 architecture tests; old offenders on a frozen list that can only shrink | [hybridtechie](../raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md) |
+| "Missing data is not zero" | Test fails when a dropped feed yields 0 instead of empty | [1,430-PR monorepo](../raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md) |
+| "Don't import main-process code into the renderer" | Import-graph boundary in the framework | [Tan](../raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md) |
+| "Keep files small" | Lint fails a file over 3,000 lines or a function over 300 | [game dev](../raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md) |
+| "No read-modify-write races" | Grep in CI plus a two-writer concurrency test per hot table | [read-then-write thread](../raw/reddit-com-r-ai-agents-comments-1ykrhmf-agent-written-code-keeps-doing-.md) |
+
+The 1,430-PR developer's rule: "Every time a model slipped on an invariant twice, I deleted the reminder from prompts and wrote a test or schema check instead" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. A commenter on that thread put the reason bluntly: a line in AGENTS.md "does not catch a delay that comes back as 0... the glossary never runs" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. AccuMate: "A rule in a document is a hope. A rule in a test is a check"; when a new rule breaks existing code, current offenders go on a frozen exception list and a companion test fails on any entry that no longer breaks the rule, so the list "can only shrink" [Source: raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md]. Tan's first reaction to tech debt is a lint rule, to "Stop the bleeding first" and let agents clean up later; in the livestream she adds that deterministic checks cost no tokens and cannot be forgotten the way a rule or skill can [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md] [Source: raw/youtube-7_kbBlaCQ9k.md].
+
+Qodo's checklist (vendor) asks which three review comments a team repeats every week and why they are not rules yet; a commenter warns that an agent can turn a test green through a dependency the architecture forbids, so boundaries belong in CI and the rest is "prompt hope." The catch: "An agent cannot respect a boundary nobody wrote down," and most boundaries live in a few senior engineers' heads [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Ahmed Hassan adds a discipline for the rules that remain prose: each of his 47 rules carries a "Prevents" line naming the incident behind it, because "A rule without its story gets argued away" [Source: raw/dev-to-ahmedhassan-eng-who-checks-the-ai-software-factory-293i.md].
+
+## Tests and a runnable app
+
+App Vitals calls test readiness the first big step: an agent researches the codebase, designs the ideal test layers from scratch (unit, integration, end-to-end, smoke), then reconciles with what exists and decides what to keep, drop and add. On an established repository the first plan can take "several hours of reviewing" (a proposed Maven-to-Gradle migration had to be refused), after which the job runs nightly to hold a 90% coverage bar [Source: raw/youtube-LJawI1UspTw.md]. Coverage alone can mislead: Orbi found 34% of its agent-written tests asserted implementation details, partly because its AGENTS.md stated a principle; it now lists forbidden test forms by name, which the agent "followed... far more literally than a principle" [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. See [Verification and Review](verification-and-review.md).
+
+Agents also need to run the product. Paul Iusztin's QA agent needs "one command that starts the whole stack reproducibly", feedback loops at several cost levels (lint, unit, integration, end-to-end), and he finds that "When the loop keeps failing, the root cause is almost always missing plumbing, not the agents" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. App Vitals added per-branch preview environments so a change can be checked before merge [Source: raw/youtube-LJawI1UspTw.md].
+
+## Context files: short maps, glossaries and decision logs
+
+The consensus is a short always-read file that points elsewhere. OpenAI's Codex team runs about a million lines with an AGENTS.md of roughly 100 lines that "serves primarily as a map" [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. App Vitals keeps each doc under 200 lines, links from CLAUDE.md to deeper docs and then to code ("progressive discovery"), and follows "if you can find it in the code, don't write it in the docs" [Source: raw/youtube-LJawI1UspTw.md]. The 1,430-PR monorepo keeps AGENTS.md at about 5.7 KB (commands, hard boundaries, scope recovery) and adds a GLOSSARY.md because agents "love inventing synonyms" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. The game developer's always-read file grew to about 40,000 tokens before he split decisions and lessons into an indexed folder; he also warns that "only you make rules", since an agent saving its own rules turns one choice into a sweeping preference [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md].
+
+Decision logs with rejections recur. The game developer calls the rejected-ideas list "the one that saves me the most time": without it, every new session proposes the auto-play button again [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md]. A commenter on the monorepo thread keeps "one record per decision" (decided, rejected and why, what next) because an agent re-reading an old spec "never learns that X was tried and dropped" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. Julien Avezou recommends AGENTS.md, a CONTEXT.md for product and domain, and Architectural Decision Records (ADRs), which he calls "retrievable engineering judgment", plus a check: ask the agent which domain owns a behavior, the entry points, the tests, and which files must stay untouched, and treat a weak answer as a repository problem [Source: raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md]. ClickHouse Loom's read of 139 Hacker News threads counted 122 people asking for specs and plans kept with the code and 48 for decisions that are "kept and not reopened" [Source: raw/github-com-clickhouse-loom-issue-3498.md].
+
+> CONTRADICTION: Where should plans live? ClickHouse Loom's largest theme (122 people) is specs committed with the code [Source: raw/github-com-clickhouse-loom-issue-3498.md], while the 1,430-PR developer moved roadmaps and handoffs out of git into Notion over MCP (Model Context Protocol) because "agents burned context reading stale docs and contradicted older decisions" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. Both agree stable rules and boundaries stay in the repository.
+
+## Readiness checklists and scores
+
+| Checklist | Items | Source type |
+|---|---|---|
+| App Vitals agent readiness levels | 1 "find its way" (docs); 2 builds and tests run locally; 3 "the floor" (agent opens PR, CI catches, agent fixes); 4 "fast and enforced" (merge blocked under 90% coverage or with a critical Common Vulnerabilities and Exposures (CVE) entry); 5 self-healing (agent fixes from production errors) | Vendor podcast [Source: raw/youtube-LJawI1UspTw.md] |
+| Tan's checklist (as summarized on X) | Deterministic code shape, static analysis, strong test coverage, formal methods, runtime verification | Research dump [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md] |
+| Qodo's factory questions | One class of change first; never-touch list enforced outside the model; context a senior reviewer would have; repeated review comments as rules; safe failure at 3am | Vendor blog [Source: raw/qodo-ai-blog-software-factory-checklist.md] |
+| Böckeler's "what's your harness today?" | Pre-commit hook contents, custom linters, architectural constraints, structural tests such as ArchUnit | Thoughtworks memo [Source: raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md] |
+
+App Vitals' score comes from seven daily jobs (docs, test readiness, an "entropy patrol" for cleanup, security, environment, error patrol and one more the captions garble); the jobs only create tasks, and a coding agent does the fixes through the normal pipeline. The hosts admit that days after adding the score "none of our repos are actually at level three yet" [Source: raw/youtube-LJawI1UspTw.md]. Formal methods remain aspirational: Tan says Lean and TLA+ are "still hard and still an open problem" and she has not used them [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. The lispm HPMA runtime shows readiness rules written as project invariants: under 1,000 lines per file, under 80 per function body, zero compiler warnings and a layer-boundary check that must pass [Source: raw/github-com-lispmachinelab-lispm-issue-221.md].
+
+## Keeping it ready
+
+Readiness decays without upkeep. OpenAI's harness includes "garbage collection" agents that periodically look for documentation drift and constraint violations [Source: raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md]; before automating that, the team spent every Friday "cleaning up 'AI slop'" [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Osmani cites Dex Horthy's nightly job that fixes exactly one anti-pattern and opens one small PR [Source: raw/addyosmani-com-blog-software-factories.md]; Saarinen's example is an automation that removes stale feature flags and tells the owner [Source: raw/youtube-EbZHAgYglbw.md]. AccuMate turns every escaped bug into a check placed as early as possible [Source: raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md].
+
+Large legacy repositories are the hard case. Böckeler doubts retrofitting a harness onto non-standardized code is always worthwhile, comparing it to running a static analyzer for the first time "and then drowning in alerts" [Source: raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md]; Kiro says a factory on a large existing repository "starts cold" and needs a durable representation of the codebase beyond skills and memory [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Firecrawl's data points the same way: agent PRs of 1 to 50 changed lines succeeded 76% to 80% of the time, performance work 54.5% [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
+
+> CONTRADICTION: Tan locks the repository down "to the point where it's almost impossible to write bad code" [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md], while Florian Buetow found harness guardrails "became just a blocker" and frontier models "work much better" on a looser leash [Source: raw/youtube-tnokpn0xs8c.md], and James Stryker saw new models make much of his carefully built 89-step pipeline obsolete within weeks [Source: raw/drawsolve-com-blog-building-with-ai.md]. The two may apply to different layers: constraints in the code shape versus scaffolding around the model.
+
+## Sources
+
+- [raw/youtube-LJawI1UspTw.md](../raw/youtube-LJawI1UspTw.md) — App Vitals agent readiness: test readiness, docs rules, five levels, daily jobs (vendor, transcript)
+- [raw/youtube-EbZHAgYglbw.md](../raw/youtube-EbZHAgYglbw.md) — Linear CEO: the factory is also the codebase; feature-flag cleanup (transcript)
+- [raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md](../raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md) — codebase as memory, Dune, lint first, verification skill structure
+- [raw/youtube-7_kbBlaCQ9k.md](../raw/youtube-7_kbBlaCQ9k.md) — Tan livestream: quality before throughput, determinism is token-efficient (transcript)
+- [raw/qodo-ai-blog-software-factory-checklist.md](../raw/qodo-ai-blog-software-factory-checklist.md) — repeated comments as rules, boundaries in CI, "prompt hope" (vendor)
+- [raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md](../raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md) — 551 architecture tests, frozen exception ratchet
+- [raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md](../raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md) — AI-ready repository practices, ADRs, navigation check
+- [raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md](../raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md) — 1,430-PR monorepo: tiny AGENTS.md, glossary, invariants as tests, decision records (forum)
+- [raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md](../raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md) — game dev guide: rejected-ideas log, determinism, lint limits (forum)
+- [raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md](../raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md) — constraining the solution space, garbage collection, legacy retrofit doubts
+- [raw/addyosmani-com-blog-software-factories.md](../raw/addyosmani-com-blog-software-factories.md) — ordinary architecture as safety net, nightly anti-pattern job
+- [raw/firecrawl-dev-blog-ai-software-factory.md](../raw/firecrawl-dev-blog-ai-software-factory.md) — dotnet/runtime 41.7% to 71%, 100-line AGENTS.md, change-size success rates (vendor guide)
+- [raw/reddit-com-r-ai-agents-comments-1ykrhmf-agent-written-code-keeps-doing-.md](../raw/reddit-com-r-ai-agents-comments-1ykrhmf-agent-written-code-keeps-doing-.md) — agents copy existing patterns; make the unsafe shape hard to write (forum)
+- [raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md](../raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md) — concrete AGENTS.md lists beat principles (forum)
+- [raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md](../raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md) — one-command stack, layered feedback loops, missing plumbing
+- [raw/dev-to-ahmedhassan-eng-who-checks-the-ai-software-factory-293i.md](../raw/dev-to-ahmedhassan-eng-who-checks-the-ai-software-factory-293i.md) — rules that name what they prevent
+- [raw/kiro-dev-blog-software-factory-human-attention.md](../raw/kiro-dev-blog-software-factory-human-attention.md) — factories start cold on large repositories (vendor engineering blog)
+- [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md) — HN demand for specs with code and decisions not reopened
+- [raw/github-com-lispmachinelab-lispm-issue-221.md](../raw/github-com-lispmachinelab-lispm-issue-221.md) — size and boundary invariants in an HPMA runtime
+- [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md) — scaffolding made obsolete by new models
+- [raw/youtube-tnokpn0xs8c.md](../raw/youtube-tnokpn0xs8c.md) — guardrails as blockers (transcript)
+- [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md) — research dump: X summary of Tan's readiness checklist
+
+## Related
+
+- [Getting Started Playbook: Building Your First Software Factory](getting-started-playbook.md) — readiness as Step 1 of a build plan
+- [Verification and Review](verification-and-review.md) — the checks a ready codebase makes cheap and hard to fake
+- [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — turning corrections into deterministic checks over time
+- [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — codebase rot, garbage collection and scaffolding that new models obsolete
+- [Factory Reference Architecture](factory-reference-architecture.md) — where the codebase, tests and preview environments plug into the line
+- [What Is a Software Factory?](what-is-a-software-factory.md) — "factories are just automations" and the codebase-as-factory view
+- [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — read-then-write races and shared state that readiness rules guard against
+
+## Open Questions
+
+- No source measures readiness against outcomes beyond Microsoft's instructions-file result; App Vitals' levels are new and its own repositories had not reached level 3.
+- How much lock-down is right? Tan's narrow paved roads vs Buetow's looser leash may depend on model generation and on whether the constraint is in code or in the harness.
+- Formal methods (Lean, TLA+) are named in readiness checklists but no source here reports using them with agents.
+- Is retrofitting worth it on large legacy codebases, or do factories mainly pay off on code built for them (Böckeler's "two future worlds")?
+- Where should specs and decision records live (git, issues, Notion over MCP) so agents actually read them without drowning in stale context?

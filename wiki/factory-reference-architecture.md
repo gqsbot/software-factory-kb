@@ -1,0 +1,206 @@
+---
+title: "Factory Reference Architecture"
+type: wiki
+tags: [software-factory, architecture, orchestration, isolation, event-log, merge-queue, observability]
+sources:
+  - raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md
+  - raw/docs-warp-dev-platform-software-factory.md
+  - raw/firecrawl-dev-blog-ai-software-factory.md
+  - raw/agentrail-co-software-factory.md
+  - raw/mastra-ai-template-factory.md
+  - raw/news-ycombinator-com-item-50548660.md
+  - raw/github-com-clickhouse-loom-issue-3498.md
+  - raw/github-com-svg153-canvas-software-factory-issue-470.md
+  - raw/youtube-SRhXgeNluIk.md
+  - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
+  - raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md
+  - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
+  - raw/youtube-tnokpn0xs8c.md
+  - raw/kiro-dev-blog-software-factory-human-attention.md
+  - raw/tej-as-blog-ai-software-factories-were-a-mistake.md
+  - raw/addyosmani-com-blog-software-factories.md
+  - raw/elsehow-cos-kit.md
+  - raw/simonwillison-net-2026-feb-7-software-factory.md
+  - raw/youtube-EbZHAgYglbw.md
+  - raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md
+  - raw/news-ycombinator-com-item-50645541.md
+  - raw/github-com-lispmachinelab-lispm-issue-221.md
+source_count: 22
+status: draft
+last_compiled: 2026-12-15
+---
+
+# Factory Reference Architecture
+
+Published software factories differ in vocabulary but converge on the same skeleton: work enters from a queue, a coordinator plans and assigns it under a work-in-progress (WIP) limit, stage-specialized agents run in isolated workspaces, deterministic gates and independent reviewers check the result, a merge gate binds a human (or policy) decision to the exact change, and everything is recorded in a durable log that feeds observability and the outer improvement loop. Addy Osmani's compact version is "many harnessed loops running at once, fed by a queue of work and drained through a review gate into production" [Source: raw/addyosmani-com-blog-software-factories.md]. Firecrawl's survey (a vendor blog) puts it as "five stages with a gate at each one", in which "the coding agent is the cheapest piece" [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
+
+## Component diagram
+
+```text
+ TRIGGERS                       HUMANS: set intent, answer questions,
+ issues, Slack/Linear/Jira,     approve plans and exact commits
+ alerts, webhooks, cron scans,        |                  ^
+ PR comments, app feedback            v                  |
+        |                    +--------------------------------+
+        v                    | APPROVAL INBOX / QUESTION QUEUE|
+ +---------------+           | status board, "what needs me?" |
+ | INTAKE+TRIAGE |           +--------------------------------+
+ | filter, dedup,|                    ^            |
+ | size, route   |                    | escalate   | answers
+ +---------------+                    |            v
+        |            +---------------------------------------------+
+        +----------->| COORDINATOR (foreman / planner / chief of    |
+                     | staff): plan, decompose, assign, relay       |
+                     | questions, watch for stalls, enforce WIP cap |
+                     +---------------------------------------------+
+                        |  read/write                 | dispatch
+                        v                             v
+          +-----------------------+   +-------------------------------+
+          | WORK REPRESENTATION   |<->| STAGE WORKERS (role prompts   |
+          | board, beads, task    |   | kept in files): triage, plan, |
+          | DAG; claims + leases  |   | implement, QA, review,        |
+          +-----------------------+   | release, monitor              |
+                                      +-------------------------------+
+                                                  | runs inside
+                                                  v
+                                 +-------------------------------------+
+                                 | ISOLATION: worktree / container /   |
+                                 | devbox / cloud sandbox; no write    |
+                                 | creds, scoped egress and tools      |
+                                 +-------------------------------------+
+                                                  | proposed change
+                                                  v
+  fail: retry, bounded;  +---------------------------------------------+
+  then escalate to a  <--| VERIFICATION GATES: lint, tests, scope      |
+  human (inbox above)    | judge, fresh-context reviewer               |
+                         +---------------------------------------------+
+                                                  | pass
+                                                  v
+                         +---------------------------------------------+
+                         | MERGE QUEUE / EFFECTOR: exact-SHA approval, |
+                         | CI, branch protection, post-merge watch     |
+                         +---------------------------------------------+
+                                                  |
+                                                  v
+                           RELEASE --> MONITOR --> new work items (to INTAKE)
+
+ ===========================================================================
+ DURABLE STATE: append-only event log / ledger (source of truth);
+   AGENTS.md, briefs, goals as small disposable orientation caches
+ CONTEXT LAYER: wiki, code index, decisions (ADRs), skills, team policy
+ OBSERVABILITY: traces, metrics, spend, stuck-run flags ---> OUTER LOOP
+```
+
+## Triggers and intake
+
+Work arrives from trackers, chat and machines rather than from a person typing prompts. Warp connects Slack, Teams, GitHub, GitLab, Azure DevOps, Linear and Jira, returns results to the thread where work began, and adds webhooks and scheduled automations [Source: raw/docs-warp-dev-platform-software-factory.md]. @piotr_minkowski's Kubernetes factory starts when "a GitHub webhook hits Tekton", which pulls context and starts an agent in a pipeline, and a CronJob scans requirement issues [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md] (X posts, text known only from the research dump). Lauren Tan describes routines that subscribe to a Slack thread or a Sentry alert and start work [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]; Linear's CEO routes feedback from inside his own apps into Linear triage, which starts the agent with the app's context [Source: raw/youtube-EbZHAgYglbw.md].
+
+Intake is also a filter. Sentry's Seer scores issues for actionability before investigating, a minimal filter is an `agent-ready` label plus a query, and a dedup gate should treat "no coverage" as unknown, not as clear [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Production signals close the loop: in Paul Iusztin's eight-stage line, monitoring and incident response feed triage "as fresh input on what to build next" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md], and Kiro's Monitor and Discover steps put follow-ups on the board next to human-filed items [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
+
+## Coordinator and planner
+
+Nearly every system has one long-lived coordinating role. Warp's foreman sends requests to workers, relays questions and answers, and continues the same worker conversations for follow-ups [Source: raw/docs-warp-dev-platform-software-factory.md]. Grimm, the hedge fund system patio11 describes, takes a "short text message to the manager process" to add a worker [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md]. The 1,070-run Reddit setup used "one coordinating agent session handing work to subagents" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]; Tejas's factory had an agent called pm running a Linear board [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]; Yegge and cos-kit use an agentic chief of staff [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/elsehow-cos-kit.md]. One HN practitioner describes the orchestrator decomposing batches into a task hierarchy, writing specs and plans, "spinning up lanes", catching worker mistakes and coordinating collisions [Source: raw/news-ycombinator-com-item-50645541.md].
+
+Planning is treated as the highest-leverage stage. Iusztin calls it "the most important stage", run in read-only mode, human-driven, and on the strongest model, because a strong plan "makes cheap executors actually cheap" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. Piotr's planning agent breaks issues down and defines dependencies, and coding agents write implementation plans before coding [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]. Plan approval is usually an explicit gate: Warp's plan-review gate waits for an answer [Source: raw/docs-warp-dev-platform-software-factory.md], AgentRail runs a risk-gated plan review for medium and high risk [Source: raw/agentrail-co-software-factory.md], and Mastra separates accepting work, approving the plan and merging the PR into three independent approvals [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
+
+## Work representation and WIP limits
+
+The factory needs a structure that agents can read and update at agent speed. Options in the sources: a kanban board (Mastra calls its factory "a configurable agentic kanban board that's @-taggable in Slack" [Source: raw/news-ycombinator-com-item-50548660.md]), Yegge's beads, "an agent speed task tracker that turns into a knowledge graph" [Source: raw/youtube-SRhXgeNluIk.md], a task DAG (Canvas keeps "deterministic execution, signed contracts, DAG or WIP=1" as fixed [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md]; lispm uses a lease-backed task DAG [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]), and task inboxes whose claims carry leases and fences so two agents never own one task [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Yegge's warning is that work behaves like a fluid that "gets stalled up in pools", so routing and stall detection matter as much as the board [Source: raw/youtube-SRhXgeNluIk.md].
+
+WIP limits recur among practitioners: piotr runs "Max 3 issues at a time" [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md], Canvas holds WIP=1 [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md], and Tejas capped WIP at 3 after his uncapped factory reached 70 tickets "In Progress", 65 untouched for 10 days or more [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. The 1,070-run author's rule is "Merge first, then start new work" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md].
+
+> CONTRADICTION: Kiro deliberately favors throughput over latency: "many items moving at once with nobody driving each one is the better trade" [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Tejas's 70-ticket graveyard and the WIP=1/3 rules of Canvas and piotr argue the opposite for small teams [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md]. Kiro's Implement step still takes one item each time it is scheduled, which is itself a throttle.
+
+## Stage-specialized agents
+
+Factories assign one role per stage, each with defined inputs and outputs. Buetow builds each lifecycle step as "a single agent" with a prompt and declared inputs and outputs, forming an assembly-line graph [Source: raw/youtube-tnokpn0xs8c.md]. Warp's default blueprint covers research, triage, planning, implementation, security checks and review [Source: raw/docs-warp-dev-platform-software-factory.md]; Kiro has Discover, Triage, Design, Implement, Release, Monitor and Learn, each a scheduled worker on a shared host [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Splitting builder from checker is the most common reason for roles: Iusztin separates a software-engineer agent from a QA agent because agents have "a positive bias towards their own work" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. The 1,070-run setup learned to keep "one prompt per role, kept in files", with safety rules repeated word for word, after briefs drifted between runs [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md].
+
+## Isolation
+
+Firecrawl lays out three rungs: git worktrees (files and branch only, good for 2 to 5 agents), containers (dependencies, network, processes) and cloud sandboxes (full isolation and concurrency), noting that worktrees "start empty" of `.env`, `node_modules` and free ports, which is what breaks "at agent four" [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Stripe boots pre-warmed devboxes in about 10 seconds [Source: raw/firecrawl-dev-blog-ai-software-factory.md]; Grimm "puts 2-100+ Claudes in a devbox" [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md]; piotr runs every agent in an OpenShell sandbox with declarative policies [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]; Kiro runs workers in Lambda MicroVMs [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. The 1,070-run author's fix for shared-state collisions was per-agent checkouts, run folders and data folders, absolute paths only, and leftovers as "the coordinator's problem" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. AgentRail goes furthest on credentials: sandboxes hold zero forge tokens or model keys, egress is deny-by-default, and "no single component handles untrusted input, holds write credentials, and mutates external state" [Source: raw/agentrail-co-software-factory.md]. See [factory-security-and-governance.md](factory-security-and-governance.md).
+
+## Durable state
+
+The recurring principle is a durable append-only log as source of truth, with everything else disposable. Firecrawl relays Anthropic's managed-agents split into a stateless brain, disposable hands (sandboxes) and a session that is "a durable append-only event log", and says the log is "the piece to build first" [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. AgentRail records every transition in an append-only event log so any run can be replayed (`factory replay`) [Source: raw/agentrail-co-software-factory.md]. cos-kit keeps a lossless SQLite event log as source of truth and treats `AGENTS.md`, `goals.md` and project notes as "disposable caches" [Source: raw/elsehow-cos-kit.md]. StrongDM's cxdb stores conversation histories and tool outputs "in an immutable DAG" [Source: raw/simonwillison-net-2026-feb-7-software-factory.md]. Kiro's workers "remember nothing between runs", so everything lives on the board item or PR [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Yegge supplies the counterweight: agents write every ruling into append-only records nobody cleans, which "becomes a garbage dump" [Source: raw/youtube-SRhXgeNluIk.md]. Run provenance is a related need: 95 HN commenters asked to join runs and decisions to the commits they produced, and Loom now resolves PRs to runs via a `Loom-Run:` trailer [Source: raw/github-com-clickhouse-loom-issue-3498.md].
+
+## Verification, merge queue and retries
+
+Gates run cheapest first. Spotify's nested loops run deterministic verifiers, then an LLM judge that vetoes about 25% of sessions, then CI [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. AgentRail re-checks every proposed commit in a fresh offline (`--network=none`) container before a human approves "the exact plan or commit SHA", and an effector, not the agent, opens and merges the PR [Source: raw/agentrail-co-software-factory.md]. Warp notes that workflow policy "does not grant merge access"; branch protection does [Source: raw/docs-warp-dev-platform-software-factory.md]. lispm adds a "verified workspace merge queue" [Source: raw/github-com-lispmachinelab-lispm-issue-221.md], and Yegge files the merge queue under the "super mechanical" bottom layer [Source: raw/youtube-SRhXgeNluIk.md]. Firecrawl warns that worktrees cannot check out one branch twice and merge queues degrade as agent throughput rises [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Detail on review layering is in [verification-and-review.md](verification-and-review.md).
+
+Retries are bounded everywhere. Stripe caps agents at two CI runs before handing off to a human [Source: raw/firecrawl-dev-blog-ai-software-factory.md]; the 1,070-run rule is "three failed rounds of the same check means stop and hand it to a human" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]; Loom flags a run as stuck when the same check fails a set number of times or it goes idle [Source: raw/github-com-clickhouse-loom-issue-3498.md]; Kiro's steps stop when they "keep churning" [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. piotr's factory auto-retries failed runs [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md].
+
+## Observability
+
+Observability is where homegrown factories hurt most. Yegge: "Observability is always really hard" [Source: raw/youtube-SRhXgeNluIk.md]. Among the needs Loom did not yet cover, the most requested in its read of 139 HN threads was "one view of every active agent" (97 people), with a stuck flag and a waiting-on-a-person state [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Buetow's minimum stack is an OpenTelemetry service, trace logging of all inputs and outputs, a metrics tool, an orchestration layer and one object store reused for agents, skills, policies and traces [Source: raw/youtube-tnokpn0xs8c.md]. Warp tracks spend, efficiency, PR productivity, autonomy and adoption [Source: raw/docs-warp-dev-platform-software-factory.md]. Iusztin's "buy line" is the moment engineers you do not personally supervise run agents, when "observability, tracing, cost tracking" become someone's full-time job [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. How this data improves the factory is covered in [outer-loop-improving-the-factory.md](outer-loop-improving-the-factory.md).
+
+## Local versus remote
+
+> CONTRADICTION: Buetow argues factories belong in the cloud for central control and agents "that can die and get auto respawned" [Source: raw/youtube-tnokpn0xs8c.md]. Iusztin, after his overbuilt first version became undebuggable, runs only local agents in worktrees and has "never felt the need for 24/7 remote agents" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. Most products support both: AgentRail scales from SQLite on a laptop to a Tailscale team to self-hosted Postgres [Source: raw/agentrail-co-software-factory.md], Mastra runs local or platform sandboxes [Source: raw/mastra-ai-template-factory.md], and Warp's Factory MCP lets a local agent send work to a factory, take it over and hand it back [Source: raw/docs-warp-dev-platform-software-factory.md].
+
+Iusztin's design rule cuts across the debate: keep granular commands (plan, implement one task, review one step) and an end-to-end command that chains them, so a person can "step in, halt it, redirect it" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
+
+## Components mapped to implementations
+
+| Component | Systems that implement it |
+|---|---|
+| Triggers and intake | Warp integrations and automations [Source: raw/docs-warp-dev-platform-software-factory.md]; Mastra Work Intake from GitHub, Linear, Jira, Slack [Source: raw/mastra-ai-template-factory.md]; piotr GitHub webhook to Tekton, CronJob scans [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]; cos-kit zero-token PR watcher [Source: raw/elsehow-cos-kit.md]; Sentry Seer scoring [Source: raw/firecrawl-dev-blog-ai-software-factory.md] |
+| Coordinator | Warp foreman [Source: raw/docs-warp-dev-platform-software-factory.md]; Grimm manager process [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md]; cos-kit chief of staff [Source: raw/elsehow-cos-kit.md]; 1,070-run coordinating session [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]; Tejas's pm agent [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] |
+| Planner and plan gate | piotr planning agent [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]; Warp plan-review gate [Source: raw/docs-warp-dev-platform-software-factory.md]; AgentRail risk-gated plan review [Source: raw/agentrail-co-software-factory.md]; Iusztin's human-driven planning stage [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md] |
+| Work representation | Mastra kanban [Source: raw/news-ycombinator-com-item-50548660.md]; beads [Source: raw/youtube-SRhXgeNluIk.md]; Loom leased task inboxes [Source: raw/github-com-clickhouse-loom-issue-3498.md]; lispm lease-backed task DAG [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]; Kiro task board [Source: raw/kiro-dev-blog-software-factory-human-attention.md] |
+| WIP limit | Canvas WIP=1 [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md]; piotr max 3 [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]; Tejas limit 3 [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] |
+| Isolation | Worktrees, containers, cloud sandboxes; Stripe devboxes [Source: raw/firecrawl-dev-blog-ai-software-factory.md]; Grimm devbox [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md]; OpenShell sandboxes [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]; AgentRail credential-free sandboxes [Source: raw/agentrail-co-software-factory.md]; Kiro Lambda MicroVMs [Source: raw/kiro-dev-blog-software-factory-human-attention.md] |
+| Durable state | AgentRail event log and replay [Source: raw/agentrail-co-software-factory.md]; cos-kit SQLite L2 log [Source: raw/elsehow-cos-kit.md]; StrongDM cxdb [Source: raw/simonwillison-net-2026-feb-7-software-factory.md]; Anthropic session log via Firecrawl [Source: raw/firecrawl-dev-blog-ai-software-factory.md]; Mastra Postgres with pgvector [Source: raw/mastra-ai-template-factory.md] |
+| Stage workers | Warp workers and blueprints [Source: raw/docs-warp-dev-platform-software-factory.md]; Kiro seven steps [Source: raw/kiro-dev-blog-software-factory-human-attention.md]; 24 role prompts [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]; Buetow single-agent stages [Source: raw/youtube-tnokpn0xs8c.md] |
+| Verification and merge | Spotify judge, Stripe CI cap [Source: raw/firecrawl-dev-blog-ai-software-factory.md]; AgentRail offline verifier and exact-SHA approval [Source: raw/agentrail-co-software-factory.md]; lispm verified merge queue [Source: raw/github-com-lispmachinelab-lispm-issue-221.md] |
+| Retries and escalation | 3 failures then human [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]; Loom stuck flag and questions [Source: raw/github-com-clickhouse-loom-issue-3498.md]; piotr auto-retry [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md] |
+| Context layer | LLM wiki, ADR log, glossary [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]; Mastra markdown wiki with citations [Source: raw/news-ycombinator-com-item-50548660.md]; AgentRail team context records [Source: raw/agentrail-co-software-factory.md] |
+| Observability | Warp Metrics, Scorers, Benchmarks [Source: raw/docs-warp-dev-platform-software-factory.md]; Loom active-runs board [Source: raw/github-com-clickhouse-loom-issue-3498.md]; Buetow OpenTelemetry and traces [Source: raw/youtube-tnokpn0xs8c.md] |
+
+## Build order
+
+Sources that report outcomes agree on sequencing: build gates before the fleet. Firecrawl notes Spotify's Fleetshift shipped two years before it had an agent to put in it, and advises starting with "one gate" [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Yegge thinks the mechanical layer (merge queue, CI/CD, reviews, loops) is something "Claude can build for you in an afternoon" and should not be bought [Source: raw/youtube-SRhXgeNluIk.md]; Buetow says the basics take a weekend but integration takes longer [Source: raw/youtube-tnokpn0xs8c.md]. In the redreamality summary of Lauren Tan's talk, automation on a repository that has not been locked down "amplifies garbage PRs" [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. Status caveat: AgentRail is pre-1.0 and its full issue-to-merged-PR loop "has not yet been verified end-to-end with a real GitHub App" [Source: raw/agentrail-co-software-factory.md].
+
+## Sources
+
+- [raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md](../raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md) — eight stages over a shared context layer, planning as the key stage, local worktrees, build/buy line
+- [raw/docs-warp-dev-platform-software-factory.md](../raw/docs-warp-dev-platform-software-factory.md) — foreman, workers, blueprints, plan gate, definition as code, metrics (vendor docs)
+- [raw/firecrawl-dev-blog-ai-software-factory.md](../raw/firecrawl-dev-blog-ai-software-factory.md) — five gated stages, isolation ladder, Stripe/Spotify/Shopify/Ramp mechanisms, session log (vendor blog)
+- [raw/agentrail-co-software-factory.md](../raw/agentrail-co-software-factory.md) — Rule of Two, offline verifier, exact-SHA approval, event log replay (pre-1.0 project README)
+- [raw/mastra-ai-template-factory.md](../raw/mastra-ai-template-factory.md) — intake, sandboxes, Postgres storage configuration
+- [raw/news-ycombinator-com-item-50548660.md](../raw/news-ycombinator-com-item-50548660.md) — Mastra Factory as agentic kanban, durable agents, risk-based supervision
+- [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md) — needs distilled from 139 HN threads; leases, stuck runs, provenance
+- [raw/github-com-svg153-canvas-software-factory-issue-470.md](../raw/github-com-svg153-canvas-software-factory-issue-470.md) — deterministic execution, signed contracts, DAG, WIP=1
+- [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md) — Yegge: work as fluid, beads, observability, two-layer factory (transcript)
+- [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md) — per-agent checkouts, role prompts in files, retry cap (forum anecdote)
+- [raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md](../raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md) — Grimm devbox and manager process
+- [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md) — @piotr_minkowski's X posts (Kubernetes, Tekton, vLLM, planner, max 3, OpenShell, auto-retry)
+- [raw/youtube-tnokpn0xs8c.md](../raw/youtube-tnokpn0xs8c.md) — Buetow: stage agents, infrastructure components, cloud argument (transcript)
+- [raw/kiro-dev-blog-software-factory-human-attention.md](../raw/kiro-dev-blog-software-factory-human-attention.md) — stateless scheduled workers, seven steps, throughput over latency
+- [raw/tej-as-blog-ai-software-factories-were-a-mistake.md](../raw/tej-as-blog-ai-software-factories-were-a-mistake.md) — uncapped WIP failure, pm agent
+- [raw/addyosmani-com-blog-software-factories.md](../raw/addyosmani-com-blog-software-factories.md) — loop, harness, factory definition
+- [raw/elsehow-cos-kit.md](../raw/elsehow-cos-kit.md) — event log as source of truth, disposable caches
+- [raw/simonwillison-net-2026-feb-7-software-factory.md](../raw/simonwillison-net-2026-feb-7-software-factory.md) — StrongDM cxdb immutable context DAG
+- [raw/youtube-EbZHAgYglbw.md](../raw/youtube-EbZHAgYglbw.md) — Linear triage as factory trigger (transcript)
+- [raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md](../raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md) — routines as triggers, trust before parallelism
+- [raw/news-ycombinator-com-item-50645541.md](../raw/news-ycombinator-com-item-50645541.md) — orchestrator duties described by a practitioner
+- [raw/github-com-lispmachinelab-lispm-issue-221.md](../raw/github-com-lispmachinelab-lispm-issue-221.md) — lease-backed task DAG, verified merge queue
+
+## Related
+
+- [Getting Started Playbook: Building Your First Software Factory](getting-started-playbook.md) — the order in which to build these components
+- [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — what the observability layer feeds
+- [HPMA Runtime Design](hpma-runtime-design.md) — the same components when agents persist for days and coordinate as swarms
+- [Verification and Review](verification-and-review.md) — detail on the gate stack
+- [Factory Security and Governance](factory-security-and-governance.md) — sandbox, credential and policy boundaries
+- [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — what breaks when isolation or handoffs are weak
+- [Case Studies and Implementations](case-studies-and-implementations.md) — the systems in the table, one by one
+- [What Is a Software Factory?](what-is-a-software-factory.md) — the definitions and maturity levels this architecture implements
+- [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — how factories rot and why scaffolding should stay disposable
+
+## Open Questions
+
+- No source gives a measured comparison of WIP limits (1, 3, unlimited) on throughput or rework; the evidence is anecdote and vendor practice.
+- Is the coordinator best as an agent (Warp foreman, chief of staff) or as deterministic code (a DAG executor like Canvas, a Python orchestrator)? Sources do both and none compares them.
+- How should the append-only log be pruned or summarized so it does not become Yegge's "garbage dump" while still allowing replay?
+- piotr's architecture is known only from X post snippets in the research dump; the full posts were not fetched.
+- Merge-queue behavior under agent-scale throughput is asserted to degrade but no source quantifies it.

@@ -1,0 +1,7 @@
+.env
+*.key
+*.secret
+.firecrawl/
+.raw_cache/
+node_modules/
+.claude/scheduled_tasks.lock

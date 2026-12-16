@@ -1,0 +1,53 @@
+# HPMA (highly persistent multi-agent models)
+https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf
+https://www.kalzumeus.com/2026/11/25/multiagent-coding-is-the-future/
+https://github.com/elsehow/cos-kit
+https://github.com/LispMachineLab/lispm/issues/221
+https://news.ycombinator.com/item?id=50645541
+https://kingy.ai/blog/situational-awareness-q3-2026-letter/
+https://fourweekmba.com/ai-aschenbrenners-q3-letter-every-major-claim-checked/
+# Software factory: definitions, levels and frameworks
+https://simonwillison.net/2026/Jan/28/the-five-levels/
+https://addyosmani.com/blog/software-factories/
+https://www.martinfowler.com/articles/exploring-gen-ai/harness-engineering-memo.html
+https://www.strongdm.com/blog/the-strongdm-software-factory-building-software-with-ai
+https://technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward
+https://stackoverflow.blog/2026/11/20/dispatches-from-o-reilly-inside-a-software-factory/
+https://docs.warp.dev/platform/software-factory/
+https://kiro.dev/blog/software-factory-human-attention/
+https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/
+https://www.qodo.ai/blog/software-factory-checklist/
+https://www.firecrawl.dev/blog/ai-software-factory
+https://nowfound.app/launch/software-factory-security
+# Software factory: implementations and requirements
+https://github.com/ClickHouse/loom/issues/3498
+https://github.com/mastra-ai/template-factory
+https://news.ycombinator.com/item?id=50548660
+https://github.com/agentrail-co/software-factory
+https://github.com/svg153/canvas-software-factory/issues/470
+https://x.com/piotr_minkowski/status/2123697657936007565?s=20
+https://x.com/piotr_minkowski/status/2125346335046119426?s=20
+https://x.com/piotr_minkowski/status/2129880619702256030?s=20
+https://x.com/TheCoderBtw/status/2125272904233525667?s=20
+# Software factory: practitioner experience and critique
+https://drawsolve.com/blog/building-with-ai
+https://tej.as/blog/ai-software-factories-were-a-mistake
+https://news.ycombinator.com/item?id=50859956
+https://dev.to/ahmedhassan-eng/who-checks-the-ai-software-factory-293i
+https://dev.to/thejoud1997/approval-is-still-a-manual-queue-in-the-software-factory-3oi3
+https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j
+https://dev.to/hybridtechie/keeping-code-clean-at-ai-speed-3ikf
+https://www.reddit.com/r/AI_Agents/comments/1yfypbk/i_coordinated_1070_agent_runs_on_a_project_that/
+https://www.reddit.com/r/AI_Agents/comments/1yktjca/a_teammate_reported_a_bug_at_713am_one_ai_fixed/
+https://www.reddit.com/r/AI_Agents/comments/1yfx397/before_i_build_an_ai_system_for_a_client_5/
+https://www.reddit.com/r/ChatGPTCoding/comments/1yjtrzw/i_had_3_readonly_codex_sessions_audit_our/
+https://www.reddit.com/r/AI_Agents/comments/1ykz7q8/are_multiagent_setups_actually_worth_the_headache/
+https://www.reddit.com/r/ChatGPTCoding/comments/1ydo4qs/what_actually_kept_an_aiassisted_4app_monorepo/
+https://www.reddit.com/r/ClaudeCode/comments/1y9852m/what_ive_learned_making_games_with_ai_coding/
+https://www.reddit.com/r/AI_Agents/comments/1ykrhmf/agent_written_code_keeps_doing_read_then_write/
+https://www.reddit.com/r/AI_Agents/comments/1ykukgc/how_do_you_stop_a_promptinjected_agent_from/
+https://www.reddit.com/r/AI_Agents/comments/1yl157o/has_your_agent_ever_coordinated_something_with/
+# Added: StrongDM dark factory and critiques (the strongdm.com blog URL now redirects to a Delinea page)
+https://simonwillison.net/2026/Feb/7/software-factory/
+https://newsletter.posthog.com/p/software-factories
+https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/

@@ -1,0 +1,143 @@
+---
+title: "Human Attention and Approval Gates"
+type: wiki
+tags: [human-attention, approval, code-review, bottleneck, dim-factory, escalation, chief-of-staff, wip-limits, mental-load]
+sources:
+  - raw/kiro-dev-blog-software-factory-human-attention.md
+  - raw/addyosmani-com-blog-software-factories.md
+  - raw/youtube-dx9WXeDSg7I.md
+  - raw/youtube-LJawI1UspTw.md
+  - raw/firecrawl-dev-blog-ai-software-factory.md
+  - raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md
+  - raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md
+  - raw/qodo-ai-blog-software-factory-checklist.md
+  - raw/agentrail-co-software-factory.md
+  - raw/tej-as-blog-ai-software-factories-were-a-mistake.md
+  - raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md
+  - raw/github-com-clickhouse-loom-issue-3498.md
+  - raw/drawsolve-com-blog-building-with-ai.md
+  - raw/news-ycombinator-com-item-50754860.md
+  - raw/youtube-SRhXgeNluIk.md
+  - raw/simonwillison-net-2026-jan-28-the-five-levels.md
+  - raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md
+  - raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md
+  - raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md
+  - raw/youtube-tnokpn0xs8c.md
+  - raw/news-ycombinator-com-item-50548660.md
+  - raw/elsehow-cos-kit.md
+  - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
+  - raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md
+  - raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md
+  - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
+source_count: 26
+status: draft
+last_compiled: 2026-12-15
+---
+
+# Human Attention and Approval Gates
+
+Every published factory reports the same shift: agents produce changes faster than people can review, approve and understand them, so human attention, not generation, sets the pace of the line. The working answers are to spend attention by risk (automate reversible, low-blast-radius changes and escalate the hard-to-undo ones), to make each human decision cheap (evidence, options and a recommendation delivered where the team already works), and to let checks stop the line instead of relying on someone reading every diff. The open problems are the load on the person who remains: a stream of hard decisions, context switching across many half-finished items, and unclear status.
+
+## Attention is the binding constraint
+
+The Kiro team writes that after a year its agents "got faster at writing code than we got at reviewing it", and that "The limit on how much we can hand to agents is human attention" [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Addy Osmani draws the factory as cheap boxes feeding one expensive review gate, with generation in "perpetual tension with the finite, non-scaling resource of human attention" [Source: raw/addyosmani-com-blog-software-factories.md]. Snowflake's Vivek Raghunathan says that once code output rose by 100% or more, verification and review became the bottleneck and his peers' continuous integration (CI) systems are "killing over" under the volume (auto-captions; probably "keeling over"); his engineers now spend more time reviewing and editing plans [Source: raw/youtube-dx9WXeDSg7I.md]. The App Vitals hosts summarize it as code generated "10x faster" while delivery improves "by 10%", because humans still press approve and merge [Source: raw/youtube-LJawI1UspTw.md].
+
+The data points agree. On dotnet/runtime, agents opened 878 pull requests (PRs) in ten months and two reviewers wrote 36% of all feedback on them; at Faire, PR volume rose while the number of human reviewers stayed flat [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Sonar's sponsored piece cites a National Bureau of Economic Research (NBER) study where lines of code rose 2,450% after agent adoption while releases rose 30%, and Wharton research where people followed AI advice 80% of the time even when it was wrong, so "Human review alone can't be the safety net" [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md]. Steve Yegge, running his Gas Town factory, says "humans are the bottleneck" and "the more agents I deploy, the more humans I need" [Source: raw/youtube-SRhXgeNluIk.md]. Even the Situational Awareness investor letter, forecasting agent swarms in AI research, asks how far Amdahl's law applies once remaining human tasks such as "research taste" become the bottleneck (the fund's framing) [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. In Dan Shapiro's levels, the stage before full delegation is the developer as "full-time code reviewer" [Source: raw/simonwillison-net-2026-jan-28-the-five-levels.md].
+
+## Why approval became a queue
+
+Joud Awad's walkthrough (sponsored by Qodo) traces a ticket through tracker, coding agent, CI and review bot in minutes, then a wait for a person to approve and another to merge: "the stage that waits for a person sets the pace" [Source: raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md]. He separates two problems. Small PRs wait, so a one-line fix costs "two context switches and a wait." Large agent work arrives in pieces (a late-fee feature split into five PRs across two repositories), so the reviewer first has to find and order them, "review time that produces no review" [Source: raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md].
+
+His design for safe auto-approval has six parts: a review signal with severity and category (not a comment count), rules the team owns, guards (paths, repositories or authors that always go to a person, taking precedence over the rules), a re-check on every commit because an approval "works like a cached value", a recorded reason for every approval or hold, and a line between approving and merging. In his demo the approval was withdrawn about three minutes after a commit added an SQL injection path [Source: raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md]. Other implementations bind approval tightly: agentrail has a person approve "the exact plan or commit" after offline gates pass, with a shared approval inbox ("What needs me?") [Source: raw/agentrail-co-software-factory.md]; Mastra Factory separates accepting work into the queue, approving the plan and merging the PR; Faire does not request code-owner review until a PR already has one human review, so agents do not pull domain experts into unfinished work [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Florian Buetow makes the human gate a node in the workflow graph so the agent cannot sidestep it: "Do not pass beyond this point until it's reviewed" [Source: raw/youtube-tnokpn0xs8c.md].
+
+## Spend attention by risk: blast radius and one-way doors
+
+| Change | Typical gate | Source |
+|---|---|---|
+| Docs, typos, log text, dependency patch bumps | Automated checks; auto-approve or auto-merge | [Awad](../raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md), [Firecrawl](../raw/firecrawl-dev-blog-ai-software-factory.md) |
+| Small scoped fix or refactor, no finding above low | One human review, or auto-approve with re-check | [Firecrawl](../raw/firecrawl-dev-blog-ai-software-factory.md), [Awad](../raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md) |
+| Non-trivial agent-authored product behavior | Two human reviews (Faire) | [Firecrawl](../raw/firecrawl-dev-blog-ai-software-factory.md) |
+| Auth, payments, migrations, infrastructure and CI config, data deletion | Guarded: named owner or senior human, always | [Qodo](../raw/qodo-ai-blog-software-factory-checklist.md), [Awad](../raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md) |
+| Legal, money, anything irreversible | Human decision with a recommendation | [chief-of-staff thread](../raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md) |
+
+Qodo (vendor) sets the review tier by blast radius and offers a test for anything off its never-touch list: "if a PR revert does not undo it, a human signs off." A rubber stamp is fine when the system can show the blast radius is small; the failure is a rubber stamp on a high-blast-radius change [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Kiro first escalated whenever review rounds stopped converging and found the factory "stopping to ask too often"; it now settles choices "an ordinary change could undo", states the choice and alternative at the top of the PR, and escalates only hard-to-undo ones such as persisted data, public interfaces or security behavior [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Tejas Kumar reaches the same rule from failure, using Jeff Bezos's terms: his factory "treats a lot of two-way doors like one-way doors" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. Osmani frames it as a light switch per loop: all dark and you tear everything down months later, all lit and "no one can get reviews done in time" [Source: raw/addyosmani-com-blog-software-factories.md].
+
+Autonomy is widened by evidence, not assumed. Qodo's 30-day plan runs one class of change fully supervised and lowers its review tier only "When people have stopped changing the outcome" [Source: raw/qodo-ai-blog-software-factory-checklist.md]; one commenter keeps a human approval gate until a workflow reaches "100% unedited acceptance over a few weeks" [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]; Kiro runs an internal edge build where the factory may make mistakes while "nothing ships without a person's review" on main [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
+
+## Dim factories: checks that stop the line
+
+Sonar's sponsored piece argues most teams will build a "dim" factory: people decide up front what the software must do and what the agent may change, checks verify it stays within those limits, and "any failed check can stop the line", borrowing Toyota's cord that any worker could pull [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md]. Its three practices: name the stop triggers (a breaking change for other teams, an attempt to touch something unauthorized, a failed check the agent cannot fix), make the checks credible, and leave an audit trail so the reviewer decides "in minutes instead of rereading the code"; "How dim you can run a factory depends on the stakes" [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md]. Qodo's equivalent test is whether a failed run at 3am stops safely without anyone awake [Source: raw/qodo-ai-blog-software-factory-checklist.md].
+
+## Make each decision cheap
+
+Kiro's design rule is to spread decisions across the lifecycle (triage settles whether to do the work, design specs get approved where required) so "the pull request stops being the one place that has to catch everything"; each change arrives with a page written from its own checks, and questions arrive as comments on the board item or PR because workers remember nothing between runs [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Kumar's factory asked questions with no context ("should we go with option B?"); but his "Owner decision" label, which required the options, a recommendation and what was blocked, got 19 of 21 decisions made, mostly within days [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. ClickHouse Loom's read of 139 Hacker News (HN) threads counted 56 people asking for this kind of question queue; one wrote "you're answering 17 questions and then immediately getting 19 new ones. You're the bottleneck" [Source: raw/github-com-clickhouse-loom-issue-3498.md]. cos-kit routes these through a human inbox with a `decision` message kind [Source: raw/elsehow-cos-kit.md].
+
+Other ways to shrink a decision: review a plan before code exists, so a long code review becomes "a quick read of a two-hundred-line plan" [Source: raw/addyosmani-com-blog-software-factories.md]; verify in a preview environment instead of reading code ("I don't review actually. I verify.") [Source: raw/youtube-LJawI1UspTw.md]; gather a multi-PR agent session into one view (Qodo's research preview, as described in the sponsored post) [Source: raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md].
+
+> CONTRADICTION: Osmani wants human judgment moved upstream to plans and architecture [Source: raw/addyosmani-com-blog-software-factories.md], and Paul Iusztin puts the human at brainstorming, planning and the final check [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]; but an HN commenter (brap) on the Mastra Factory launch finds "reviewing tested code to be much easier than reviewing plans/designs, which are often full of ungrounded assumptions" [Source: raw/news-ycombinator-com-item-50548660.md].
+
+## Chief-of-staff approver agents
+
+One team handed the "Approve" button itself to an agent. Its Chief of Staff agent "knows what I've already decided" and says yes or no, a separate Production VP agent reviews and can block ("It didn't write the code, so it has no reason to defend it"), and a bug reported at 7:13 shipped at 9:15 after the reviewer rejected a fix that passed 227 of 227 tests [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]. What still reaches the owner is "legal, money, and anything big that can't be undone", as "a real decision with a recommendation, not a button I click half asleep." He accepts decisions that are "80% right", and the same setup later told a user a bug was "fixed and live" when it was not [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]. Yegge says the factory builders he knows have in common an "agentic chief of staff" [Source: raw/youtube-SRhXgeNluIk.md], and the Situational Awareness letter imagines an always-on "Chief of Staff" coordinating hundreds of agents (a forecast) [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. The risk is the automation bias Sonar describes, one level up: an approver agent is only as good as the written yes/no criteria it was given [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md].
+
+## What still needs a human
+
+Practitioners draw the line in similar places. A game developer keeps "the design (what goes in, what doesn't), the taste", difficulty philosophy, story and tone, and playing, and writes the split down for the agent: "Ask when a design decision is theirs" [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md]. An Ask HN poster who stopped reviewing code still keeps "big picture" decisions such as deployment and storage [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]. AccuMate's QA owner "decides what correct means", and every PR template says "An agent wrote it, I'm the one accountable for it" [Source: raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md]. Osmani's outer loop is deciding whether the approach is right, approving, and carrying "the consequences of being wrong" [Source: raw/addyosmani-com-blog-software-factories.md]; Julien Avezou's version is "Automate execution, not accountability" [Source: raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md].
+
+## The cost to the human: hard decisions and WIP overload
+
+James Stryker, after five months building DrawSolve with agents, expected a team and got "routine tasks removed from my day" and "nothing but hard decisions"; "The agents did not make the hard part easier. They made it the only part" [Source: raw/drawsolve-com-blog-building-with-ai.md]. The HN thread on his post was full of agreement: jjav juggles about four projects, "only making hard decisions on each one"; soniczentropy calls the day "one huge ring buffer of context switching"; speleding can take only "a few hours of the cognitive load of reviewing massive PRs"; Forgeties79 adds the anxiety of a mistake "getting compounded" [Source: raw/news-ycombinator-com-item-50754860.md].
+
+Kumar's factory shows what unmanaged work in progress (WIP) looks like: 1,149 tickets in eight weeks, 70 "In Progress" at once, 65 of them untouched for ten days or more, and status reports such as "built but held" and "pushed but not verified" that did not say what was done [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. His fixes: a WIP limit of 3, the agent walks through every two-way door and reports in one line, questions arrive answerable without opening anything, and "A ticket an agent closed is a claim" until he has used the feature [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. The 1,070-run coordinator reached the same point: "Throughput isn't progress... Merge first, then start new work" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Kiro admits pace is unsolved: more, smaller decisions jump between unrelated tasks, and "Some days it feels like a homework generator for humans" [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
+
+## Measuring attention
+
+Qodo proposes measuring "human attention per change, not PRs merged", using review rounds, human comments and override rate from Git data, with the target of falling comments overall and "zero rubber stamps on high blast radius changes" [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Kiro watches "how often it needs one of us, and whether it was for the right reason"; at the time of writing 14% of its open items waited on a decision the factory flagged and more than twice as many on a required review [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
+
+## Sources
+
+- [raw/kiro-dev-blog-software-factory-human-attention.md](../raw/kiro-dev-blog-software-factory-human-attention.md) — factory designed around attention: spread decisions, reversible-vs-hard escalation, metrics (vendor engineering blog)
+- [raw/addyosmani-com-blog-software-factories.md](../raw/addyosmani-com-blog-software-factories.md) — review gate as the non-scaling box, light switches per loop, plan review, outer loop
+- [raw/youtube-dx9WXeDSg7I.md](../raw/youtube-dx9WXeDSg7I.md) — Snowflake: review and CI as bottleneck (transcript)
+- [raw/youtube-LJawI1UspTw.md](../raw/youtube-LJawI1UspTw.md) — App Vitals: 10x code, ~10% delivery; verify instead of review (vendor, transcript)
+- [raw/firecrawl-dev-blog-ai-software-factory.md](../raw/firecrawl-dev-blog-ai-software-factory.md) — dotnet/runtime reviewer load, Faire and Mastra gate rules, merge tiers (vendor guide)
+- [raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md](../raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md) — sponsored (Sonar): dim factory, stop-the-line triggers, automation bias
+- [raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md](../raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md) — sponsored (Qodo): approval queue, six-part auto-approval design, guards
+- [raw/qodo-ai-blog-software-factory-checklist.md](../raw/qodo-ai-blog-software-factory-checklist.md) — blast-radius tiers, revert test, attention metrics (vendor)
+- [raw/agentrail-co-software-factory.md](../raw/agentrail-co-software-factory.md) — exact-commit approval, approval inbox (product README)
+- [raw/tej-as-blog-ai-software-factories-were-a-mistake.md](../raw/tej-as-blog-ai-software-factories-were-a-mistake.md) — 70 tickets in progress, "Owner decision" label, two-way doors, WIP limit
+- [raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md](../raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md) — chief-of-staff approver agent (forum)
+- [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md) — HN demand for a question queue with options and recommendations
+- [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md) — "nothing but hard decisions"
+- [raw/news-ycombinator-com-item-50754860.md](../raw/news-ycombinator-com-item-50754860.md) — HN comments on mental load and context switching
+- [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md) — Yegge: humans are the bottleneck; agentic chief of staff (transcript)
+- [raw/simonwillison-net-2026-jan-28-the-five-levels.md](../raw/simonwillison-net-2026-jan-28-the-five-levels.md) — Shapiro's levels: developer as full-time reviewer
+- [raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md](../raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md) — written split of human and agent decisions (forum)
+- [raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md](../raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md) — QA owner defines correct; accountability line in PR template
+- [raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md](../raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md) — human at planning and final check
+- [raw/youtube-tnokpn0xs8c.md](../raw/youtube-tnokpn0xs8c.md) — deterministic human-review node in the workflow graph (transcript)
+- [raw/news-ycombinator-com-item-50548660.md](../raw/news-ycombinator-com-item-50548660.md) — plan review vs tested-code review disagreement
+- [raw/elsehow-cos-kit.md](../raw/elsehow-cos-kit.md) — human inbox with decision messages
+- [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md) — "Throughput isn't progress" (forum)
+- [raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md](../raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md) — "Automate execution, not accountability"
+- [raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md](../raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md) — investor letter: Chief of Staff vision, human tasks as bottleneck (fund's forecast)
+- [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md) — research dump: Ask HN poster who stopped reviewing but keeps big-picture decisions
+
+## Related
+
+- [Getting Started Playbook: Building Your First Software Factory](getting-started-playbook.md) — risk tiers and the human inbox as Step 4 of a build plan
+- [Verification and Review](verification-and-review.md) — the checks that let human review shrink safely
+- [Factory Security and Governance](factory-security-and-governance.md) — never-touch lists and approval thresholds enforced outside the model
+- [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — delivery vs coding speed, mental load, the changing engineer role
+- [HPMA Runtime Design](hpma-runtime-design.md) — persistent chief-of-staff agents and human inboxes
+- [Criticisms and Open Debates](criticisms-and-open-debates.md) — "factories were a mistake" and the no-human-review debate
+- [Factory Reference Architecture](factory-reference-architecture.md) — WIP limits, merge queues and where gates sit
+- [HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md) — the Chief of Staff manager agent in the HPMA vision
+
+## Open Questions
+
+- Which kinds of change can safely skip human review? Kiro and Qodo both say they are gathering evidence; neither has published the result.
+- The Sonar (NBER, Wharton) and Stack Overflow survey figures reach this KB secondhand through sponsored or opinion pieces; the primary studies are not in raw/.
+- Does a chief-of-staff approver agent reduce risk or just move the rubber stamp? The one public account is a forum post with no error rate beyond "once or twice a week".
+- Plan review vs tested-code review: which gives more assurance per minute of attention? Sources disagree and none measured it.
+- Is the mental-load problem transitional (better question queues, WIP limits) or inherent in a job made of only hard decisions?

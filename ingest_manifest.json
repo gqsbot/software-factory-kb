@@ -1,0 +1,386 @@
+{
+  "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf": {
+    "status": "fetched",
+    "file": "raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md",
+    "type": "paper",
+    "fetch_method": "pdftotext",
+    "fetched_at": "2026-12-16T04:54:57.333Z"
+  },
+  "https://www.kalzumeus.com/2026/11/25/multiagent-coding-is-the-future/": {
+    "status": "fetched",
+    "file": "raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:54:58.167Z"
+  },
+  "https://github.com/elsehow/cos-kit": {
+    "status": "fetched",
+    "file": "raw/elsehow-cos-kit.md",
+    "type": "github",
+    "branch": "main",
+    "fetched_at": "2026-12-16T04:54:58.861Z"
+  },
+  "https://news.ycombinator.com/item?id=50645541": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-50645541.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://kingy.ai/blog/situational-awareness-q3-2026-letter/": {
+    "status": "fetched",
+    "file": "raw/kingy-ai-blog-situational-awareness-q3-2026-letter.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T04:55:39.913Z"
+  },
+  "https://fourweekmba.com/ai-aschenbrenners-q3-letter-every-major-claim-checked/": {
+    "status": "failed",
+    "error": "HTTP 403: <!DOCTYPE html><title>Checking your browser...</title><noscript><p>Javascript required</p></noscript><meta content=\"width=device-width\"name=viewport><link href=\"data:;base64,=\"rel=icon><script src=\"/_",
+    "fetched_at": "2026-12-16T04:56:01.622Z"
+  },
+  "https://simonwillison.net/2026/Jan/28/the-five-levels/": {
+    "status": "fetched",
+    "file": "raw/simonwillison-net-2026-jan-28-the-five-levels.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:56:02.216Z"
+  },
+  "https://addyosmani.com/blog/software-factories/": {
+    "status": "fetched",
+    "file": "raw/addyosmani-com-blog-software-factories.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:56:03.138Z"
+  },
+  "https://www.martinfowler.com/articles/exploring-gen-ai/harness-engineering-memo.html": {
+    "status": "fetched",
+    "file": "raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:56:04.001Z"
+  },
+  "https://www.strongdm.com/blog/the-strongdm-software-factory-building-software-with-ai": {
+    "status": "failed",
+    "error": "URL now serves an unrelated Delinea blog index; replaced by simonwillison.net/2026/Feb/7/software-factory/",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward": {
+    "status": "fetched",
+    "file": "raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T04:56:34.477Z"
+  },
+  "https://stackoverflow.blog/2026/11/20/dispatches-from-o-reilly-inside-a-software-factory/": {
+    "status": "fetched",
+    "file": "raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:56:35.298Z"
+  },
+  "https://docs.warp.dev/platform/software-factory/": {
+    "status": "fetched",
+    "file": "raw/docs-warp-dev-platform-software-factory.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:56:36.074Z"
+  },
+  "https://kiro.dev/blog/software-factory-human-attention/": {
+    "status": "fetched",
+    "file": "raw/kiro-dev-blog-software-factory-human-attention.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T04:56:57.994Z"
+  },
+  "https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/": {
+    "status": "fetched",
+    "file": "raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:56:58.903Z"
+  },
+  "https://www.qodo.ai/blog/software-factory-checklist/": {
+    "status": "fetched",
+    "file": "raw/qodo-ai-blog-software-factory-checklist.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:56:59.567Z"
+  },
+  "https://www.firecrawl.dev/blog/ai-software-factory": {
+    "status": "fetched",
+    "file": "raw/firecrawl-dev-blog-ai-software-factory.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:57:01.076Z"
+  },
+  "https://nowfound.app/launch/software-factory-security": {
+    "status": "fetched",
+    "file": "raw/nowfound-app-launch-software-factory-security.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:57:02.243Z"
+  },
+  "https://github.com/mastra-ai/template-factory": {
+    "status": "fetched",
+    "file": "raw/mastra-ai-template-factory.md",
+    "type": "github",
+    "branch": "main",
+    "fetched_at": "2026-12-16T04:57:02.966Z"
+  },
+  "https://news.ycombinator.com/item?id=50548660": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-50548660.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://github.com/agentrail-co/software-factory": {
+    "status": "fetched",
+    "file": "raw/agentrail-co-software-factory.md",
+    "type": "github",
+    "branch": "main",
+    "fetched_at": "2026-12-16T04:57:04.478Z"
+  },
+  "https://x.com/piotr_minkowski/status/2123697657936007565?s=20": {
+    "status": "failed",
+    "error": "X API 401 Unauthorized (shared bearer token); no fallback key. Post text is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
+    "fetched_at": "2026-12-16T04:57:05.288Z"
+  },
+  "https://x.com/piotr_minkowski/status/2125346335046119426?s=20": {
+    "status": "failed",
+    "error": "X API 401 Unauthorized (shared bearer token); no fallback key. Post text is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
+    "fetched_at": "2026-12-16T04:57:05.912Z"
+  },
+  "https://x.com/piotr_minkowski/status/2129880619702256030?s=20": {
+    "status": "failed",
+    "error": "X API 401 Unauthorized (shared bearer token); no fallback key. Post text is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
+    "fetched_at": "2026-12-16T04:57:06.568Z"
+  },
+  "https://x.com/TheCoderBtw/status/2125272904233525667?s=20": {
+    "status": "failed",
+    "error": "X API 401 Unauthorized (shared bearer token); no fallback key. Post text is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
+    "fetched_at": "2026-12-16T04:57:07.280Z"
+  },
+  "https://drawsolve.com/blog/building-with-ai": {
+    "status": "fetched",
+    "file": "raw/drawsolve-com-blog-building-with-ai.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:57:07.938Z"
+  },
+  "https://tej.as/blog/ai-software-factories-were-a-mistake": {
+    "status": "fetched",
+    "file": "raw/tej-as-blog-ai-software-factories-were-a-mistake.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T04:57:08.584Z"
+  },
+  "https://news.ycombinator.com/item?id=50859956": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-50859956.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://dev.to/ahmedhassan-eng/who-checks-the-ai-software-factory-293i": {
+    "status": "fetched",
+    "file": "raw/dev-to-ahmedhassan-eng-who-checks-the-ai-software-factory-293i.md",
+    "type": "article",
+    "source_method": "devto_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://dev.to/thejoud1997/approval-is-still-a-manual-queue-in-the-software-factory-3oi3": {
+    "status": "fetched",
+    "file": "raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md",
+    "type": "article",
+    "source_method": "devto_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j": {
+    "status": "fetched",
+    "file": "raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md",
+    "type": "article",
+    "source_method": "devto_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://dev.to/hybridtechie/keeping-code-clean-at-ai-speed-3ikf": {
+    "status": "fetched",
+    "file": "raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md",
+    "type": "article",
+    "source_method": "devto_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.reddit.com/r/AI_Agents/comments/1yfypbk/i_coordinated_1070_agent_runs_on_a_project_that/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T04:59:12.408Z"
+  },
+  "https://www.reddit.com/r/AI_Agents/comments/1yktjca/a_teammate_reported_a_bug_at_713am_one_ai_fixed/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T04:59:36.348Z"
+  },
+  "https://www.reddit.com/r/AI_Agents/comments/1yfx397/before_i_build_an_ai_system_for_a_client_5/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-ai-agents-comments-1yfx397-before-i-build-an-ai-system-for.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T05:00:01.791Z"
+  },
+  "https://www.reddit.com/r/ChatGPTCoding/comments/1yjtrzw/i_had_3_readonly_codex_sessions_audit_our/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T05:00:27.080Z"
+  },
+  "https://www.reddit.com/r/AI_Agents/comments/1ykz7q8/are_multiagent_setups_actually_worth_the_headache/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T05:00:49.758Z"
+  },
+  "https://www.reddit.com/r/ChatGPTCoding/comments/1ydo4qs/what_actually_kept_an_aiassisted_4app_monorepo/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T05:01:13.793Z"
+  },
+  "https://www.reddit.com/r/ClaudeCode/comments/1y9852m/what_ive_learned_making_games_with_ai_coding/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T05:01:35.552Z"
+  },
+  "https://www.reddit.com/r/AI_Agents/comments/1ykrhmf/agent_written_code_keeps_doing_read_then_write/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-ai-agents-comments-1ykrhmf-agent-written-code-keeps-doing-.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T05:01:55.660Z"
+  },
+  "https://www.reddit.com/r/AI_Agents/comments/1ykukgc/how_do_you_stop_a_promptinjected_agent_from/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T05:02:17.727Z"
+  },
+  "https://www.reddit.com/r/AI_Agents/comments/1yl157o/has_your_agent_ever_coordinated_something_with/": {
+    "status": "fetched",
+    "file": "raw/reddit-com-r-ai-agents-comments-1yl157o-has-your-agent-ever-coordinated.md",
+    "type": "article",
+    "fetch_method": "agent-browser",
+    "fetched_at": "2026-12-16T05:02:45.377Z"
+  },
+  "https://simonwillison.net/2026/Feb/7/software-factory/": {
+    "status": "fetched",
+    "file": "raw/simonwillison-net-2026-feb-7-software-factory.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T05:02:55.969Z"
+  },
+  "https://newsletter.posthog.com/p/software-factories": {
+    "status": "fetched",
+    "file": "raw/newsletter-posthog-com-p-software-factories.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T05:02:56.729Z"
+  },
+  "https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/": {
+    "status": "fetched",
+    "file": "raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md",
+    "type": "article",
+    "fetched_at": "2026-12-16T05:02:57.388Z"
+  },
+  "https://news.ycombinator.com/item?id=50754860": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-50754860.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://github.com/LispMachineLab/lispm/issues/221": {
+    "status": "fetched",
+    "file": "raw/github-com-lispmachinelab-lispm-issue-221.md",
+    "type": "github_issue",
+    "source_method": "gh_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://github.com/ClickHouse/loom/issues/3498": {
+    "status": "fetched",
+    "file": "raw/github-com-clickhouse-loom-issue-3498.md",
+    "type": "github_issue",
+    "source_method": "gh_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://github.com/svg153/canvas-software-factory/issues/470": {
+    "status": "fetched",
+    "file": "raw/github-com-svg153-canvas-software-factory-issue-470.md",
+    "type": "github_issue",
+    "source_method": "gh_api",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.youtube.com/watch?v=7_kbBlaCQ9k": {
+    "status": "fetched",
+    "file": "raw/youtube-7_kbBlaCQ9k.md",
+    "type": "video_transcript",
+    "source_method": "youtube_captions_yt_dlp",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.youtube.com/watch?v=EbZHAgYglbw": {
+    "status": "fetched",
+    "file": "raw/youtube-EbZHAgYglbw.md",
+    "type": "video_transcript",
+    "source_method": "youtube_captions_yt_dlp",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.youtube.com/watch?v=SRhXgeNluIk": {
+    "status": "fetched",
+    "file": "raw/youtube-SRhXgeNluIk.md",
+    "type": "video_transcript",
+    "source_method": "youtube_captions_yt_dlp",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.youtube.com/watch?v=dx9WXeDSg7I": {
+    "status": "fetched",
+    "file": "raw/youtube-dx9WXeDSg7I.md",
+    "type": "video_transcript",
+    "source_method": "youtube_captions_yt_dlp",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.youtube.com/watch?v=tnokpn0xs8c": {
+    "status": "fetched",
+    "file": "raw/youtube-tnokpn0xs8c.md",
+    "type": "video_transcript",
+    "source_method": "youtube_captions_yt_dlp",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.youtube.com/watch?v=hk0wDHSJ8nA": {
+    "status": "fetched",
+    "file": "raw/youtube-hk0wDHSJ8nA.md",
+    "type": "video_transcript",
+    "source_method": "youtube_captions_yt_dlp",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.youtube.com/watch?v=LJawI1UspTw": {
+    "status": "fetched",
+    "file": "raw/youtube-LJawI1UspTw.md",
+    "type": "video_transcript",
+    "source_method": "youtube_captions_yt_dlp",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "https://www.youtube.com/watch?v=6X2Hd64_9Ks": {
+    "status": "failed",
+    "error": "YouTube captions HTTP 429; partial transcript excerpt is in raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "last30days://ai-software-factory-and-agent-factory/2026-12-15": {
+    "status": "fetched",
+    "file": "raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md",
+    "type": "research_report",
+    "source_method": "last30days_engine",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  },
+  "last30days://hpma-highly-persistent-multi-agent-models/2026-12-15": {
+    "status": "fetched",
+    "file": "raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md",
+    "type": "research_report",
+    "source_method": "last30days_engine",
+    "fetched_at": "2026-12-16T05:03:21.576Z"
+  }
+}

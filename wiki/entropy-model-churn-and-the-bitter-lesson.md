@@ -1,0 +1,117 @@
+---
+title: "Entropy, Model Churn and the Bitter Lesson"
+type: wiki
+tags: [entropy, model-churn, bitter-lesson, scaffolding, comprehension-debt, memory, maintenance, software-factory]
+sources:
+  - raw/youtube-SRhXgeNluIk.md
+  - raw/drawsolve-com-blog-building-with-ai.md
+  - raw/news-ycombinator-com-item-50754860.md
+  - raw/news-ycombinator-com-item-50859956.md
+  - raw/news-ycombinator-com-item-50645541.md
+  - raw/elsehow-cos-kit.md
+  - raw/addyosmani-com-blog-software-factories.md
+  - raw/newsletter-posthog-com-p-software-factories.md
+  - raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md
+  - raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md
+  - raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md
+  - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
+  - raw/youtube-tnokpn0xs8c.md
+  - raw/youtube-dx9WXeDSg7I.md
+  - raw/youtube-hk0wDHSJ8nA.md
+  - raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md
+  - raw/github-com-clickhouse-loom-issue-3498.md
+  - raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md
+source_count: 18
+status: draft
+last_compiled: 2026-12-15
+---
+
+# Entropy, Model Churn and the Bitter Lesson
+
+Factories decay from two directions. From below, what they produce piles up: codebases with duplicated logic and oversized files, append-only memory that nobody prunes, and comprehension debt, the growing share of code no human understands. From above, each model release makes part of the factory's own scaffolding unnecessary, which is the "bitter lesson" (general methods that ride model improvement beat hand-built cleverness) applied to harnesses. Practitioners respond the same way across sources: keep scaffolding thin and disposable, keep project state in plain files outside any one harness or model, prune memory and code on a schedule, retest your instructions on each new model, and be ready to burn the factory down. What survives churn is what encodes intent and verification, not what compensates for a model's current weaknesses.
+
+## Garbage mountain
+
+Steve Yegge, who launched the Gas Town orchestrator on January 1 and later built a bespoke factory (Wheelhouse) for his game, says every factory he has seen goes through a phase where "the models get really excited and they build something really cool for you and then it just turns into garbage mountain every single time". He had to "burn the whole thing to the ground a couple times". His explanation: each model generation "can build something that's just a little too big for it to handle", and the next generation has to burn it. His takeaway is that the factory now runs smoothly "despite me having to burn it down and rewrite it about every two months" [Source: raw/youtube-SRhXgeNluIk.md] (transcript).
+
+Yegge locates much of the rot in memory. Agents treat every remark as "the word of law" and write it into an append-only record nobody cleans up, so the store "becomes a garbage dump"; agents show "an aversion to deleting stuff", so he brings in another model to "aggressively slash" it. The same dynamic produced what he calls over-fencing: after he yelled at the factory, agents wrote so many protective rules that one night there was "no legal work left" despite about 2,000 open beads (tasks) [Source: raw/youtube-SRhXgeNluIk.md].
+
+Other builders report the same memory bloat at smaller scale:
+
+- A game developer's status file "once grew to 155 KB and the agents started choking on it"; it now keeps the last ten items, and the rule is to "delete what's no longer true". Sessions kept for days cost more per reply and drift, so each job gets its own session [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md].
+- In a 1,430-PR monorepo, keeping months of markdown specs in git meant "agents burned context reading stale docs and contradicted older decisions"; the root AGENTS.md is now about 5.7 KB and the rest is fetched on demand [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md].
+- An HN commenter turned agent memory off because it "gets clogged up with useless junk real fast and then simply pollutes the context" [Source: raw/news-ycombinator-com-item-50859956.md].
+
+cos-kit takes the opposite position on append-only storage but agrees on the cure. Its source of truth is a lossless append-only SQLite event log, but agents do not load it; they search it on demand, while small orientation files (AGENTS.md, goals.md) are "disposable caches". Its author's rule is "be stateless when you can", which avoids "compaction amnesia, markdown editing drift" [Source: raw/elsehow-cos-kit.md]. The difference from Yegge's garbage dump is not append-only versus mutable but whether the history sits in every agent's context or behind a query. See [hpma-runtime-design.md](hpma-runtime-design.md).
+
+## Code entropy and comprehension debt
+
+Agents add rather than consolidate. James Stryker found that "without rigid constraints the agents will build similar functions in multiple places", and he had to stop agents daily "from piling on complexity to fix a bug" instead of finding the root cause [Source: raw/drawsolve-com-blog-building-with-ai.md]. The game developer's rules: "big files rot fast", so a file over 3,000 lines or a function over 300 fails lint, files near the limit are split before new features, and edits are exact search-and-replace because "rewrites quietly drop things" [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md]. Birgitta Böckeler's summary of OpenAI's harness-engineering report lists "garbage collection" agents that run periodically to find documentation inconsistencies and architecture violations, "fighting entropy and decay" [Source: raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md]. Addy Osmani cites Dex Horthy's nightly cron that fixes exactly one anti-pattern and opens one small PR (pull request) [Source: raw/addyosmani-com-blog-software-factories.md].
+
+Osmani defines comprehension debt as "the widening gap between how much code exists and how much any human still understands". A dark factory "takes it on as fast as it can, with the tests green the whole way"; three to six months in, "you're already drowning in unread code", and the reckoning "will be quiet and late". Horthy reported painstaking manual debugging after about four months of a fully automated factory no human read [Source: raw/addyosmani-com-blog-software-factories.md]. Horthy's deeper claim, via PostHog, is that coding agents are rewarded in training for correctness with "no penalty for eroding codebase maintainability" [Source: raw/newsletter-posthog-com-p-software-factories.md], so better models alone will not fix this. Stanford CodeX warns that the knowledge needed to understand a failure will "have atrophied" [Source: raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md], and a review of 139 HN threads found 86 people asking for ways to keep their understanding of agent-written code [Source: raw/github-com-clickhouse-loom-issue-3498.md]. See [verification-and-review.md](verification-and-review.md).
+
+## Model churn obsoletes scaffolding
+
+Yegge's first two orchestrators "were an attempt to make the LLMs smarter" and were a "complete failure": "I was fighting the bitter lesson. Don't try to make LLM smarter they will get smarter" [Source: raw/youtube-SRhXgeNluIk.md]. Stryker spent five months on an 89-step stateless pipeline; when new frontier models shipped, "significant portions of my original scaffolding were obsolete by week two". He rebuilt it as 15 steps with about 100,000 fewer lines and now advises: "assume the models will eat your clever workarounds every six months" [Source: raw/drawsolve-com-blog-building-with-ai.md]. HN commenters agree. seanmcdirmid built redundancies to correct a model's coding errors, then the next version "just stopped making those coding errors". baconner keeps a benchmark per skill and re-prunes instructions against each new model, because "special sauce promting is not an advantage that lasts more than a couple of months". vasco: "The next model eats all your edge" [Source: raw/news-ycombinator-com-item-50754860.md].
+
+The same argument is used against factories as products. In "Why doesn't Anthropic ship a software factory?", tptacek says "'factories' are harness work" while Anthropic bets on compounding model improvements; myk9001 says "any elaborate crutches we build around these models go out of date within months"; fy20 says role-based factories were needed when models were weak but "a good prompt often gets you 90% of the way there" now [Source: raw/news-ycombinator-com-item-50859956.md]. Earlier, IncreasePosts observed that capabilities layered onto agents get "subsumed by the agent itself", and nobody talks about prompt engineering any more; dada216 replied that context engineering is "alive and well", and past 25k lines of code coordination still matters [Source: raw/news-ycombinator-com-item-50645541.md].
+
+Practitioners also feel churn in their own setups. Asked whether "the model is eating the harness", Florian Buetow agreed: he started as "a big fan of guardrails", found they "became just a blocker" for frontier models and loosened the leash, yet expects hard guardrails to stay for cheaper open-weight models and cost reduction. He also argues a factory helps against churn, since a skill set that works today is beaten "three months later", and a factory that logs everything can rerun old work under a new workflow for a direct comparison [Source: raw/youtube-tnokpn0xs8c.md]. Snowflake's Vivek Raghunathan deliberately builds "the shady thing" that works 30% of the time, expecting models to reach 100% within three to six months, and says a company's mission "cannot be to chase your tail on which model is out" [Source: raw/youtube-dx9WXeDSg7I.md]. A speaker in the JetBrains interview notes engineers default to one model for everything because "everything is just moving so fast" [Source: raw/youtube-hk0wDHSJ8nA.md].
+
+> CONTRADICTION: The bitter-lesson camp (Yegge, Stryker, tptacek, myk9001) says scaffolding is temporary and models will absorb it. The architecture camp says some of it cannot be absorbed: latentsea argues "there are parts of the car that are inedible to the model" (CI/CD, control structures) [Source: raw/news-ycombinator-com-item-50859956.md], and Osmani says the maintainability safety net "has to live outside the model, because the model won't supply it" [Source: raw/addyosmani-com-blog-software-factories.md]. The sources roughly agree on a split: scaffolding that compensates for a model's weakness is disposable; scaffolding that records your intent, constraints and verification is not.
+
+## Harness-independent project state
+
+When models rotate quickly, state tied to one harness becomes a liability. A highly upvoted r/ClaudeAI reply on a model comparison: "Create your project, plan, documentation etc. in a way that's independent of the agent", then switch to whichever model leads; another commenter calls one model "the goat" likely "for the next 2 weeks" [Source: raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md]. cos-kit is "model- and harness-agnostic", switching agents between `claude`, `codex` and `agy` "on the fly" against one shared event log, and its author's stated philosophy is to "stay out of the models' way" [Source: raw/elsehow-cos-kit.md]. A commenter on the 1,070-run report kept an important rule "in my head for weeks, which worked fine until I switched tools and the new one knew none of it" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. The game developer's version: "The next session only knows what was written down", backed by a decision log that includes rejected ideas [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md]. See [agent-readiness-preparing-the-codebase.md](agent-readiness-preparing-the-codebase.md).
+
+## Practices that survive churn
+
+| Practice | Why it survives | Source |
+|---|---|---|
+| Thin wrappers over native agent CLIs | Little to throw away when models improve | [Source: raw/elsehow-cos-kit.md] |
+| Plain-file or SQLite state outside the harness | Portable across models and tools | [Source: raw/elsehow-cos-kit.md] |
+| Bounded status files, decision logs with rejections | Prevents memory bloat and re-litigated decisions | [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md] |
+| Per-skill benchmarks rerun on each model release | Finds instructions the new model no longer needs | [Source: raw/news-ycombinator-com-item-50754860.md] |
+| Scheduled cleanup agents | Fights code and documentation entropy | [Source: raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md] |
+| Types, test seams, clear boundaries | Safety net the model will not supply | [Source: raw/addyosmani-com-blog-software-factories.md] |
+| Invest where results improve as models improve | Avoids building what the next model makes obsolete | [Source: raw/drawsolve-com-blog-building-with-ai.md] |
+| Planned burn-downs | Accepts that rot outpaces pruning | [Source: raw/youtube-SRhXgeNluIk.md] |
+
+## Sources
+
+- [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md): garbage mountain, burn-downs, memory as a garbage dump, over-fencing, fighting the bitter lesson (transcript).
+- [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md): 89-step pipeline obsolete by week two; duplicated functions.
+- [raw/news-ycombinator-com-item-50754860.md](../raw/news-ycombinator-com-item-50754860.md): obsolete workarounds, retesting skills per model.
+- [raw/news-ycombinator-com-item-50859956.md](../raw/news-ycombinator-com-item-50859956.md): "factories are harness work", crutches out of date, inedible parts, memory clogging.
+- [raw/news-ycombinator-com-item-50645541.md](../raw/news-ycombinator-com-item-50645541.md): capabilities subsumed by agents, and the rebuttal.
+- [raw/elsehow-cos-kit.md](../raw/elsehow-cos-kit.md): stateless runs, append-only log with disposable caches, harness-agnostic design.
+- [raw/addyosmani-com-blog-software-factories.md](../raw/addyosmani-com-blog-software-factories.md): comprehension debt, Horthy's four-month dark factory, nightly cleanup cron.
+- [raw/newsletter-posthog-com-p-software-factories.md](../raw/newsletter-posthog-com-p-software-factories.md): training rewards correctness, not maintainability.
+- [raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md](../raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md): garbage-collection agents.
+- [raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md](../raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md): status-file bloat, file-size limits, decision logs.
+- [raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md](../raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md): stale docs in git, small AGENTS.md.
+- [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md): rules lost on switching tools.
+- [raw/youtube-tnokpn0xs8c.md](../raw/youtube-tnokpn0xs8c.md): guardrails as blockers for frontier models (transcript).
+- [raw/youtube-dx9WXeDSg7I.md](../raw/youtube-dx9WXeDSg7I.md): build the 30% version and let models catch up (transcript).
+- [raw/youtube-hk0wDHSJ8nA.md](../raw/youtube-hk0wDHSJ8nA.md): engineers defaulting to one model amid churn (transcript).
+- [raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md](../raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md): atrophy of the knowledge needed to debug failures.
+- [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md): demand for keeping human understanding of agent code.
+- [raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md](../raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md): r/ClaudeAI advice on agent-independent project state (no primary file).
+
+## Related
+
+- [Getting Started Playbook: Building Your First Software Factory](getting-started-playbook.md) — planning for rot and rebuilds (Step 8)
+- [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — decision logs, code-shape rules and AGENTS.md hygiene
+- [HPMA Runtime Design](hpma-runtime-design.md) — event logs as source of truth with disposable orientation files
+- [Verification and Review](verification-and-review.md) — comprehension debt and keeping humans able to review
+- [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — pruning skills and turning corrections into checks
+- [Criticisms and Open Debates](criticisms-and-open-debates.md) — "factories are harness work" as a critique
+- [harness-engineering-kb: thin-harness-fat-skills.md](https://github.com/newton20/harness-engineering-kb/blob/master/wiki/thin-harness-fat-skills.md): thin-harness design in the sister knowledge base.
+- [Factory Reference Architecture](factory-reference-architecture.md) — which components to keep thin and disposable
+
+## Open Questions
+
+- Is a two-month burn-down cycle (Yegge) typical, or a product of running 50 agents on one codebase? No other source reports a rebuild cadence.
+- Does append-only memory help (cos-kit) or hurt (Yegge)? The distinction drawn here (queried versus loaded into context) is an inference from the two descriptions, not something either source tested.
+- If training does not reward maintainability (Horthy), which entropy controls stay necessary as models improve, and which will models absorb?
+- How should a team decide which parts of its harness to delete after a model release? Only baconner's per-skill benchmark approach is described.
