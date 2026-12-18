@@ -507,5 +507,53 @@
     ],
     "fetched_at": "2026-12-16T23:03:20.093Z",
     "replies_fetched": 4
+  },
+  "https://news.ycombinator.com/item?id=50902486": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-50902486.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "comments": 9,
+    "fetched_at": "2026-12-18T17:01:13.509Z"
+  },
+  "https://x.com/jmwind/status/2133007274528379291": {
+    "status": "fetched",
+    "file": "raw/jmwind-2133007274528379291.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [],
+    "fetched_at": "2026-12-18T17:01:14.867Z",
+    "replies_fetched": 104
+  },
+  "https://x.com/marcinperlak/status/2133181061953712202": {
+    "status": "fetched",
+    "file": "raw/marcinperlak-2133181061953712202.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-18T17:01:15.687Z",
+    "replies_fetched": 9
+  },
+  "https://x.com/hexudong08/status/2133446344727462307": {
+    "status": "fetched",
+    "file": "raw/hexudong08-2133446344727462307.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://galfrevn.com/articles/agent-swarm"
+    ],
+    "fetched_at": "2026-12-18T17:01:16.443Z",
+    "replies_fetched": 7
+  },
+  "https://x.com/poteto/status/2133398629218210138": {
+    "status": "fetched",
+    "file": "raw/poteto-2133398629218210138.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/i/status/2133007274528379291"
+    ],
+    "fetched_at": "2026-12-18T17:01:17.287Z",
+    "replies_fetched": 102
   }
 }

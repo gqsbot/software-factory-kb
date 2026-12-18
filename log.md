@@ -101,3 +101,9 @@ Append-only log of all operations.
 - **2026-12-16T23:03:19.318Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/hexudong08/status/2132838435173843139 → raw/hexudong08-2132838435173843139.md (4 replies)
 - **2026-12-16T23:03:20.093Z** — Ingested tweet via x_api_v2_text: https://x.com/pauldix/status/2132961835397664934 → raw/pauldix-2132961835397664934.md (4 replies)
 - **2026-12-16T23:03:20.100Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-18T17:01:13.509Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=50902486 → raw/news-ycombinator-com-item-50902486.md
+- **2026-12-18T17:01:14.867Z** — Ingested tweet via x_api_v2_text: https://x.com/jmwind/status/2133007274528379291 → raw/jmwind-2133007274528379291.md (104 replies)
+- **2026-12-18T17:01:15.688Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/marcinperlak/status/2133181061953712202 → raw/marcinperlak-2133181061953712202.md (9 replies)
+- **2026-12-18T17:01:16.443Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/hexudong08/status/2133446344727462307 → raw/hexudong08-2133446344727462307.md (7 replies)
+- **2026-12-18T17:01:17.287Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/poteto/status/2133398629218210138 → raw/poteto-2133398629218210138.md (102 replies)
+- **2026-12-18T17:01:17.288Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
