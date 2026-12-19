@@ -555,5 +555,106 @@
     ],
     "fetched_at": "2026-12-18T17:01:17.287Z",
     "replies_fetched": 102
+  },
+  "https://x.com/UberEng/status/2133247173173408237": {
+    "status": "fetched",
+    "file": "raw/UberEng-2133247173173408237.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2124992042837442560"
+    ],
+    "fetched_at": "2026-12-19T17:46:17.729Z",
+    "replies_fetched": 97
+  },
+  "https://x.com/ClaudeDevs/status/2133677663692947473": {
+    "status": "fetched",
+    "file": "raw/ClaudeDevs-2133677663692947473.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+    ],
+    "fetched_at": "2026-12-19T17:46:18.501Z",
+    "replies_fetched": 100
+  },
+  "https://x.com/varunshenoy_/status/2133673232460845221": {
+    "status": "fetched",
+    "file": "raw/varunshenoy_-2133673232460845221.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2133665287367188480"
+    ],
+    "fetched_at": "2026-12-19T17:46:19.283Z",
+    "replies_fetched": 42
+  },
+  "https://x.com/daniel_mac8/status/2133698894164791514": {
+    "status": "fetched",
+    "file": "raw/daniel_mac8-2133698894164791514.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/claudedevs/status/2133677663692947473"
+    ],
+    "fetched_at": "2026-12-19T17:46:20.040Z",
+    "replies_fetched": 33
+  },
+  "https://x.com/bcherny/status/2133385146942529738": {
+    "status": "fetched",
+    "file": "raw/bcherny-2133385146942529738.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-19T17:46:20.848Z",
+    "replies_fetched": 103
+  },
+  "https://x.com/addyosmani/status/2133821323004760171": {
+    "status": "fetched",
+    "file": "raw/addyosmani-2133821323004760171.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2133335290442067968"
+    ],
+    "fetched_at": "2026-12-19T17:46:21.848Z",
+    "replies_fetched": 114
+  },
+  "https://x.com/danrobinson/status/2134060291562561814": {
+    "status": "fetched",
+    "file": "raw/danrobinson-2134060291562561814.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [],
+    "fetched_at": "2026-12-19T17:46:22.741Z",
+    "replies_fetched": 88
+  },
+  "https://x.com/pauliusztin_/status/2133497938533884308": {
+    "status": "fetched",
+    "file": "raw/pauliusztin_-2133497938533884308.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2132897302838685696"
+    ],
+    "fetched_at": "2026-12-19T17:46:23.478Z",
+    "replies_fetched": 8
+  },
+  "https://news.ycombinator.com/item?id=50958822": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-50958822.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "comments": 141,
+    "fetched_at": "2026-12-19T17:46:24.396Z"
+  },
+  "https://x.com/hkarthik/status/2133617899084685604": {
+    "status": "fetched",
+    "file": "raw/hkarthik-2133617899084685604.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-19T17:46:25.143Z",
+    "replies_fetched": 22
   }
 }
