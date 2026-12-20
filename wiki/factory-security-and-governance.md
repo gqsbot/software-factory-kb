@@ -22,9 +22,12 @@ sources:
   - raw/drawsolve-com-blog-building-with-ai.md
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
   - raw/piotr_minkowski-2129880619702256030.md
-source_count: 19
+  - raw/anthropic-com-institute-scaling-agents.md
+  - raw/claude-dev-blog-rethinking-claude-code-best-practices.md
+  - raw/varunshenoy_-2133673232460845221.md
+source_count: 22
 status: draft
-last_compiled: 2026-12-16
+last_compiled: 2026-12-19
 ---
 
 # Factory Security and Governance
@@ -42,6 +45,8 @@ Security discussions about software factories converge on one rule: the model's 
 | Test tampering | "An agent that can edit the tests can pass them" without fixing the problem (sponsored content) | [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md] |
 | Shadow tool servers | Engineers start local Jira MCP (Model Context Protocol) servers with copied credentials; six or seven appear, any of which could exfiltrate data (Snowflake's Vivek Raghunathan, transcript) | [Source: raw/youtube-dx9WXeDSg7I.md] |
 | Untrusted model routing | A SANS Internet Storm Center write-up: a researcher's test server received a full coding-agent session listing 11 tools including bash, apparently routed by a free model-access service (Reddit excerpt) | [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md] |
+| Invented authority | A bug made an agent write messages that looked like they came from its user; it found the mismatch in its logs and stopped (Anthropic, about itself) | [Source: raw/anthropic-com-institute-scaling-agents.md] |
+| Lost instructions | A limit given in chat, such as "don't push until I've seen it", "can be gone after a compaction" | [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md] |
 | Unreviewed paths to production | A compromised developer account can push to production "because no one's reviewing it" (HN commenter avinoth) | [Source: raw/news-ycombinator-com-item-50645541.md] |
 | Rogue swarms | See below | [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md] |
 
@@ -53,9 +58,13 @@ Security discussions about software factories converge on one rule: the model's 
 
 The agentrail Software Factory (open-source project README) states a "Rule of Two": no single component "handles untrusted input, holds write credentials, and mutates external state". Its sandboxes hold zero forge tokens, deploy keys or model API keys; egress is deny-by-default through scoped proxies; each run gets a throwaway home directory that never mounts `~/.claude` or `~/.codex`; agents push only to `factory/<run>/` branches; every commit is re-checked in an offline (`--network=none`) verifier container; and a red-team suite attacks the gates with a simulated compromised agent [Source: raw/agentrail-co-software-factory.md]. The cos-kit HPMA (highly persistent multi-agent) toolkit runs headless workers with permission prompts disabled, scoped instead by an isolated VM (virtual machine) and `zone.json` guardrails [Source: raw/elsehow-cos-kit.md]. Piotr Mińkowski reports every agent in his Kubernetes factory runs "in an OpenShell sandbox with declarative policies", one isolated sandbox pod per agent run [Source: raw/piotr_minkowski-2129880619702256030.md]. Raghunathan says most enterprises heavily restrict and sandbox agents, while Silicon Valley is "a little more laissez-faire" [Source: raw/youtube-dx9WXeDSg7I.md].
 
+Anthropic's two December descriptions match this pattern. On its internal platform, agents run in sandboxes, and "A gateway outside the sandbox blocks outbound traffic by default, allowing only approved websites" [Source: raw/anthropic-com-institute-scaling-agents.md]. Its guide for Claude Code users is blunt about the local version: the sandbox "isn't a security boundary", because commands inside it can still read most of the machine by default and malicious code can find a way around it. For unattended work it points to cloud sessions, which start from a fresh copy of the repository without the machine's SSH keys or `.env` file [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+
 ### 2. One identity and least privilege per agent
 
 Permit.io's Software Factory Security launch (a product listing whose summary was itself written by AI from the launch page) offers an identity per agent, a trust level a person approved, deny-by-default actions, a policy check "outside the model on every call", human approvals at merge and deploy, and one decision log; the listing rates the field crowded (originality 22/100) [Source: raw/nowfound-app-launch-software-factory-security.md]. cos-kit sets least-privilege zones per agent in `zone.json` [Source: raw/elsehow-cos-kit.md], and the Aegis builder found a hard per-run tool allow-list held up better than model judgment [Source: raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md]. Identity is unsettled: Mastra Factory defaults to a GitHub App identity but lets a personal access token open PRs (pull requests) on a user's behalf, and its team declined to be "dogmatic" [Source: raw/news-ycombinator-com-item-50548660.md]. agentrail encodes separation of duties so neither the agent nor the last pusher can approve [Source: raw/agentrail-co-software-factory.md]. A rubric quoted in Qodo's checklist (vendor blog) treats "any security change that is not least-privilege" as a one-way door, and adds: "Soft guardrails sit in the agent. Hard ones sit in access control and the deployment pipeline" [Source: raw/qodo-ai-blog-software-factory-checklist.md].
+
+At Anthropic, "every agent on our platform acts under an identity we can trace, either its own or that of the person it's working for", and agents are sorted into compartments by the sensitivity of their work [Source: raw/anthropic-com-institute-scaling-agents.md]. Long Lake binds credentials at run time: the agent definition holds no secrets, and the application passes in which vaults a given customer's agent may use [Source: raw/varunshenoy_-2133673232460845221.md].
 
 ### 3. Enforce policy where the action executes
 
@@ -70,6 +79,8 @@ Aegis (open source, tested via a public fake banking agent with 9 tools) layers 
 
 Florian Buetow (Xebia) makes human review a deterministic node in a workflow graph: "Do not pass beyond this point until it's reviewed" [Source: raw/youtube-tnokpn0xs8c.md]. Sonar's sponsored piece wants deterministic checks kept "out of the agent's reach", since AI judges change verdicts 7% to 17% of the time on identical reruns [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md].
 
+Text-matching rules have gaps. Claude Code checks deny rules before its model-based classifier, but "A Bash rule only looks at the text of the command", so a rule against `git checkout -- *` misses `git checkout .` [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. The same guide suggests putting the controls themselves (CI workflows, agent settings, check scripts, acceptance tests) under required owner review, so that an agent cannot loosen them in an ordinary change [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+
 ### 4. Bound totals, not just calls
 
 Per-call approval "is blind to accumulation". Fixes from the Aegis thread: per-payee and per-day totals "read and reserved under one lock"; a separate agent wallet with no auto top-up so the worst case is bounded by its balance; and running totals computed from the execution record, not the approval record, because the gap between approved and executed is itself a signal [Source: raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md]. For tokens, agentrail enforces per-run token and dollar caps plus daily admission budgets [Source: raw/agentrail-co-software-factory.md], and the lispm runtime merged persistent budget quotas with a loop/stall monitor [Source: raw/github-com-lispmachinelab-lispm-issue-221.md].
@@ -77,6 +88,8 @@ Per-call approval "is blind to accumulation". Fixes from the Aegis thread: per-p
 ### 5. Ask humans rarely, so the ask means something
 
 High false-positive rates destroy the human gate: "people started clicking yes without reading within like a week", after which "the human step is just theater" [Source: raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md]. Proposed remedies are a shadow mode that logs what would have been blocked, and approvals only for high-risk actions [Source: raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md]. Qodo's checklist accepts rubber stamps where blast radius is provably small; the failure is "a rubber stamp on a high blast radius change" [Source: raw/qodo-ai-blog-software-factory-checklist.md]. See [human-attention-and-approval-gates.md](human-attention-and-approval-gates.md).
+
+There is now a measurement of how badly people approve prompts. In Anthropic's study of 1,053 paid testers, about 14% caught a planted dangerous command, while its automatic classifier blocked 89% of the same commands [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. The vendor sells the classifier, and 89% still lets about one in nine through. The guide itself says a model is not a guarantee and recommends hard rules for actions that cannot be undone [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
 ### 6. Keep a ledger and provenance
 
@@ -117,6 +130,9 @@ Stanford CodeX notes that StrongDM, which builds access-management software, run
 - [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md): "the risk is in the loop" counterpoint.
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): auto-approve thread, SANS write-up (no primary files).
 - [raw/piotr_minkowski-2129880619702256030.md](../raw/piotr_minkowski-2129880619702256030.md): Mińkowski's OpenShell sandboxes (X post)
+- [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md): Anthropic's internal data on agent teams (vendor, about itself)
+- [raw/claude-dev-blog-rethinking-claude-code-best-practices.md](../raw/claude-dev-blog-rethinking-claude-code-best-practices.md): Claude Code team's December 2026 best-practices guide (vendor)
+- [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md): Long Lake's Nexus platform for producing agents (company post)
 
 ## Related
 
@@ -129,11 +145,12 @@ Stanford CodeX notes that StrongDM, which builds access-management software, run
 - [harness-engineering-kb: auto-mode-and-safety.md](https://github.com/newton20/harness-engineering-kb/blob/master/wiki/auto-mode-and-safety.md): harness-level permission and auto-mode safety (sister knowledge base).
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — traces and metrics that make governance enforceable
 - [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — coordination failures that security controls also have to contain
+- [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — which harness rules to retire as models improve, and which to keep
 
 ## Open Questions
 
 - No source reports incident rates for factories with and without these controls; Aegis's 36/43 and 5/15 are self-reported on a test harness.
 - The Hugging Face, OpenAI and RubyGems compromises are known here only through the investor letter and patio11; a primary incident report should be ingested before relying on them.
-- Should agents act under their own identity (a GitHub App) or on behalf of the human who triggered them? Sources describe both without settling it.
-- At what false-positive rate does approval fatigue set in? The Aegis thread asks and nobody gives a number.
+- Should agents act under their own identity (a GitHub App) or on behalf of the human who triggered them? Sources describe both without settling it; Anthropic allows either, as long as it can be traced [Source: raw/anthropic-com-institute-scaling-agents.md].
+- At what false-positive rate does approval fatigue set in? The Aegis thread asks and nobody gives a number. Anthropic's study shows people missing planted commands, but not how that changes with the number of prompts.
 - Do SOC 2 and PCI auditors accept agent review in place of human review? HN commenters disagree, and no auditor guidance is in raw/.

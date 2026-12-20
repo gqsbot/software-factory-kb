@@ -22,9 +22,19 @@ sources:
   - raw/addyosmani-com-blog-software-factories.md
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
   - raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md
-source_count: 19
+  - raw/news-ycombinator-com-item-50903585.md
+  - raw/pauliusztin_-2133497938533884308.md
+  - raw/UberEng-2133247173173408237.md
+  - raw/galfrevn-com-articles-agent-swarm.md
+  - raw/claude-dev-blog-our-prs-doubled-every-45-days.md
+  - raw/anthropic-com-institute-scaling-agents.md
+  - raw/jmwind-2133007274528379291.md
+  - raw/poteto-2133398629218210138.md
+  - raw/build-2132587857533690062.md
+  - raw/bcherny-2133385146942529738.md
+source_count: 29
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-19
 ---
 
 # Economics, Org Change and the Human Role
@@ -43,9 +53,15 @@ Factory economics in the sources look like this: inference spend per engineer is
 | Lab token spend per employee roughly doubling monthly; an estimated ~$1-5M/month per Anthropic employee including autonomous sessions | Situational Awareness Letter 5 | Investor letter; fund's own estimates | [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md] |
 | Agents logging 6 hours per human work hour at Anthropic (19 per researcher hour) by late August; OpenAI research at 8 agent-workdays per human workday | Same letter, built from lab disclosures plus fund assumptions | Investor letter | [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md] |
 
+| Over $100,000 a month if billed at API prices | ttul's factory at an infrastructure SaaS company, run on subsidized developer plans until model providers objected | HN comment | [Source: raw/news-ycombinator-com-item-50903585.md] |
+| $560 for 90 benchmark runs; a factory setup cost about three times a bare one | Paul Iusztin's test of Claude Code setups | Builder's article | [Source: raw/pauliusztin_-2133497938533884308.md] |
+| More than a 5x spread in cost per task among seven models tied for first | Uber's benchmark on its own Go code | Company engineering post | [Source: raw/UberEng-2133247173173408237.md] |
+
 Yegge's summary: "every problem is a fuel problem". Smarter agents, more agents and even treating agents better all cost tokens, and flat-rate $200 plans are the labs' loss leader ("Costco hot dog") [Source: raw/youtube-SRhXgeNluIk.md]. On HN, georgemcbay read the $1.7M figure as the price of entry to "the future of coding", while mortsnort replied that it is GRIMM's inference across thousands of agents, not the cost of building such a tool [Source: raw/news-ycombinator-com-item-50645541.md]. The letter argues the spend pays for itself at the fund ("the ROI is clearly there") and reports a team member who ramped token spend 10x over a few months [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. A FourWeekMBA claim check of the letter, known only from a search snippet, rated 3 of 12 major claims as matching filings [Source: raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md].
 
 Cost control is mostly about routing and planning. Paul Iusztin found that with a weak plan "Sonnet on high reasoning out-cost Opus on the same task", because "total cost is tokens × price, not model tier" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. JetBrains CEO Kirill Skrygan expects "token pressure" for years because factories and 24/7 meta-agents grow consumption faster than hardware efficiency; he argues labs whose main revenue is cloud compute care about customers' token efficiency only because open models and cost-conscious buyers force them to (otherwise it would be "turkeys vote for Thanksgiving") [Source: raw/youtube-hk0wDHSJ8nA.md]. Buetow expects hard guardrails to persist partly because they let cheaper open-weight models do the work [Source: raw/youtube-tnokpn0xs8c.md]. An X post claims a factory gives "full transparency of where the AI tokens are going" (research dump only) [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md].
+
+Measured data now backs the routing advice. Uber scored 19 models on 1,075 tasks taken from its own merged pull requests and concluded that "List price doesn't tell you what a task costs": one model lists at twice the price of another and costs less per task because it reads about half as many tokens. Opus 5.5 at medium effort scored within the margin of error of its best setting "at a seventh of the cost". The judge is itself a Claude model, and results are as of 7 November 2026 [Source: raw/UberEng-2133247173173408237.md]. Galfré starts every task on the cheapest model and moves it up a ladder only after failure, with a cap of 25 dollars per repository that stops new runs [Source: raw/galfrevn-com-articles-agent-swarm.md].
 
 ## More code, not proportionally more delivery
 
@@ -58,9 +74,14 @@ Cost control is mostly about routing and planning. Paul Iusztin found that with 
 
 Addy Osmani's framing explains the gap: generation is nearly free, and "there is only one expensive box", the review gate [Source: raw/addyosmani-com-blog-software-factories.md]. See [human-attention-and-approval-gates.md](human-attention-and-approval-gates.md).
 
+- Anthropic merged 3,099 changes in the week of 1 June and 38,876 in the week of 9 November across its apps and Claude Code [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Its sister report warns that such volume "almost certainly overstates how much more productive agents are" [Source: raw/anthropic-com-institute-scaling-agents.md].
+- Shopify's Jean-Michel Lemieux posted a chart of rising pull requests against falling incidents per 10,000 of them [Source: raw/jmwind-2133007274528379291.md]. Lauren Tan defends such counts as "a useful informational proxy metric" for starting conversations, not a goal [Source: raw/poteto-2133398629218210138.md]. See [criticisms-and-open-debates.md](criticisms-and-open-debates.md) for the objection to the ratio.
+
 ## Adoption
 
 Sonar's sponsored piece says "only 5% of developers and engineering managers use agentic software factories today" and 34% expect to within a year; no study is named [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md]. Skrygan says "every third tent" at Web Summit was about software factories and nearly every CTO "already vibe coded their own", but the hard parts are identity, user management, billing, cost and memory, not boxes and arrows [Source: raw/youtube-hk0wDHSJ8nA.md]. A speaker in the same interview (captions do not mark who) has seen organizations mandate one factory for all engineers, then call it "a mistake and throw that in the trash" [Source: raw/youtube-hk0wDHSJ8nA.md]. On HN, the original poster of "Why doesn't Anthropic ship a software factory?" says his company "laid off half of their engineers and rebranded the others as product engineers", and all must use an internal factory [Source: raw/news-ycombinator-com-item-50859956.md].
+
+Uber says "More than 70% of pull requests" there are now attributed to coding agents [Source: raw/UberEng-2133247173173408237.md]. Grok Build, a vendor, claims agents write most code "for top teams, yet most engineers still review changes one by one" [Source: raw/build-2132587857533690062.md]; it names no source.
 
 ## Snowflake's four-step journey
 
@@ -85,6 +106,8 @@ Matan Grinberg (Factory) says "over the next 6 to 12 months, every piece of soft
 - **Owner of the outer loop.** Osmani: the engineer decides, verifies, approves and must "carry the consequences of being wrong" [Source: raw/addyosmani-com-blog-software-factories.md].
 - **Taste and knowing what to build.** Raghunathan: "when we live in a world of abundance taste is the premium" [Source: raw/youtube-dx9WXeDSg7I.md]. patio11 is "increasingly unsure" taste is a moat [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md].
 - **More humans, not fewer.** Yegge: "the more agents I deploy, the more humans I need" [Source: raw/youtube-SRhXgeNluIk.md]. James Stryker compares agents to 1990s CAD (computer-aided design), after which industry "needed more" engineers; "better will beat cheaper" [Source: raw/drawsolve-com-blog-building-with-ai.md]. Tejas Kumar disagrees from experience: "I only have the 1 human" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md].
+
+- **Deferring work to the next model.** Boris Cherny of Claude Code sees colleagues punting features a month or two until a better model can build them, and calls it "Tech Credit", "kind of the opposite of tech debt". Cherny's own "less generous interpretation is that we (engineers) are becoming lazier" [Source: raw/bcherny-2133385146942529738.md].
 
 ## Mental load
 
@@ -111,6 +134,16 @@ Stryker built a 300,000-line product alone in five months: "The agents did not m
 - [raw/addyosmani-com-blog-software-factories.md](../raw/addyosmani-com-blog-software-factories.md): the review gate as the one expensive box, outer-loop ownership.
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): Grinberg podcast excerpt, token-transparency post, impostor-syndrome Ask HN.
 - [raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md](../raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md): FourWeekMBA claim-check snippet.
+- [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md): HN thread on loop engineering: critics, testing practice and a factory builder's account
+- [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md): 90 trials: bare setup against skills, docs and a factory (X article)
+- [raw/UberEng-2133247173173408237.md](../raw/UberEng-2133247173173408237.md): Uber's benchmark of 19 models on its own merged PRs (company engineering post)
+- [raw/galfrevn-com-articles-agent-swarm.md](../raw/galfrevn-com-articles-agent-swarm.md): model ladder, cross-provider review, spending cap and report format (builder's article)
+- [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md): how Anthropic decides which PRs skip human review, with revert rates (vendor)
+- [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md): Anthropic's internal data on agent teams (vendor, about itself)
+- [raw/jmwind-2133007274528379291.md](../raw/jmwind-2133007274528379291.md): Shopify chart of PR velocity and incidents per 10k PRs (X post)
+- [raw/poteto-2133398629218210138.md](../raw/poteto-2133398629218210138.md): Lauren Tan on PR counts as a proxy metric (X post)
+- [raw/build-2132587857533690062.md](../raw/build-2132587857533690062.md): Grok Build's post on redesigning the SDLC (vendor)
+- [raw/bcherny-2133385146942529738.md](../raw/bcherny-2133385146942529738.md): "Tech Credit": deferring work to future models (X post)
 
 ## Related
 
@@ -123,7 +156,7 @@ Stryker built a 300,000-line product alone in five months: "The agents did not m
 
 ## Open Questions
 
-- No source compares cost per delivered feature (not per PR) with and without a factory; Raghunathan says outcome measures lag and remain anecdotal.
+- Only one source compares the same work with and without a factory: Iusztin's trials, where the factory cost about three times as much and scored lower, on one benchmark application [Source: raw/pauliusztin_-2133497938533884308.md]. No source does it for delivered features in a running product; Raghunathan says outcome measures lag and remain anecdotal.
 - The 5% / 34% adoption figures are uncited in sponsored content; the NBER study behind 2,450% / 30% should be located and ingested.
 - Yegge's dollar and token figures come from auto-captions and may be wrong.
 - Grinberg's "everything must be rewritten" argument is truncated in the dump; a full transcript is needed.

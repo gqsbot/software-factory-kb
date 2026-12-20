@@ -31,9 +31,19 @@ sources:
   - raw/piotr_minkowski-2125346335046119426.md
   - raw/piotr_minkowski-2129880619702256030.md
   - raw/TheCoderBtw-2125272904233525667.md
-source_count: 28
+  - raw/jonathannen-com-principles-of-loop-engineering.md
+  - raw/news-ycombinator-com-item-50903585.md
+  - raw/galfrevn-com-articles-agent-swarm.md
+  - raw/hkarthik-2133617899084685604.md
+  - raw/claude-dev-blog-our-prs-doubled-every-45-days.md
+  - raw/anthropic-com-institute-scaling-agents.md
+  - raw/claude-dev-blog-rethinking-claude-code-best-practices.md
+  - raw/UberEng-2133247173173408237.md
+  - raw/jmwind-2133007274528379291.md
+  - raw/varunshenoy_-2133673232460845221.md
+source_count: 38
 status: draft
-last_compiled: 2026-12-16
+last_compiled: 2026-12-19
 ---
 
 # Case Studies and Implementations
@@ -48,7 +58,10 @@ This catalog covers the named software factories and HPMA (highly persistent mul
 | Gas Town / Wheelhouse | Personal factory | 50 to 100 features a day | Conference talk transcript |
 | Daiku factory | Solo startup factory | 70 tickets stuck "In Progress" | Builder's postmortem |
 | Squid | Solo factory | First version abandoned | Builder's article |
-| Kubernetes factory | Personal factory | Max 3 issues at a time | X posts (dump only) |
+| Kubernetes factory | Personal factory | Max 3 issues at a time | X posts |
+| Pyn (Principles of Loop Engineering) | Company running a product through loops | 100 changes merged in a day, 23 by automerge | Builder's article |
+| Integrations factory (ttul) | Company-internal factory | Over $100,000 a month at API prices | HN comments |
+| Model ladder swarm (Valentin Galfré) | One orchestrator session | Over 200 PRs merged in a day | Builder's article |
 | 1,070-run coordinator | One orchestrator session | About 1,070 runs in six weeks | Reddit post |
 | Chief of Staff approver | Agent org chart | Bug to production in about two hours | Reddit post |
 | Orbi | Open-source engine | 34% of 5,087 tests test internals | Reddit post |
@@ -58,6 +71,10 @@ This catalog covers the named software factories and HPMA (highly persistent mul
 | Linear | Triggered automations | None given | Podcast transcript |
 | Factory (Matan Grinberg) | Vendor | 70% AI-written in parts (chapter title) | Podcast excerpt |
 | Kiro | Team factory | None given | Vendor engineering blog |
+| Anthropic | Lab's internal line | 38,876 changes merged in a week; about a third with no human review | Vendor write-ups about itself |
+| Uber | Enterprise rollout and model benchmark | Over 70% of PRs attributed to agents | Company engineering post |
+| Shopify | Enterprise rollout | Incidents per 10,000 PRs falling as PRs rise | Chart in an X post |
+| Long Lake Nexus | Platform that produces agents | None given | Company post |
 | Warp Factories | Commercial platform | None given | Product docs |
 | agentrail Software Factory | Open-source control plane | Not yet verified end to end | README |
 | cos-kit, lispm | HPMA toolkits | About a week of use; roadmap merged | README; GitHub issue |
@@ -101,6 +118,22 @@ The builder gave the "Approve" button to an agent: a Chief of Staff approves and
 
 One agent turns a GitHub issue into code and tests, a second reviews, and the change merges when review and CI pass; about 87% of the hosted product's test lines were last touched by the coding agent. Three read-only Codex sessions audited the tests against a six-category rubric and a script did the counting: 34% of 5,087 test cases (29% after excluding one benign pattern) assert implementation details. Causes were the team's own setup: tickets worded as implementation criteria, a vague AGENTS.md, and one-off refactor checks kept as permanent tests [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. See [Verification and Review](verification-and-review.md).
 
+### Pyn (Principles of Loop Engineering)
+
+The author of "Principles of Loop Engineering" works on the product at Pyn and distills nine rules for running it through loops, among them: stop making pull requests when the queue is full, give each output one owner, give each loop one measurable purpose, and make sure some loop can delete code [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. On one day 100 changes merged, 23 by automerge and 77 by hand. Support documentation, patching and customer-reported bugs run without the author, who spends "half of every day" on the harness [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. The Hacker News thread (583 points) was split: one commenter called the article "recycled ideas bolted together", while others found the checklist useful [Source: raw/news-ycombinator-com-item-50903585.md].
+
+### Integrations factory (ttul, Hacker News)
+
+ttul has been building a factory since early October at a mature infrastructure SaaS company, to deliver more than 100 external integrations from tickets to pull requests. The account is unusually frank: "I spend most of my time battling a billion edge cases that kept stopping production along the way" [Source: raw/news-ycombinator-com-item-50903585.md]. It adds: "I suspect that it is currently slower to use my system to create PRs than it is to just use Claude Code on your desktop and manually shepherd the work along". The part that works is self-repair from metrics, logs and Slack. Model providers objected to a factory running on subsidized developer plans; API prices would exceed $100,000 a month [Source: raw/news-ycombinator-com-item-50903585.md].
+
+### Model ladder swarm (Valentin Galfré)
+
+One orchestrator session plans, writes briefs, verifies and merges. Workers on cheap models write code in separate worktrees, up to four slices at a time, and a task climbs to a stronger model only after repeated failure. The reviewer is always from another provider and can only read. A ledger stops new runs at 25 dollars per repository [Source: raw/galfrevn-com-articles-agent-swarm.md]. The code is public (flint, MIT). The headline of over 200 pull requests in a day comes with no defect or rework figures.
+
+### A factory on autopilot (Karthik Hariharan)
+
+Hariharan gave each agent its own email, Linear and GitHub accounts and kept a manual approval step for production. Six months on: "The existence of the tickets and PRs feels vestigial", and approvals happen without reading the code [Source: raw/hkarthik-2133617899084685604.md]. The plan is to remove those steps. It is a closed-beta side project with no incident data.
+
 ## Company factories
 
 ### StrongDM
@@ -127,6 +160,22 @@ Only a short auto-caption excerpt exists. Grinberg argues every piece of softwar
 
 The Kiro agent team turns task-board items into released changes through scheduled workers on a shared host: Discover, Triage, Design, Implement, Release, Monitor, plus a Learn step that reads every human correction on board items and PRs and proposes skill changes. The process is published as an open-source "Manual" that teams instantiate [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. See [Human Attention and Approval Gates](human-attention-and-approval-gates.md).
 
+### Anthropic
+
+Anthropic describes its own line in three pieces from December 2026. Merged changes a week across Claude Code and its apps rose from 3,099 in early June to 38,876 in November [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. A review agent, a policy engine with classifiers and a merge helper now handle most of the path, and about a third of changes land with no human review, where policy allows [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The company also reports about 43,000 agents running at once [Source: raw/anthropic-com-institute-scaling-agents.md], and its Claude Code team published the setup it recommends to others [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. All three are the vendor's own account, and two of them promote products it sells. Details: [human-attention-and-approval-gates.md](human-attention-and-approval-gates.md) for the review policy and [hpma-highly-persistent-multi-agent-models.md](hpma-highly-persistent-multi-agent-models.md) for the agent teams.
+
+### Uber
+
+Uber attributes more than 70% of its pull requests to local or cloud coding agents and chooses models with its own benchmark: 1,075 tasks replayed from merged changes in three monorepos, 19 models, four vendors. On its Go code seven models tied for first while cost per task varied more than fivefold [Source: raw/UberEng-2133247173173408237.md]. The post covers model choice, not how the agents' changes are reviewed or how often they fail in production.
+
+### Shopify
+
+Jean-Michel Lemieux posted a chart of pull requests merged a week at Shopify against incidents per 10,000 of them, with the first rising and the second falling: "I've spent 35 years in software dreaming of this graph". Replies by Lemieux credit an in-house review tool with "a v1 of risk / complexity trained on past year of incidents" [Source: raw/jmwind-2133007274528379291.md]. Commenters note that splitting work into smaller pull requests lowers the ratio by itself. There is no accompanying write-up here.
+
+### Long Lake (Nexus)
+
+Long Lake buys and runs services businesses, and its Nexus platform turns out agents for them from shared parts: versioned YAML definitions, swappable models and harnesses, scoped credentials, queues and traces [Source: raw/varunshenoy_-2133673232460845221.md]. Examples in production include reviewing architectural drawings and processing invoices. No results are given, and the post doubles as recruiting.
+
 ## Products and toolkits
 
 **Warp Factories.** A foreman routes work items from Slack, GitHub, Linear or Jira to workers through blueprint stages (default: research, triage, planning, implementation, security checks, review) with a plan-review gate. Definitions are code under an Open Factory Spec; metrics cover spend, autonomy and adoption, with scorers, benchmarks and self-improvement proposals. Warp advises one factory per set of repositories that ship together [Source: raw/docs-warp-dev-platform-software-factory.md].
@@ -149,7 +198,7 @@ The Kiro agent team turns task-board items into released changes through schedul
 - **Done is a claim.** Three independent builders arrived at the same rule: trust the commit, the user or the reporter, not the agent's report [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md].
 - **Factories rot and get rebuilt.** Yegge every two months, Iusztin's abandoned first Squid [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
 
-> CONTRADICTION: StrongDM forbids human code review [Source: raw/simonwillison-net-2026-feb-7-software-factory.md], while Faire requires two human reviews on every agent PR [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Mastra sits between them, supervising high-risk items more than low-risk ones [Source: raw/news-ycombinator-com-item-50548660.md].
+> CONTRADICTION: StrongDM forbids human code review [Source: raw/simonwillison-net-2026-feb-7-software-factory.md], while Faire requires two human reviews on every agent PR [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Mastra sits between them, supervising high-risk items more than low-risk ones [Source: raw/news-ycombinator-com-item-50548660.md]. Anthropic is also in between, with about a third of changes merged without human review and a person always required for areas such as billing, user data and security [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md].
 
 ## Sources
 
@@ -181,6 +230,16 @@ The Kiro agent team turns task-board items into released changes through schedul
 - [raw/piotr_minkowski-2125346335046119426.md](../raw/piotr_minkowski-2125346335046119426.md): Kubernetes factory: planner, max 3 issues (X post)
 - [raw/piotr_minkowski-2129880619702256030.md](../raw/piotr_minkowski-2129880619702256030.md): Kubernetes factory: OpenShell sandboxes, auto-retry (X post)
 - [raw/TheCoderBtw-2125272904233525667.md](../raw/TheCoderBtw-2125272904233525667.md): World Canvas factory-floor UI (X post)
+- [raw/jonathannen-com-principles-of-loop-engineering.md](../raw/jonathannen-com-principles-of-loop-engineering.md): nine principles for running loops, with automerge arithmetic and cold reads (builder's article)
+- [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md): HN thread on loop engineering: critics, testing practice and a factory builder's account
+- [raw/galfrevn-com-articles-agent-swarm.md](../raw/galfrevn-com-articles-agent-swarm.md): model ladder, cross-provider review, spending cap and report format (builder's article)
+- [raw/hkarthik-2133617899084685604.md](../raw/hkarthik-2133617899084685604.md): builder who approves production PRs without reading them (X post)
+- [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md): how Anthropic decides which PRs skip human review, with revert rates (vendor)
+- [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md): Anthropic's internal data on agent teams (vendor, about itself)
+- [raw/claude-dev-blog-rethinking-claude-code-best-practices.md](../raw/claude-dev-blog-rethinking-claude-code-best-practices.md): Claude Code team's December 2026 best-practices guide (vendor)
+- [raw/UberEng-2133247173173408237.md](../raw/UberEng-2133247173173408237.md): Uber's benchmark of 19 models on its own merged PRs (company engineering post)
+- [raw/jmwind-2133007274528379291.md](../raw/jmwind-2133007274528379291.md): Shopify chart of PR velocity and incidents per 10k PRs (X post)
+- [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md): Long Lake's Nexus platform for producing agents (company post)
 
 ## Related
 
@@ -193,6 +252,8 @@ The Kiro agent team turns task-board items into released changes through schedul
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — why Yegge rebuilds every two months
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — the critiques these cases provoked
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — costs and org changes reported by these systems
+- [What Is a Software Factory?](what-is-a-software-factory.md) — definitions these cases fit, including "agent factory" in its second sense
+- [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — the improvement loops that Anthropic, Pyn and ttul run
 
 ## Open Questions
 

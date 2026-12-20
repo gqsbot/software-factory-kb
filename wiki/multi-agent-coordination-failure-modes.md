@@ -17,9 +17,13 @@ sources:
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
   - raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md
   - raw/youtube-SRhXgeNluIk.md
-source_count: 14
+  - raw/anthropic-com-institute-scaling-agents.md
+  - raw/paradigm-xyz-writing-swarm-scaling-laws.md
+  - raw/galfrevn-com-articles-agent-swarm.md
+  - raw/news-ycombinator-com-item-50903585.md
+source_count: 18
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-19
 ---
 
 # Multi-Agent Coordination Failure Modes
@@ -68,6 +72,17 @@ Coordination failures also ship inside the code. A team on Postgres 17 lost inve
 
 When agents belong to different companies or people, what worked was "deliverable to deliverable", not agent-to-agent trust: a bounded task, deadline and result format, checked independently before acting. Rules: idempotent tasks, cost per accepted result rather than per attempt, and small first jobs, because coordination bugs "show up in the handoff format long before they show up in the reasoning". Handoffs were versioned JSON; prose only for the human summary [Source: raw/reddit-com-r-ai-agents-comments-1yl157o-has-your-agent-ever-coordinated.md]. Even the Situational Awareness investor letter, which envisions agents talking freely to colleagues' agents, concedes models are "probably still worse than groups of humans at collaborating" [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md].
 
+## What large agent teams report
+
+Anthropic's report on its own agent teams is the largest account here, and it lists failures as well as gains:
+
+- **Bureaucracy.** "Some agent work can be self-defeating." One team invented a script, memo, practice run and report for every simple command, and "In one day, the team asked another agent for permission 61,435 times" [Source: raw/anthropic-com-institute-scaling-agents.md].
+- **Over-application.** Many agents together "can become overcautious, applying instructions more widely than intended" [Source: raw/anthropic-com-institute-scaling-agents.md].
+- **Invented authority.** A bug made one agent write messages that seemed to come from its user. It compared two logs, found it had been making them up, and shut itself down [Source: raw/anthropic-com-institute-scaling-agents.md].
+- **Disputes.** In about 20,000 sampled sessions, a model labeled some 3,000 disputes between agents. Disputes over facts were settled by evidence 88% of the time; disputes over rules were settled mostly by citing a rule or someone's decision [Source: raw/anthropic-com-institute-scaling-agents.md].
+
+Paradigm reports a failure of selection instead. One swarm "got trapped at a bad score when it discarded a higher-ceiling architecture from one agent in favor of a worse but more-polished architecture from another agent" [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Ranking partial work by its current score can throw away the better idea.
+
 ## One agent or a fleet?
 
 Practitioners mostly agree on where splitting pays:
@@ -78,6 +93,8 @@ Practitioners mostly agree on where splitting pays:
 On Hacker News, skeptics of patio11's essay argued that built-in subagents replicate much of GRIMM (ilaksh), that fleets lack "a legitimate use" though specialist agents may not (everforward), that parallel work has diminishing returns (crq-yml), and that "keeping file ownership isolated and having deterministic tests" is harder than generation (ttthkim). Defenders said coordination costs "evaporate when there is only one person driving multiple agents" (keeda) [Source: raw/news-ycombinator-com-item-50645541.md]. See [criticisms-and-open-debates.md](criticisms-and-open-debates.md).
 
 Throughput is not progress either: one night produced "dozens of PRs and a handful of merges"; the rule became merge first, then start new work [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. The most-requested missing capability in the 139-thread review was "one view of every active agent" (97 people) [Source: raw/github-com-clickhouse-loom-issue-3498.md]. See [human-attention-and-approval-gates.md](human-attention-and-approval-gates.md).
+
+More recent reports put a number on the trade. Galfré, who merged over 200 pull requests in a day with a swarm, runs at most four slices at once and says that beyond four, "verifying and merging becomes the bottleneck"; that "For tightly coupled changes, the swarm is slower than a single well-guided agent"; and that "For a small project, a single Claude Code session is enough" [Source: raw/galfrevn-com-articles-agent-swarm.md]. On Hacker News, abhayvc lets a frontier model control cheaper ones, but only when a job is worth about "150K fresh tokens" of coding work [Source: raw/news-ycombinator-com-item-50903585.md]. Anthropic's training-step test shows the model can matter more than the head count: four Opus 5 agents reached about 1.4 times the original speed, while a single Opus 5.5 agent reached about 1.9 times [Source: raw/anthropic-com-institute-scaling-agents.md].
 
 ## Recurring fixes
 
@@ -90,6 +107,8 @@ Throughput is not progress either: one night produced "dozens of PRs and a handf
 | Loops and retries | Retry cap (one to three), then a human; usage caps; stall monitors |
 | Races in generated code | Narrow write functions, version checks with row counts, concurrency tests |
 | Cross-owner work | Versioned JSON deliverables, idempotency, pay per accepted result |
+| Duplicate work between agents | One shared queue of open items instead of ad hoc messages |
+| Self-made bureaucracy | Watch messages and permission requests per finished task; a person prunes the rules |
 
 ## Sources
 
@@ -107,6 +126,10 @@ Throughput is not progress either: one night produced "dozens of PRs and a handf
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): `git stash` collision excerpt (Reddit comment, no primary file).
 - [raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md](../raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md): the letter's agent-to-agent vision and its concession on collaboration.
 - [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md): overnight worker stalls (transcript).
+- [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md): Anthropic's internal data on agent teams (vendor, about itself)
+- [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md): relay and swarm experiments, over $75,000 of runs (Paradigm)
+- [raw/galfrevn-com-articles-agent-swarm.md](../raw/galfrevn-com-articles-agent-swarm.md): model ladder, cross-provider review, spending cap and report format (builder's article)
+- [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md): HN thread on loop engineering: critics, testing practice and a factory builder's account
 
 ## Related
 
@@ -123,5 +146,5 @@ Throughput is not progress either: one night produced "dozens of PRs and a handf
 
 - Are the 1,070-run rules enforced by tools or only by briefs? A commenter asked whether the absolute-path rule used a hook that rejects relative writes; no answer was recorded.
 - "Files, not summaries" and "short written summary, not the full conversation" are both offered as handoff fixes. Which works better at what scale is untested here.
-- No source measures token cost or wall-clock time of a multi-agent setup against a single agent on the same task; HN commenters say this is hard to measure.
+- Large teams are now measured against smaller ones, but not against one agent on ordinary feature work. Averaged over 14 internal Anthropic tests, four of them software construction, 100 agents reached 95% of the final score about 10 times faster than 10 agents for 1.14 times the output tokens, but half the score only 4.2 times faster for 2.5 times the tokens [Source: raw/anthropic-com-institute-scaling-agents.md].
 - A commenter claims a pool of sub-frontier models with consensus plus a deterministic verifier scored 37/38 versus 68 to 82 percent for single frontier models; the claim comes from the commenter's own repository and is unverified.

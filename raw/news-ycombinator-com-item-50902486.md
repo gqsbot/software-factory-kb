@@ -5,7 +5,11 @@ author: opwizardx
 date: 2026-12-15
 fetched: 2026-12-18
 type: forum-thread
-status: raw
+status: compiled
+compiled_to:
+  - wiki/criticisms-and-open-debates.md
+  - wiki/hpma-highly-persistent-multi-agent-models.md
+compiled_date: 2026-12-19
 source_method: hn_algolia_api
 points: 39
 linked_url: https://www.anthropic.com/institute/scaling-agents

@@ -1,12 +1,12 @@
 ---
 title: "Knowledge Base Index"
 type: index
-generated: 2026-12-16
+generated: 2026-12-20
 ---
 
 # Knowledge Base Index
 
-**15 articles** | Last generated: 2026-12-16
+**15 articles** | Last generated: 2026-12-20
 
 ## Articles
 

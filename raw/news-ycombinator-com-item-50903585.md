@@ -5,7 +5,17 @@ author: goatley
 date: 2026-12-15
 fetched: 2026-12-16
 type: forum-thread
-status: raw
+status: compiled
+compiled_to:
+  - wiki/agent-readiness-preparing-the-codebase.md
+  - wiki/case-studies-and-implementations.md
+  - wiki/criticisms-and-open-debates.md
+  - wiki/economics-org-change-and-the-human-role.md
+  - wiki/human-attention-and-approval-gates.md
+  - wiki/multi-agent-coordination-failure-modes.md
+  - wiki/outer-loop-improving-the-factory.md
+  - wiki/verification-and-review.md
+compiled_date: 2026-12-19
 source_method: hn_algolia_api
 points: 583
 linked_url: https://jonathannen.com/principles-of-loop-engineering/

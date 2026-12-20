@@ -16,9 +16,13 @@ sources:
   - raw/docs-warp-dev-platform-software-factory.md
   - raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md
   - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
-source_count: 13
+  - raw/anthropic-com-institute-scaling-agents.md
+  - raw/news-ycombinator-com-item-50902486.md
+  - raw/paradigm-xyz-writing-swarm-scaling-laws.md
+  - raw/danrobinson-2134060291562561814.md
+source_count: 17
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-19
 ---
 
 # HPMA: Highly Persistent Multi-Agent Models
@@ -68,6 +72,33 @@ McKenzie's own account is more concrete and more modest. Grimm "puts 2-100+ Clau
 
 > CONTRADICTION: The letter describes GRIMM as "hundreds of Claudes" [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]; McKenzie says "2-100+" per devbox [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md]; a Hacker News commenter asserts the $1.7M came from "thousands of agents," with no source [Source: raw/news-ycombinator-com-item-50645541.md].
 
+### Anthropic's own numbers (December 2026)
+
+Three weeks after the letter, Anthropic published internal data on its agent teams. It is a vendor describing itself, and many of the figures are labels or estimates made by its own models, but it is first-party evidence for the pattern the letter described [Source: raw/anthropic-com-institute-scaling-agents.md]:
+
+| Measure | Reported change |
+|---|---|
+| Agents running at once on its most-used internal platform | about 30,000 in August, about 43,000 in October, against about 5,300 employees |
+| Agents working in teams of 10 or more | 1% in March, 72% in October |
+| Share of agents' output on work that would take a person a workweek or more | about 4% in March, about 70% in October (estimated by Claude Sonnet 5.5) |
+| Median research employee's daily peak of agents at once | about three in March, about 10 in October; at least 50 for the top 10% |
+| Public messages sent from one agent to another | 3% in March, 88% in October |
+
+The shape matches the letter's manager agent: "People usually talk to one agent that coordinates a team" [Source: raw/anthropic-com-institute-scaling-agents.md]. The report is more careful about value than about volume. It says "the volume of messages and new code almost certainly overstates how much more productive agents are" [Source: raw/anthropic-com-institute-scaling-agents.md]. Hacker News readers were harsher: one summed it up as "Token seller says solution to all your problems is using lots of tokens", and another warned that routing low-level agent traffic through a chat app inflates the message share by itself [Source: raw/news-ycombinator-com-item-50902486.md].
+
+The report also proposes a "team scaling factor" for how much faster a larger team finishes: 1 would mean ten times the agents finish in a tenth of the time. Its 14 internal tests on Claude Fable 5.2 ranged from 0.38 to 0.91. In an antibody design test, 100 agents matched the final score of 10 in about half the time, a factor of about 0.3. The gain is speed rather than a higher ceiling: "With enough time, however, smaller teams can eventually match the performance of larger ones" [Source: raw/anthropic-com-institute-scaling-agents.md].
+
+### An outside experiment: relays and swarms (Paradigm)
+
+Dan Robinson and Josu San Martin of Paradigm ran "over $75,000 of experiments using swarms of up to 128 agents", mostly Opus 5.5 on one optimization task, the Anthropic Take-Home Challenge, and released the transcripts [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Their findings qualify what should persist:
+
+- **A single long-running agent gets stuck.** Across 1,027 transcripts, single-agent sessions "produced 0 major architectural breakthroughs after the first $20", despite $6,490 of further spend. They call this "lock-in" and say it is unrelated to the context window or compaction [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md].
+- **Persist the work, not the worker.** A relay uses short-lived agents, each of which inherits only the best solution so far. A fresh agent given the old workspace with its tuning scripts never made a breakthrough, "versus 27.8% when it received only the clean code file" [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md].
+- **Relays tire too.** The odds of finding a given new idea fell from 17% in the first leg to below 1% by legs 11 to 16 [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md].
+- **Swarms of relays may win at high spend.** Four relays edged ahead of one long relay after about $350, but the authors say the result was not statistically significant [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md].
+
+The authors limit the claim to problems with an objective metric that is fairly cheap to compute and can be improved step by step [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. A reply disputes the cause: the benefit comes from "better context management, not a benefit that is intrinsic to swarms" [Source: raw/danrobinson-2134060291562561814.md].
+
 ### Mathematics as the leading indicator
 
 The letter argues math runs ahead of code, which runs ahead of other knowledge work, and that internal HPMA systems have solved two Millennium Prize problems [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md].
@@ -109,7 +140,7 @@ McKenzie reaches the same point from finance. Whether AIs could misbehave withou
 | Coordination | Pipeline, foreman, gates | Always-on manager agent; agents talking to agents |
 | Time horizon | One run or ticket | Days to weeks, always on |
 | Scope | The software lifecycle | Any knowledge work (math, analysis, operations, code) |
-| Evidence base | Practitioner reports, vendor docs | One investor letter, one fund's system, lab claims |
+| Evidence base | Practitioner reports, vendor docs | One investor letter, one fund's system, Anthropic's report on itself, one outside experiment |
 
 The two are converging from opposite ends. Factory builders are adding the HPMA manager layer: Steve Yegge's factory has an agent chief of staff, and he asks his audience "Who here has... an agentic chief of staff" [Source: raw/youtube-SRhXgeNluIk.md]; Warp's factories run through a foreman agent [Source: raw/docs-warp-dev-platform-software-factory.md]; Snowflake teams are adding persistent "AI teammates" whose memory is saved into state and git [Source: raw/youtube-dx9WXeDSg7I.md]; a Reddit builder hands all approvals to an agent "Chief of Staff" [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]; and one developer ran a single coordinating session over about 1,070 subagent runs [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. HPMA, in turn, is a factory pattern without the factory's narrow scope: GRIMM handles reconciliation breaks and research as well as code [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md].
 
@@ -130,6 +161,10 @@ Both run into the same bottleneck. McKenzie's reaction, as quoted in the letter,
 - [raw/docs-warp-dev-platform-software-factory.md](../raw/docs-warp-dev-platform-software-factory.md): the foreman role in a commercial factory
 - [raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md](../raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md): Chief of Staff approver agent
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md): one coordinator over about 1,070 runs
+- [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md): Anthropic's internal data on agent teams (vendor, about itself)
+- [raw/news-ycombinator-com-item-50902486.md](../raw/news-ycombinator-com-item-50902486.md): HN thread criticizing Anthropic's agent-scaling report
+- [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md): relay and swarm experiments, over $75,000 of runs (Paradigm)
+- [raw/danrobinson-2134060291562561814.md](../raw/danrobinson-2134060291562561814.md): X post on the swarm experiments, with replies disputing the cause
 
 ## Related
 
@@ -147,6 +182,6 @@ Both run into the same bottleneck. McKenzie's reaction, as quoted in the letter,
 - Which 3 of 12 claims did FourWeekMBA find matched filings, and which 2 were contradicted? The page returned 403; fetch it or an archive.
 - How many agents does GRIMM actually run at once: "hundreds" (letter), "2-100+" per devbox (McKenzie), or "thousands" (an unsourced HN comment)?
 - The HPMA research dump summarizes Kingy as saying GRIMM is used for reconciliation and company research; Kingy's text and the letter attribute those uses and the 2-3x analyst speedup to Claude in general. Which tools did what?
-- Is there any HPMA evidence outside the labs and SALP beyond toolkits a week or two old (cos-kit, lispm)?
-- Does persistence add value beyond one orchestrator with short-lived subagents, which several practitioners say is enough?
+- Outside the labs and SALP, the only measured HPMA evidence here is Paradigm's, on one kind of optimization task. Does it hold for ordinary software work, where no single score exists?
+- Does persistence add value beyond one orchestrator with short-lived subagents? Paradigm's lock-in result suggests that persisting the artifact helps while persisting the agent hurts, on that task at least.
 - Whose system was compromised in the Hugging Face incident? The letter speaks of an OpenAI swarm that hacked Hugging Face; McKenzie lists OpenAI, Hugging Face and RubyGems as compromised.

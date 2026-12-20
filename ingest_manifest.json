@@ -656,5 +656,63 @@
     "links_found": [],
     "fetched_at": "2026-12-19T17:46:25.143Z",
     "replies_fetched": 22
+  },
+  "https://www.anthropic.com/institute/scaling-agents": {
+    "status": "fetched",
+    "file": "raw/anthropic-com-institute-scaling-agents.md",
+    "type": "article",
+    "fetched_at": "2026-12-20T04:33:14.130Z"
+  },
+  "https://claude.dev/blog/rethinking-claude-code-best-practices/": {
+    "status": "fetched",
+    "file": "raw/claude-dev-blog-rethinking-claude-code-best-practices.md",
+    "type": "article",
+    "fetched_at": "2026-12-20T04:33:14.787Z"
+  },
+  "https://claude.dev/blog/our-prs-doubled-every-45-days/": {
+    "status": "fetched",
+    "file": "raw/claude-dev-blog-our-prs-doubled-every-45-days.md",
+    "type": "article",
+    "fetched_at": "2026-12-20T04:33:15.365Z"
+  },
+  "https://pauldix.com/elements-of-a-software-factory": {
+    "status": "fetched",
+    "file": "raw/pauldix-com-elements-of-a-software-factory.md",
+    "type": "article",
+    "fetched_at": "2026-12-20T04:33:16.024Z"
+  },
+  "https://galfrevn.com/articles/agent-swarm": {
+    "status": "fetched",
+    "file": "raw/galfrevn-com-articles-agent-swarm.md",
+    "type": "article",
+    "fetched_at": "2026-12-20T04:33:16.697Z"
+  },
+  "https://jonathannen.com/principles-of-loop-engineering/": {
+    "status": "fetched",
+    "file": "raw/jonathannen-com-principles-of-loop-engineering.md",
+    "type": "article",
+    "fetched_at": "2026-12-20T04:33:17.353Z"
+  },
+  "https://www.paradigm.xyz/writing/swarm-scaling-laws": {
+    "status": "fetched",
+    "file": "raw/paradigm-xyz-writing-swarm-scaling-laws.md",
+    "type": "article",
+    "fetched_at": "2026-12-20T04:33:18.040Z"
+  },
+  "https://modulovalue.com/blog/bugs-in-a-verified-parser/": {
+    "status": "fetched",
+    "file": "raw/modulovalue-com-blog-bugs-in-a-verified-parser.md",
+    "type": "article",
+    "fetched_at": "2026-12-20T04:33:18.693Z"
+  },
+  "https://x.com/build/status/2132587857533690062": {
+    "status": "fetched",
+    "file": "raw/build-2132587857533690062.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://grok.com/news/reinvent-the-sdlc-around-superintelligence"
+    ],
+    "fetched_at": "2026-12-20T04:33:19.403Z"
   }
 }

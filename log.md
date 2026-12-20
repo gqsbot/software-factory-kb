@@ -118,3 +118,15 @@ Append-only log of all operations.
 - **2026-12-19T17:46:24.396Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=50958822 → raw/news-ycombinator-com-item-50958822.md
 - **2026-12-19T17:46:25.143Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/hkarthik/status/2133617899084685604 → raw/hkarthik-2133617899084685604.md (22 replies)
 - **2026-12-19T17:46:25.145Z** — Batch ingest complete: 10 fetched, 0 skipped, 0 failed from 10 URLs
+- **2026-12-20T04:33:14.131Z** — Ingested web article: https://www.anthropic.com/institute/scaling-agents → raw/anthropic-com-institute-scaling-agents.md
+- **2026-12-20T04:33:14.788Z** — Ingested web article: https://claude.dev/blog/rethinking-claude-code-best-practices/ → raw/claude-dev-blog-rethinking-claude-code-best-practices.md
+- **2026-12-20T04:33:15.365Z** — Ingested web article: https://claude.dev/blog/our-prs-doubled-every-45-days/ → raw/claude-dev-blog-our-prs-doubled-every-45-days.md
+- **2026-12-20T04:33:16.024Z** — Ingested web article: https://pauldix.com/elements-of-a-software-factory → raw/pauldix-com-elements-of-a-software-factory.md
+- **2026-12-20T04:33:16.698Z** — Ingested web article: https://galfrevn.com/articles/agent-swarm → raw/galfrevn-com-articles-agent-swarm.md
+- **2026-12-20T04:33:17.353Z** — Ingested web article: https://jonathannen.com/principles-of-loop-engineering/ → raw/jonathannen-com-principles-of-loop-engineering.md
+- **2026-12-20T04:33:18.040Z** — Ingested web article: https://www.paradigm.xyz/writing/swarm-scaling-laws → raw/paradigm-xyz-writing-swarm-scaling-laws.md
+- **2026-12-20T04:33:18.693Z** — Ingested web article: https://modulovalue.com/blog/bugs-in-a-verified-parser/ → raw/modulovalue-com-blog-bugs-in-a-verified-parser.md
+- **2026-12-20T04:33:18.700Z** — Batch ingest complete: 8 fetched, 0 skipped, 0 failed from 8 URLs
+- **2026-12-20T04:33:19.404Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/build/status/2132587857533690062 → raw/build-2132587857533690062.md
+- **2026-12-20T04:33:19.407Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-20T04:52:26.574Z** — Compiled 29 sources into 15 articles. 0 new articles, 15 updated. 15 health issues (all info-level missing cross-links).

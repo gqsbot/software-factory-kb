@@ -5,7 +5,10 @@ author: modulovalue
 date: 2026-12-18
 fetched: 2026-12-19
 type: forum-thread
-status: raw
+status: compiled
+compiled_to:
+  - wiki/verification-and-review.md
+compiled_date: 2026-12-19
 source_method: hn_algolia_api
 points: 541
 linked_url: https://modulovalue.com/blog/bugs-in-a-verified-parser/

@@ -21,9 +21,11 @@ sources:
   - raw/tej-as-blog-ai-software-factories-were-a-mistake.md
   - raw/drawsolve-com-blog-building-with-ai.md
   - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
-source_count: 18
+  - raw/anthropic-com-institute-scaling-agents.md
+  - raw/paradigm-xyz-writing-swarm-scaling-laws.md
+source_count: 20
 status: draft
-last_compiled: 2026-12-15
+last_compiled: 2026-12-19
 ---
 
 # HPMA Runtime Design
@@ -44,6 +46,8 @@ A highly persistent multi-agent (HPMA) runtime is the substrate that keeps many 
 
 Every design has one long-lived manager. The letter's version is "Charlie", a Chief of Staff who understands your work and coordinates hundreds of background agents [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. In practice the coordinator is persistent while workers are not: cos-kit's background wakes "start fresh each turn and query L2 when they need older context" [Source: raw/elsehow-cos-kit.md], Kiro's workers "remember nothing between runs" [Source: raw/kiro-dev-blog-software-factory-human-attention.md], and the Reddit org's agents keep notes in plain text "so it can be wiped and carry on where it left off" [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]. The coordinator also restarts failed work: after an internet outage, the Reddit Chief of Staff saw the job had died and told the product agent "exactly where to pick it up" [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md].
 
+Two December 2026 sources support the split from different sides. Anthropic says its people "usually talk to one agent that coordinates a team" [Source: raw/anthropic-com-institute-scaling-agents.md]. Paradigm's "relays" take stateless workers to the limit: each agent inherits only the best solution so far, not its predecessor's notes or tools, and a reviewing model decides when an agent is stuck. In their tests, single agents that kept running found no major new architecture after the first $20 of spend [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. The lesson for a runtime is to persist the artifact and the score, and to be ready to discard the worker's beliefs. It was shown on an optimization task with a cheap objective metric, not on product work.
+
 ## Requirement 2: the event log is the memory
 
 cos-kit's L2 layer is an append-only SQLite + FTS5 `events` table storing chats from every harness, inbox replies, task updates, worker runs, wakes and optional meeting transcripts verbatim; it is "the source of truth", and `AGENTS.md`, `goals.md` and project notes are "disposable caches" [Source: raw/elsehow-cos-kit.md]. The author's stated prior is "Be stateless when you can", because stateless runs make decisions more reproducible and avoid "compaction amnesia" and "markdown editing drift" [Source: raw/elsehow-cos-kit.md]. AgentRail's append-only log supports deterministic replay of any run [Source: raw/agentrail-co-software-factory.md]. lispm's fourth phase adds hybrid retrieval (BM25 plus embeddings) over that memory and "episodic-to-procedural learning", distilling skills from history rather than by hand [Source: raw/github-com-lispmachinelab-lispm-issue-221.md].
@@ -53,6 +57,8 @@ cos-kit's L2 layer is an append-only SQLite + FTS5 `events` table storing chats 
 ## Requirement 3: tasks with claims, dependencies and leases
 
 Persistent swarms need a shared task structure that survives agent restarts. cos-kit ships a SQLite kanban (`cos task`, `cos board`) with owners per task [Source: raw/elsehow-cos-kit.md]; GRIMM has its task board [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]; lispm moves from point-to-point coordination to a "lease-backed task DAG" and a shared blackboard [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. Loom's task claims "have leases and fences, so two agents do not own the same task", and a task that exhausts its attempts becomes blocked on a person [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Leases matter because a crashed or stalled agent otherwise holds work forever.
+
+Anthropic describes the same need at larger scale. One team working on proofs moved from ad hoc messages to a shared queue of missing lemmas so that agents would not repeat each other's work, and one long-running agent schedules other teams' heavy reads of a central database "much like an air traffic controller assigning takeoff and landing slots", sending only the largest requests to a person [Source: raw/anthropic-com-institute-scaling-agents.md].
 
 ## Requirement 4: isolation, reversibility and provenance
 
@@ -66,6 +72,8 @@ This is where designs diverge. GRIMM's agents "talk to each other" [Source: raw/
 
 lispm's shared blackboard is the runtime-level version of the structured option [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. Loom adds advisory collision warnings: a run declares its intended paths or symbols, and other runs are warned before editing overlapping code; "Nothing is locked" [Source: raw/github-com-clickhouse-loom-issue-3498.md]. For agents from different organizations, one practitioner's rule was "deliverable to deliverable", not agent-to-agent trust: a bounded task, a versioned JSON format, idempotent tasks, cost paid per accepted result, and "one retry, then a person" [Source: raw/reddit-com-r-ai-agents-comments-1yl157o-has-your-agent-ever-coordinated.md].
 
+> CONTRADICTION: Anthropic's agents now talk to each other constantly: 88% of its public internal messages in October ran from agent to agent [Source: raw/anthropic-com-institute-scaling-agents.md]. Paradigm found that swarms of relays "performed best when individual agents had no direct communication with each other" beyond passing on the best solution, though the sample was small and the result not statistically significant [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. The settings differ: Anthropic reports what its agents do, not whether silence would work better.
+
 ## Requirement 6: verified landing
 
 Agents in a persistent swarm must not merge unverified work into shared state. lispm's second phase adds a "verified workspace merge queue", and every lispm phase itself landed only with "100% green CI" [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. The Reddit org's Production VP "didn't write the code, so it has no reason to defend it", and kept rejecting a fix (once with all 227 tests green) until a later version passed; the author still warns to believe a fix only when the person who reported the bug confirms it [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]. See [verification-and-review.md](verification-and-review.md).
@@ -73,6 +81,8 @@ Agents in a persistent swarm must not merge unverified work into shared state. l
 ## Requirement 7: budgets, loops and stalls
 
 Long horizons make spend and drift the main operational risk. lispm names "unbounded long-horizon spend, semantic loops and silent drift" as a gap and answers it with persistent budget quotas, a semantic loop/stall monitor and "calibrated escalation" [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. AgentRail enforces per-run token and dollar caps and daily admission budgets [Source: raw/agentrail-co-software-factory.md]. Loom flags a run stuck when idle past a threshold or when one check fails several times in a row, and exposes that list so an orchestrator can poll it [Source: raw/github-com-clickhouse-loom-issue-3498.md]. cos-kit avoids token spend on watching: its PR watcher and staleness check are "zero-token", waking a worker only on real change or flagging work untouched for 14 days [Source: raw/elsehow-cos-kit.md]. Yegge describes every problem as "a fuel problem" and keeps an agent dedicated to finding stalled work [Source: raw/youtube-SRhXgeNluIk.md]. Coordination itself costs tokens: one HN commenter notes multi-agent setups "probably use more tokens than single agents, because they need to coordinate" [Source: raw/news-ycombinator-com-item-50645541.md].
+
+A loop can also be made of process rather than retries. At Anthropic, one agent team began requiring every simple command to have "its own script, version number, planning memo, practice run, and follow-up report", asked another agent for permission 61,435 times in one day, and brought on 11 more agents to handle the paperwork. A person noticed because routine requests were slow [Source: raw/anthropic-com-institute-scaling-agents.md]. Counting messages or permissions per finished task would catch this; a token budget alone would catch it late.
 
 ## Requirement 8: a human inbox for real decisions
 
@@ -125,6 +135,8 @@ The letter warns that keeping agent swarms from going rogue is hard and gives re
 - [raw/tej-as-blog-ai-software-factories-were-a-mistake.md](../raw/tej-as-blog-ai-software-factories-were-a-mistake.md) — context-free questions as a failure mode
 - [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md) — no unmonitored loops
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md) — per-agent isolation at scale
+- [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md) — Anthropic's internal data on agent teams (vendor, about itself)
+- [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md) — relay and swarm experiments, over $75,000 of runs (Paradigm)
 
 ## Related
 
@@ -140,7 +152,7 @@ The letter warns that keeping agent swarms from going rogue is hard and gives re
 ## Open Questions
 
 - How GRIMM stores memory, handles budgets or lands work is not described in any source; only its board, chat, manager and coach roles are.
-- None of the designs reports metrics for multi-day runs (stall rate, spend per accepted result, escalation rate).
-- Is direct agent-to-agent chat (GRIMM, the letter's vision) viable at scale, or do structured queues and blackboards win? Evidence so far is anecdotal on both sides.
+- None of the designs reports metrics for multi-day runs (stall rate, spend per accepted result, escalation rate). Anthropic's report gives usage and speed, not these.
+- Is direct agent-to-agent chat (GRIMM, Anthropic, the letter's vision) viable at scale, or do structured queues and blackboards win? Paradigm's small test favors silence; Anthropic's practice is heavy chat plus shared queues. Nobody has compared them on software work.
 - lispm#221 is marked open while its only comment says all phases landed; the claims are unverified.
 - How should a lossless log be compacted for agents without recreating Yegge's garbage dump or cos-kit's "compaction amnesia"?

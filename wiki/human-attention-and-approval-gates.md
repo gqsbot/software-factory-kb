@@ -30,9 +30,14 @@ sources:
   - raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
   - raw/ClaudeDevs-2130803209757458886.md
-source_count: 27
+  - raw/hkarthik-2133617899084685604.md
+  - raw/claude-dev-blog-rethinking-claude-code-best-practices.md
+  - raw/claude-dev-blog-our-prs-doubled-every-45-days.md
+  - raw/jonathannen-com-principles-of-loop-engineering.md
+  - raw/news-ycombinator-com-item-50903585.md
+source_count: 32
 status: draft
-last_compiled: 2026-12-16
+last_compiled: 2026-12-19
 ---
 
 # Human Attention and Approval Gates
@@ -51,6 +56,10 @@ Joud Awad's walkthrough (sponsored by Qodo) traces a ticket through tracker, cod
 
 His design for safe auto-approval has six parts: a review signal with severity and category (not a comment count), rules the team owns, guards (paths, repositories or authors that always go to a person, taking precedence over the rules), a re-check on every commit because an approval "works like a cached value", a recorded reason for every approval or hold, and a line between approving and merging. In his demo the approval was withdrawn about three minutes after a commit added an SQL injection path [Source: raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md]. Other implementations bind approval tightly: agentrail has a person approve "the exact plan or commit" after offline gates pass, with a shared approval inbox ("What needs me?") [Source: raw/agentrail-co-software-factory.md]; Mastra Factory separates accepting work into the queue, approving the plan and merging the PR; Faire does not request code-owner review until a PR already has one human review, so agents do not pull domain experts into unfinished work [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Florian Buetow makes the human gate a node in the workflow graph so the agent cannot sidestep it: "Do not pass beyond this point until it's reviewed" [Source: raw/youtube-tnokpn0xs8c.md].
 
+Approval can also decay into ritual. Karthik Hariharan set up a factory so that every production pull request needed manual approval; six months later, "this feels like LARPing": "I never open Linear to look at their tickets, I never look at any of the code before approving it" [Source: raw/hkarthik-2133617899084685604.md]. The side project is in closed beta and leans on end-to-end tests, usage metrics and a main agent that tests changes by hand. One reply advises: "Let bots approve low-risk changes behind strong checks, keep the merge call human, and actually read diffs touching prod data or auth". Another says what protects production is "the deploy refusing to go live when health checks fail, plus a one-command rollback" [Source: raw/hkarthik-2133617899084685604.md].
+
+Anthropic measured the same effect for command prompts. In a study of 1,053 paid testers, one prompt per session was swapped for a clearly dangerous command: "Only about 14% of people caught it. Auto mode blocked 89% of those same commands". The numbers come from the vendor of auto mode, and the commands were planted, so they do not say how often such commands come up [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+
 ## Spend attention by risk: blast radius and one-way doors
 
 | Change | Typical gate | Source |
@@ -65,7 +74,15 @@ Qodo (vendor) sets the review tier by blast radius and offers a test for anythin
 
 Autonomy is widened by evidence, not assumed. Qodo's 30-day plan runs one class of change fully supervised and lowers its review tier only "When people have stopped changing the outcome" [Source: raw/qodo-ai-blog-software-factory-checklist.md]; one commenter keeps a human approval gate until a workflow reaches "100% unedited acceptance over a few weeks" [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]; Kiro runs an internal edge build where the factory may make mistakes while "nothing ships without a person's review" on main [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
 
-Anthropic reports the approach working at scale in its own engineering (a vendor describing its own process): "From June to October we merged 7x as many changes across Claude Code and our apps, while our revert rate fell by two thirds." Its write-up covers "how we decide which PRs still need a human review, and how we test that against a year of real incidents and reverts" [Source: raw/ClaudeDevs-2130803209757458886.md]. The write-up itself is linked from the post but is not in this KB, so the policy and the measurement behind "two thirds" are unchecked.
+Anthropic reports the approach working at scale in its own engineering (a vendor describing its own process): "From June to October we merged 7x as many changes across Claude Code and our apps, while our revert rate fell by two thirds." Its write-up covers "how we decide which PRs still need a human review, and how we test that against a year of real incidents and reverts" [Source: raw/ClaudeDevs-2130803209757458886.md]. The write-up itself is now in this KB, and the next three paragraphs draw on it.
+
+**The policy.** Claude Approvals, which Anthropic also sells (in beta), is "a deterministic system that runs a certain set of checks on every change and defines who should approve it", with model-based classifiers on top [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. A person always approves "anything that has to do with billing, handling user data, security, logging in, or managing credentials", and some paths covered by regulation [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The Claude Code team's own tiers for trusted authors are: nobody for small changes once automated checks are green, one person for ordinary product changes ("that can be whoever prompted it"), and two for the riskiest. "You don't want the author to pick which one it is" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. By early November, 96% of changes went in "with one human or fewer, and about a third went in with no human review at all, where policy allows" [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Since the one human can be the person who prompted the change, the 96% is not a measure of independent review.
+
+**The test behind it.** The team collected a year of incidents, public issues, reverts and fix-forwards, traced incidents to the changes that caused them, and used that as the eval set. It rejected past review comments as a basis because they are subjective. The first classifier weighed many signals and flagged too many safe changes: "It was too strict". A simpler one, given a description of the system and where mistakes are costly, worked best [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Reverts fell from 4.9 to 1.6 per 1,000 merged changes between June and October while monthly merges rose from 13,362 to 100,788. The chart notes that "Fix-forwards are not counted as reverts" [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md], so one common way of repairing a bad change is outside the number. The article reports better service availability over the period but gives no incident count.
+
+**Trust came later than the tool.** With zero-approval merges switched on, "we still saw people requesting code reviews, and blocking their own changes until someone had reviewed them" [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The companion guide suggests starting "in observe mode", so a team can see what the system would approve before it approves anything [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+
+**Grade the description before trusting it.** At Pyn, the company behind the "Principles of Loop Engineering" article, an agent that has not seen the pull request description describes the change from the diff, and a judge grades how well the two agree. A poor grade blocks automerge. Grades of C or worse fell from 33% in September to 8% in November; holding the mix of change sizes constant, from 28% to 10% [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. This checks honesty about the change, not its correctness.
 
 ## Dim factories: checks that stop the line
 
@@ -97,6 +114,10 @@ Kumar's factory shows what unmanaged work in progress (WIP) looks like: 1,149 ti
 
 Qodo proposes measuring "human attention per change, not PRs merged", using review rounds, human comments and override rate from Git data, with the target of falling comments overall and "zero rubber stamps on high blast radius changes" [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Kiro watches "how often it needs one of us, and whether it was for the right reason"; at the time of writing 14% of its open items waited on a decision the factory flagged and more than twice as many on a required review [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
 
+The automerge rate sets how far a fixed review capacity stretches. The "Principles of Loop Engineering" author merged 100 changes in a day: 23 by automerge and 77 by hand. At a 60% automerge rate, the same 77 reviews would carry about 190 [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. A Hacker News commenter doubts the input: "this guy thinks he can merge 77 meaningful prs in a day by hand" [Source: raw/news-ycombinator-com-item-50903585.md]. The author's own goal is 10 detailed reviews a day [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. The same article's other lever is to slow the supply: "Stop making PRs when the queue is full" [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
+
+A Harvard study of 655 firms, as cited by Anthropic, found that coding agents raised the number of pull requests while the time from submission to approval went up, and that 79% of those firms already used AI review [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The study itself is not in this KB.
+
 ## Sources
 
 - [raw/kiro-dev-blog-software-factory-human-attention.md](../raw/kiro-dev-blog-software-factory-human-attention.md) — factory designed around attention: spread decisions, reversible-vs-hard escalation, metrics (vendor engineering blog)
@@ -126,6 +147,11 @@ Qodo proposes measuring "human attention per change, not PRs merged", using revi
 - [raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md](../raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md) — investor letter: Chief of Staff vision, human tasks as bottleneck (fund's forecast)
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md) — research dump: Ask HN poster who stopped reviewing but keeps big-picture decisions
 - [raw/ClaudeDevs-2130803209757458886.md](../raw/ClaudeDevs-2130803209757458886.md) — Anthropic's 7x merges with fewer reverts; review policy tested on a year of incidents (vendor X post)
+- [raw/hkarthik-2133617899084685604.md](../raw/hkarthik-2133617899084685604.md) — builder who approves production PRs without reading them (X post)
+- [raw/claude-dev-blog-rethinking-claude-code-best-practices.md](../raw/claude-dev-blog-rethinking-claude-code-best-practices.md) — Claude Code team's December 2026 best-practices guide (vendor)
+- [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md) — how Anthropic decides which PRs skip human review, with revert rates (vendor)
+- [raw/jonathannen-com-principles-of-loop-engineering.md](../raw/jonathannen-com-principles-of-loop-engineering.md) — nine principles for running loops, with automerge arithmetic and cold reads (builder's article)
+- [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md) — HN thread on loop engineering: critics, testing practice and a factory builder's account
 
 ## Related
 
@@ -140,9 +166,9 @@ Qodo proposes measuring "human attention per change, not PRs merged", using revi
 
 ## Open Questions
 
-- Which kinds of change can safely skip human review? Kiro and Qodo both say they are gathering evidence; neither has published the result.
+- Which kinds of change can safely skip human review? Anthropic has published its policy and revert rates; Kiro and Qodo say they are gathering evidence. No source reports incidents per change for human-reviewed and unreviewed changes side by side.
 - The Sonar (NBER, Wharton) and Stack Overflow survey figures reach this KB secondhand through sponsored or opinion pieces; the primary studies are not in raw/.
 - Does a chief-of-staff approver agent reduce risk or just move the rubber stamp? The one public account is a forum post with no error rate beyond "once or twice a week".
 - Plan review vs tested-code review: which gives more assurance per minute of attention? Sources disagree and none measured it.
 - Is the mental-load problem transitional (better question queues, WIP limits) or inherent in a job made of only hard decisions?
-- Anthropic's write-up on which PRs skip human review (linked from its 7x-merges post) is not fetched. Which PRs skip review, and how does the incident and revert test work?
+- How many of Anthropic's bad changes were repaired by fix-forward rather than reverted? Its revert rate leaves them out.

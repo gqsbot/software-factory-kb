@@ -76,3 +76,12 @@ https://x.com/danrobinson/status/2134060291562561814
 https://x.com/pauliusztin_/status/2133497938533884308
 https://news.ycombinator.com/item?id=50958822
 https://x.com/hkarthik/status/2133617899084685604
+https://www.anthropic.com/institute/scaling-agents
+https://claude.dev/blog/rethinking-claude-code-best-practices/
+https://claude.dev/blog/our-prs-doubled-every-45-days/
+https://pauldix.com/elements-of-a-software-factory
+https://galfrevn.com/articles/agent-swarm
+https://jonathannen.com/principles-of-loop-engineering/
+https://www.paradigm.xyz/writing/swarm-scaling-laws
+https://modulovalue.com/blog/bugs-in-a-verified-parser/
+https://x.com/build/status/2132587857533690062

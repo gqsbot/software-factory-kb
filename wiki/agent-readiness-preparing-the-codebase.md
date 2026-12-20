@@ -27,9 +27,19 @@ sources:
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
   - raw/poteto-2130046873268334977.md
   - raw/giorgiopiatti-2130941488796193062.md
-source_count: 24
+  - raw/ericzakariasson-2132605256504955043.md
+  - raw/marcinperlak-2133181061953712202.md
+  - raw/claude-dev-blog-rethinking-claude-code-best-practices.md
+  - raw/galfrevn-com-articles-agent-swarm.md
+  - raw/addyosmani-2133821323004760171.md
+  - raw/jonathannen-com-principles-of-loop-engineering.md
+  - raw/news-ycombinator-com-item-50903585.md
+  - raw/daniel_mac8-2133698894164791514.md
+  - raw/pauliusztin_-2133497938533884308.md
+  - raw/paradigm-xyz-writing-swarm-scaling-laws.md
+source_count: 34
 status: draft
-last_compiled: 2026-12-16
+last_compiled: 2026-12-19
 ---
 
 # Agent Readiness: Preparing the Codebase
@@ -78,11 +88,17 @@ In replies she added statecharts and state machines to the list, and said her te
 
 A small test points the same way. Giorgio Piatti reports that with a verbose testing doc, "6 of 6 trials skipped unit tests"; with "8 lint rules + 6 ci checks instead, all 3 models ... scored higher" (Gemini 4 Neon, Grok 4.7 and Opus 5.5): "a longer testing doc meant fewer tests". It is one post with no published method, so treat it as an anecdote [Source: raw/giorgiopiatti-2130941488796193062.md].
 
+Two published prompts turn this ranking into an audit an agent can run. Eric Zakariasson's asks an agent to push guidance as high as it can go in an "Inverted Pyramid of Constraints": codebase architecture and APIs, then types, linters and CI, then agent rules and skills, then human review comments, because "mechanical constraints beat repeated review comments" [Source: raw/ericzakariasson-2132605256504955043.md]. Marcin Perlak tried a looser question first and found that the code already handled two of the agent's suggestions. The rewritten prompt demands evidence: "No cost, no recommendation", "Try to prove yourself wrong", at most five items, and an empty list counts as "a good result" [Source: raw/marcinperlak-2133181061953712202.md]. Neither post reports results from running the audit at scale.
+
+Anthropic's guide draws the same line by consequence: "if Claude gets this wrong once, can you take it back?" If not, the rule "should be a deny rule, a hook or a CI check" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. The message matters as well as the block. Galfré's hook stops `--no-verify` and tells the agent what to run instead, because "Command blocked" alone "leaves the agent looking for another way around it" [Source: raw/galfrevn-com-articles-agent-swarm.md].
+
 ## Tests and a runnable app
 
 App Vitals calls test readiness the first big step: an agent researches the codebase, designs the ideal test layers from scratch (unit, integration, end-to-end, smoke), then reconciles with what exists and decides what to keep, drop and add. On an established repository the first plan can take "several hours of reviewing" (a proposed Maven-to-Gradle migration had to be refused), after which the job runs nightly to hold a 90% coverage bar [Source: raw/youtube-LJawI1UspTw.md]. Coverage alone can mislead: Orbi found 34% of its agent-written tests asserted implementation details, partly because its AGENTS.md stated a principle; it now lists forbidden test forms by name, which the agent "followed... far more literally than a principle" [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. See [Verification and Review](verification-and-review.md).
 
 Agents also need to run the product. Paul Iusztin's QA agent needs "one command that starts the whole stack reproducibly", feedback loops at several cost levels (lint, unit, integration, end-to-end), and he finds that "When the loop keeps failing, the root cause is almost always missing plumbing, not the agents" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. App Vitals added per-branch preview environments so a change can be checked before merge [Source: raw/youtube-LJawI1UspTw.md].
+
+Osmani's version for agents: unwritten knowledge does not count, since "a rule that only exists in someone's head is basically non-existent", so each thing you would have checked by hand should become a test case [Source: raw/addyosmani-2133821323004760171.md]. Build time is part of readiness too. Pyn cut its CI from ten minutes to ninety seconds over a few weeks, about a third of it by having the agent list the checks it already ran in a git trailer; main still runs them all [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. A Hacker News commenter at the other end waits an hour for end-to-end tests and finds that pull requests take "forever" to merge [Source: raw/news-ycombinator-com-item-50903585.md].
 
 ## Context files: short maps, glossaries and decision logs
 
@@ -91,6 +107,10 @@ The consensus is a short always-read file that points elsewhere. OpenAI's Codex 
 Decision logs with rejections recur. The game developer calls the rejected-ideas list "the one that saves me the most time": without it, every new session proposes the auto-play button again [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md]. A commenter on the monorepo thread keeps "one record per decision" (decided, rejected and why, what next) because an agent re-reading an old spec "never learns that X was tried and dropped" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. Julien Avezou recommends AGENTS.md, a CONTEXT.md for product and domain, and Architectural Decision Records (ADRs), which he calls "retrievable engineering judgment", plus a check: ask the agent which domain owns a behavior, the entry points, the tests, and which files must stay untouched, and treat a weak answer as a repository problem [Source: raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md]. ClickHouse Loom's read of 139 Hacker News threads counted 122 people asking for specs and plans kept with the code and 48 for decisions that are "kept and not reopened" [Source: raw/github-com-clickhouse-loom-issue-3498.md].
 
 > CONTRADICTION: Where should plans live? ClickHouse Loom's largest theme (122 people) is specs committed with the code [Source: raw/github-com-clickhouse-loom-issue-3498.md], while the 1,430-PR developer moved roadmaps and handoffs out of git into Notion over MCP (Model Context Protocol) because "agents burned context reading stale docs and contradicted older decisions" [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. Both agree stable rules and boundaries stay in the repository.
+
+Context files are shrinking. Anthropic's December guide says CLAUDE.md "should really only include the things that Claude cannot see from your code", and tells readers to drop folder descriptions, all-capitals IMPORTANT and MUST ("Claude applies those too widely") and fixes for old mistakes. For each rule that stays, say why. Its `/doctor prompt-audit` command checks the file against the current model and is worth rerunning "whenever you move to a new model" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. A third-party skill pack built on the guide applies the same cuts to other harnesses [Source: raw/daniel_mac8-2133698894164791514.md].
+
+> CONTRADICTION: Vendors and practitioners here recommend skills and instruction files, but two tests found no gain. Paul Iusztin's 90 trials found that "Adding skills, MCP servers, and docs brought no measurable gain" [Source: raw/pauliusztin_-2133497938533884308.md], and in Paradigm's controlled runs a skill of research heuristics "had no impact on the performance of the agent" [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Iusztin adds that researchers at ETH Zurich and LogicStar.ai found the same for AGENTS.md-style files; that study is not in this KB. Both tests covered one narrow kind of task, and neither tested project-specific facts that the agent could not find in the code.
 
 ## Readiness checklists and scores
 
@@ -137,6 +157,16 @@ Large legacy repositories are the hard case. Böckeler doubts retrofitting a har
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md) — research dump: X summary of Tan's readiness checklist
 - [raw/poteto-2130046873268334977.md](../raw/poteto-2130046873268334977.md) — Lauren Tan's seven layers of checks (X post)
 - [raw/giorgiopiatti-2130941488796193062.md](../raw/giorgiopiatti-2130941488796193062.md) — verbose testing doc vs lint rules and CI checks (X post)
+- [raw/ericzakariasson-2132605256504955043.md](../raw/ericzakariasson-2132605256504955043.md) — repository audit prompt: the inverted pyramid of constraints (X post)
+- [raw/marcinperlak-2133181061953712202.md](../raw/marcinperlak-2133181061953712202.md) — audit prompt that demands evidence of cost (X post)
+- [raw/claude-dev-blog-rethinking-claude-code-best-practices.md](../raw/claude-dev-blog-rethinking-claude-code-best-practices.md) — Claude Code team's December 2026 best-practices guide (vendor)
+- [raw/galfrevn-com-articles-agent-swarm.md](../raw/galfrevn-com-articles-agent-swarm.md) — model ladder, cross-provider review, spending cap and report format (builder's article)
+- [raw/addyosmani-2133821323004760171.md](../raw/addyosmani-2133821323004760171.md) — testing for coding agents (X article)
+- [raw/jonathannen-com-principles-of-loop-engineering.md](../raw/jonathannen-com-principles-of-loop-engineering.md) — nine principles for running loops, with automerge arithmetic and cold reads (builder's article)
+- [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md) — HN thread on loop engineering: critics, testing practice and a factory builder's account
+- [raw/daniel_mac8-2133698894164791514.md](../raw/daniel_mac8-2133698894164791514.md) — harness engineering as subtraction; promotes a skill pack (X post)
+- [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md) — 90 trials: bare setup against skills, docs and a factory (X article)
+- [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md) — relay and swarm experiments, over $75,000 of runs (Paradigm)
 
 ## Related
 
@@ -152,6 +182,6 @@ Large legacy repositories are the hard case. Böckeler doubts retrofitting a har
 
 - No source measures readiness against outcomes beyond Microsoft's instructions-file result; App Vitals' levels are new and its own repositories had not reached level 3.
 - How much lock-down is right? Tan's narrow paved roads vs Buetow's looser leash may depend on model generation and on whether the constraint is in code or in the harness.
-- Formal methods (Lean, TLA+) are named in readiness checklists but no source here reports using them with agents.
+- Formal specs are written with agents at Tan's team, which finds them hard to keep in sync with the code [Source: raw/poteto-2130046873268334977.md]. When is that upkeep worth it? See [verification-and-review.md](verification-and-review.md).
 - Is retrofitting worth it on large legacy codebases, or do factories mainly pay off on code built for them (Böckeler's "two future worlds")?
 - Where should specs and decision records live (git, issues, Notion over MCP) so agents actually read them without drowning in stale context?

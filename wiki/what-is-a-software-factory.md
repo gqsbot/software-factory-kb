@@ -26,9 +26,12 @@ sources:
   - raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md
   - raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md
   - raw/poteto-2130046873268334977.md
-source_count: 23
+  - raw/pauldix-com-elements-of-a-software-factory.md
+  - raw/pauldix-2132961835397664934.md
+  - raw/varunshenoy_-2133673232460845221.md
+source_count: 26
 status: draft
-last_compiled: 2026-12-16
+last_compiled: 2026-12-19
 ---
 
 # What Is a Software Factory?
@@ -48,6 +51,7 @@ Addy Osmani traces the phrase to Bob Bemer's 1968 paper "The economics of progra
 | "Just automations" | Karri Saarinen (Linear CEO), podcast | Triggers that automate specific kinds of work, plus a codebase ready for agents |
 | Whole lifecycle with autonomy | Factory.ai; Paul Iusztin; Qodo (vendor blog) | Every stage of the software development lifecycle (SDLC), with gates and human decision points |
 | Product category | Warp, Mastra (vendor docs and launch) | Configurable workers, stages and boards you install or buy |
+| Automation and tooling for a business | Paul Dix | Building blocks with verification at the foundation, mostly custom to each company |
 | Ambiguous or empty label | Lauren Tan; Hacker News critics | Too broad to mean anything; the product matters, not the factory |
 
 **Loop engineering at scale.** Osmani builds the term from three layers: a loop (one agent repeating gather-act-check), a harness (the sandbox, tools, memory and gates around a loop) and a factory: "A factory isn't a smarter agent; it's many harnessed loops feeding one review gate, with a human owning the outer loop" [Source: raw/addyosmani-com-blog-software-factories.md]. Firecrawl repeats the framing and defines the factory as "the system around a coding agent rather than the agent itself": intake, isolation, tools, verification and a merge gate, with the agent as "the cheapest piece" [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
@@ -59,6 +63,8 @@ Addy Osmani traces the phrase to Bob Bemer's 1968 paper "The economics of progra
 **Whole lifecycle.** At the other end, Factory.ai's Tereza Tížková calls it "the whole loop, the whole lifecycle of developing software with autonomy," and Iusztin maps it onto eight lifecycle stages, from triage to incident response, over a shared context layer [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. Qodo defines it as "a delivery system in which AI agents plan, build, review and release software inside boundaries, checks and evidence that people define," and separates it from an "agentic SDLC" where agents sit at every stage but humans still carry work between stages: "The people are the pipeline" [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Another commenter calls a factory "the entire control apparatus around the production, maintenance and operation of software" [Source: raw/news-ycombinator-com-item-50859956.md].
 
 **Product definitions.** Warp describes "open, flexible infrastructure for building your own software factory": configured agents called workers, a foreman that coordinates them, and blueprints that define stages and where people decide [Source: raw/docs-warp-dev-platform-software-factory.md]. Mastra's founders say "For us Factory is a configurable agentic kanban board that's @-taggable in Slack" [Source: raw/news-ycombinator-com-item-50548660.md].
+
+**Building blocks.** Paul Dix defines a factory as "the automation and tooling that enables a business to create, operate, and improve software that they care about", and shifts attention from workflows to components such as databases, sandboxes, verification tools and audit controls [Source: raw/pauldix-com-elements-of-a-software-factory.md] [Source: raw/pauldix-2132961835397664934.md]. By this reading, Claude Code and Codex "could be considered software factories in isolation" [Source: raw/pauldix-com-elements-of-a-software-factory.md]. In Dix's opinion, "Better verification is the unlock to having a software factory that ships 100x vs. something that gives marginal improvement" [Source: raw/pauldix-com-elements-of-a-software-factory.md].
 
 **Ambiguous label.** In an X post on 2026-12-07 Lauren Tan called the term "so semantically diffused to become a meaningless weasel word" and hoped it "dies off soon"; the best "factories", she wrote, "are the ones you build and design yourself with your own code" [Source: raw/poteto-2130046873268334977.md]. On a stream four days later she said "I didn't call it a weasel word" and that "in hindsight that was a bit too harsh of a term", but that it is "so broad that you can really contort it to mean anything," creating an air of mystery about whether you must buy one. It "makes it sound fancier than it really is"; a factory is automation, and automating a low-trust loop only yields a thousand bad pull requests (PRs) to review. "The software factory is a byproduct for improving the thing that you're creating" [Source: raw/youtube-7_kbBlaCQ9k.md]. A summary of her talk says she prefers the image of a Michelin kitchen, where a person stays responsible for what reaches the table [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. Hacker News critics call it "the current flavor of the month" and "harness work" [Source: raw/news-ycombinator-com-item-50859956.md]; under the Mastra launch one wrote "We used to call this software development" [Source: raw/news-ycombinator-com-item-50548660.md].
 
@@ -75,7 +81,7 @@ Read together, most definitions share a core: an intake queue, agents in isolate
 
 > CONTRADICTION: Buetow argues factories belong in the cloud ("You could probably run an agent locally, but why would you do that?") so agents can be respawned and observed centrally [Source: raw/youtube-tnokpn0xs8c.md], and Lauren Tan says she now runs "zero local agents" [Source: raw/youtube-7_kbBlaCQ9k.md]. Iusztin, who runs his own factory solo, uses only local agents in git worktrees and has "never felt the need for 24/7 remote agents" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
 
-On build versus buy, Iusztin's rule is "The smallest builds, the middle buys, and the largest builds again," with the buy line crossed once engineers you don't personally supervise run agents [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. Steve Yegge says the mechanical layer (merge queue, CI/CD, reviews, loops) is something where "Claude can build it for you in an afternoon. I don't think you should buy it" [Source: raw/youtube-SRhXgeNluIk.md]. Skrygan counters that the boxes and arrows are easy to vibe-code, but identity, user management, billing, cost and memory are not [Source: raw/youtube-hk0wDHSJ8nA.md].
+On build versus buy, Iusztin's rule is "The smallest builds, the middle buys, and the largest builds again," with the buy line crossed once engineers you don't personally supervise run agents [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. Steve Yegge says the mechanical layer (merge queue, CI/CD, reviews, loops) is something where "Claude can build it for you in an afternoon. I don't think you should buy it" [Source: raw/youtube-SRhXgeNluIk.md]. Skrygan counters that the boxes and arrows are easy to vibe-code, but identity, user management, billing, cost and memory are not [Source: raw/youtube-hk0wDHSJ8nA.md]. Dix lands in between: "It's not yet clear to me that there's a generalizable software factory to be shipped out to many different customers", because verification needs "a mountain of custom code", so what could be sold is a "software factory starter kit" [Source: raw/pauldix-com-elements-of-a-software-factory.md].
 
 ### Factory versus harness
 
@@ -128,7 +134,9 @@ Buetow describes the Warp meaning without the label, as the factory's second pur
 - **A factory run by agents.** Kumar defines an AI software factory as "a team of AI agents that works through a queue of tickets by itself while a person decides what goes into the queue," with agent roles such as product manager and engineer [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. Yegge started Gas Town because he "wanted Claude to run Claude" [Source: raw/youtube-SRhXgeNluIk.md].
 - **A factory that produces agents.** A Reddit poster describes building an "AI Employee Factory," and a Show HN pitched a coding agent that configures voice agents (both only in the research dump) [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]. Mastra's founders say users of their framework build "ai sres, gtm agents, all kind of internal slack agents," and treat their own Factory as an application on top of those primitives [Source: raw/news-ycombinator-com-item-50548660.md].
 
-Evidence for the second meaning is thin in this corpus. Say which one you mean.
+- **The clearest example of the second meaning** is Long Lake, a company that buys and runs services businesses. Its post "Building the Agent Factory at Long Lake" describes Nexus, a platform for producing agents from reusable parts for each business it owns [Source: raw/varunshenoy_-2133673232460845221.md]. It says the platform is in production across all its businesses and gives no measured results.
+
+Evidence for the second meaning is still thin in this corpus. Say which one you mean.
 
 ## Sources
 
@@ -155,6 +163,9 @@ Evidence for the second meaning is thin in this corpus. Say which one you mean.
 - [raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md](../raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md): virtual intern to virtual department ladder
 - [raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md](../raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md): Warp inner and outer loop quote; "AI Employee Factory" and voice-agent items
 - [raw/poteto-2130046873268334977.md](../raw/poteto-2130046873268334977.md): Lauren Tan's post calling the term a weasel word, and her seven layers (X post)
+- [raw/pauldix-com-elements-of-a-software-factory.md](../raw/pauldix-com-elements-of-a-software-factory.md): twelve building blocks of a factory (essay by a database founder)
+- [raw/pauldix-2132961835397664934.md](../raw/pauldix-2132961835397664934.md): X post introducing the building-blocks essay
+- [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md): Long Lake's Nexus platform for producing agents (company post)
 
 ## Related
 
@@ -172,4 +183,4 @@ Evidence for the second meaning is thin in this corpus. Say which one you mean.
 - The 5% / 34% adoption figures appear only in Sonar's sponsored piece, without a named survey. Find the underlying survey before reusing them.
 - The Warp inner/outer loop quote comes from a research dump's web-search notes, not the fetched Warp page. Verify it on a Warp page before treating it as Warp's wording.
 - Does dark-factory evidence exist beyond StrongDM's small team, and how did its scenario approach hold up after 2026?
-- Is "agent factory" in the second sense (a system that produces agents) a real category, or only a few one-off uses?
+- Is "agent factory" in the second sense (a system that produces agents) a real category? Long Lake now uses the term for a production platform, but it is one company describing itself.

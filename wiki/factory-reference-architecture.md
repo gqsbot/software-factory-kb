@@ -28,9 +28,15 @@ sources:
   - raw/piotr_minkowski-2123697657936007565.md
   - raw/piotr_minkowski-2125346335046119426.md
   - raw/piotr_minkowski-2129880619702256030.md
-source_count: 25
+  - raw/galfrevn-com-articles-agent-swarm.md
+  - raw/claude-dev-blog-rethinking-claude-code-best-practices.md
+  - raw/jonathannen-com-principles-of-loop-engineering.md
+  - raw/claude-dev-blog-our-prs-doubled-every-45-days.md
+  - raw/pauldix-com-elements-of-a-software-factory.md
+  - raw/varunshenoy_-2133673232460845221.md
+source_count: 31
 status: draft
-last_compiled: 2026-12-16
+last_compiled: 2026-12-19
 ---
 
 # Factory Reference Architecture
@@ -106,6 +112,8 @@ Nearly every system has one long-lived coordinating role. Warp's foreman sends r
 
 Planning is treated as the highest-leverage stage. Iusztin calls it "the most important stage", run in read-only mode, human-driven, and on the strongest model, because a strong plan "makes cheap executors actually cheap" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. Piotr's planning agent breaks issues down and defines dependencies, and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. Plan approval is usually an explicit gate: Warp's plan-review gate waits for an answer [Source: raw/docs-warp-dev-platform-software-factory.md], AgentRail runs a risk-gated plan review for medium and high risk [Source: raw/agentrail-co-software-factory.md], and Mastra separates accepting work, approving the plan and merging the PR into three independent approvals [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
 
+Galfré's small version makes the coordinator's job explicit: "The orchestrator barely writes code. It plans, writes briefs, verifies and merges". Each task starts with the cheapest model and climbs a ladder (worker, senior, principal) only after two failures with the same brief, and the brief is reviewed first "because the problem is almost always there" [Source: raw/galfrevn-com-articles-agent-swarm.md]. Anthropic's guide describes a coordinator that starts one thread per task, with a caveat: threads in its cloud projects do not read the repository's deny rules or hooks [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+
 ## Work representation and WIP limits
 
 The factory needs a structure that agents can read and update at agent speed. Options in the sources: a kanban board (Mastra calls its factory "a configurable agentic kanban board that's @-taggable in Slack" [Source: raw/news-ycombinator-com-item-50548660.md]), Yegge's beads, "an agent speed task tracker that turns into a knowledge graph" [Source: raw/youtube-SRhXgeNluIk.md], a task DAG (Canvas keeps "deterministic execution, signed contracts, DAG or WIP=1" as fixed [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md]; lispm uses a lease-backed task DAG [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]), and task inboxes whose claims carry leases and fences so two agents never own one task [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Yegge's warning is that work behaves like a fluid that "gets stalled up in pools", so routing and stall detection matter as much as the board [Source: raw/youtube-SRhXgeNluIk.md].
@@ -113,6 +121,8 @@ The factory needs a structure that agents can read and update at agent speed. Op
 WIP limits recur among practitioners: piotr runs "Max 3 issues at a time" [Source: raw/piotr_minkowski-2125346335046119426.md], Canvas holds WIP=1 [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md], and Tejas capped WIP at 3 after his uncapped factory reached 70 tickets "In Progress", 65 untouched for 10 days or more [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. The 1,070-run author's rule is "Merge first, then start new work" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md].
 
 > CONTRADICTION: Kiro deliberately favors throughput over latency: "many items moving at once with nobody driving each one is the better trade" [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Tejas's 70-ticket graveyard and the WIP=1/3 rules of Canvas and piotr argue the opposite for small teams [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md]. Kiro's Implement step still takes one item each time it is scheduled, which is itself a throttle.
+
+Two more builders put numbers on the cap. Galfré runs up to four slices at a time, each with different files, because past four "verifying and merging becomes the bottleneck" [Source: raw/galfrevn-com-articles-agent-swarm.md]. Anthropic's guide suggests "three at a time at most, and not two that touch the same files", and admits that in a prompt "that limit of three is really just a request" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. The "Principles of Loop Engineering" author caps open pull requests per loop, "Stop making PRs when the queue is full", and also pauses a loop when merge conflicts pass a threshold, as a sign that loops are working on the same code [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
 
 ## Stage-specialized agents
 
@@ -131,6 +141,8 @@ The recurring principle is a durable append-only log as source of truth, with ev
 Gates run cheapest first. Spotify's nested loops run deterministic verifiers, then an LLM judge that vetoes about 25% of sessions, then CI [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. AgentRail re-checks every proposed commit in a fresh offline (`--network=none`) container before a human approves "the exact plan or commit SHA", and an effector, not the agent, opens and merges the PR [Source: raw/agentrail-co-software-factory.md]. Warp notes that workflow policy "does not grant merge access"; branch protection does [Source: raw/docs-warp-dev-platform-software-factory.md]. lispm adds a "verified workspace merge queue" [Source: raw/github-com-lispmachinelab-lispm-issue-221.md], and Yegge files the merge queue under the "super mechanical" bottom layer [Source: raw/youtube-SRhXgeNluIk.md]. Firecrawl warns that worktrees cannot check out one branch twice and merge queues degrade as agent throughput rises [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Detail on review layering is in [verification-and-review.md](verification-and-review.md).
 
 Retries are bounded everywhere. Stripe caps agents at two CI runs before handing off to a human [Source: raw/firecrawl-dev-blog-ai-software-factory.md]; the 1,070-run rule is "three failed rounds of the same check means stop and hand it to a human" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]; Loom flags a run as stuck when the same check fails a set number of times or it goes idle [Source: raw/github-com-clickhouse-loom-issue-3498.md]; Kiro stops a step that "keeps churning" [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. piotr's factory auto-retries failed runs [Source: raw/piotr_minkowski-2129880619702256030.md].
+
+Anthropic's published pipeline separates three jobs that many factories merge into one [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]: a review agent finds problems; a rules engine, helped by classifiers, decides who must approve; and PR Steward, which "is designed not to approve or merge anything itself", fixes conflicts and failed tests until the change can land. Teams override the central policy with nested policy files [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Median time waiting for approval fell from 5 hours to 2, and from first push to production from 21 hours to 8, for its web app [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md].
 
 ## Observability
 
@@ -158,6 +170,10 @@ Iusztin's design rule cuts across the debate: keep granular commands (plan, impl
 | Retries and escalation | 3 failures then human [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]; Loom stuck flag and questions [Source: raw/github-com-clickhouse-loom-issue-3498.md]; piotr auto-retry [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md] |
 | Context layer | LLM wiki, ADR log, glossary [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]; Mastra markdown wiki with citations [Source: raw/news-ycombinator-com-item-50548660.md]; AgentRail team context records [Source: raw/agentrail-co-software-factory.md] |
 | Observability | Warp Metrics, Scorers, Benchmarks [Source: raw/docs-warp-dev-platform-software-factory.md]; Loom active-runs board [Source: raw/github-com-clickhouse-loom-issue-3498.md]; Buetow OpenTelemetry and traces [Source: raw/youtube-tnokpn0xs8c.md] |
+
+Paul Dix's list is a useful completeness check, because it starts from building blocks instead of workflow. Agents, harnesses and workflows "are only the tip of the iceberg. At the foundation you need the ability to track, validate and verify the work" [Source: raw/pauldix-com-elements-of-a-software-factory.md]. The twelve blocks are models, an agent harness, databases for factory data, code hosting, sandboxes, validation and verification tools, observability with hooks into production, a scheduler and work queue, integrations, auditing and security controls, machine interfaces (MCP, API, CLI) and user interfaces [Source: raw/pauldix-com-elements-of-a-software-factory.md]. Dix founded a database company, so the weight on factory databases comes with an interest [Source: raw/pauldix-com-elements-of-a-software-factory.md]. The table above has no row for code hosting or for user interfaces.
+
+Long Lake's Nexus shows another packaging choice: an agent is "a short, immutable, versioned YAML file" with no business logic in it, and the model, harness and sandbox behind it can be swapped by configuration. Work passes through a durable queue, credentials sit in scoped vaults, and every run is traced [Source: raw/varunshenoy_-2133673232460845221.md]. The post is also a recruiting pitch and gives no results.
 
 ## Build order
 
@@ -190,6 +206,12 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - [raw/piotr_minkowski-2123697657936007565.md](../raw/piotr_minkowski-2123697657936007565.md) — webhook to Tekton to agent pipeline, vLLM in cluster (X post)
 - [raw/piotr_minkowski-2125346335046119426.md](../raw/piotr_minkowski-2125346335046119426.md) — CronJob intake, planning agent, max 3 issues (X post)
 - [raw/piotr_minkowski-2129880619702256030.md](../raw/piotr_minkowski-2129880619702256030.md) — OpenShell sandbox pod per run, auto-retry (X post)
+- [raw/galfrevn-com-articles-agent-swarm.md](../raw/galfrevn-com-articles-agent-swarm.md) — model ladder, cross-provider review, spending cap and report format (builder's article)
+- [raw/claude-dev-blog-rethinking-claude-code-best-practices.md](../raw/claude-dev-blog-rethinking-claude-code-best-practices.md) — Claude Code team's December 2026 best-practices guide (vendor)
+- [raw/jonathannen-com-principles-of-loop-engineering.md](../raw/jonathannen-com-principles-of-loop-engineering.md) — nine principles for running loops, with automerge arithmetic and cold reads (builder's article)
+- [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md) — how Anthropic decides which PRs skip human review, with revert rates (vendor)
+- [raw/pauldix-com-elements-of-a-software-factory.md](../raw/pauldix-com-elements-of-a-software-factory.md) — twelve building blocks of a factory (essay by a database founder)
+- [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md) — Long Lake's Nexus platform for producing agents (company post)
 
 ## Related
 
@@ -205,7 +227,7 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 
 ## Open Questions
 
-- No source gives a measured comparison of WIP limits (1, 3, unlimited) on throughput or rework; the evidence is anecdote and vendor practice.
+- No source gives a measured comparison of WIP limits (1, 3, 4, unlimited) on throughput or rework; the evidence is anecdote and vendor practice.
 - Is the coordinator best as an agent (Warp foreman, chief of staff) or as deterministic code (a DAG executor like Canvas, a Python orchestrator)? Sources do both and none compares them.
 - How should the append-only log be pruned or summarized so it does not become Yegge's "garbage dump" while still allowing replay?
 - Merge-queue behavior under agent-scale throughput is asserted to degrade but no source quantifies it.

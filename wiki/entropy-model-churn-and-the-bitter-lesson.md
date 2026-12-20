@@ -22,9 +22,20 @@ sources:
   - raw/github-com-clickhouse-loom-issue-3498.md
   - raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md
   - raw/budivoogt-2131128360344473939.md
-source_count: 19
+  - raw/anthropic-com-institute-scaling-agents.md
+  - raw/jonathannen-com-principles-of-loop-engineering.md
+  - raw/hexudong08-2133446344727462307.md
+  - raw/daniel_mac8-2133698894164791514.md
+  - raw/ClaudeDevs-2133677663692947473.md
+  - raw/claude-dev-blog-rethinking-claude-code-best-practices.md
+  - raw/hexudong08-2132838435173843139.md
+  - raw/pauliusztin_-2133497938533884308.md
+  - raw/paradigm-xyz-writing-swarm-scaling-laws.md
+  - raw/bcherny-2133385146942529738.md
+  - raw/varunshenoy_-2133673232460845221.md
+source_count: 30
 status: draft
-last_compiled: 2026-12-16
+last_compiled: 2026-12-19
 ---
 
 # Entropy, Model Churn and the Bitter Lesson
@@ -51,6 +62,8 @@ Agents add rather than consolidate. James Stryker found that "without rigid cons
 
 Osmani defines comprehension debt as "the widening gap between how much code exists and how much any human still understands". A dark factory "takes it on as fast as it can, with the tests green the whole way"; three to six months in, "you're already drowning in unread code", and the reckoning "will be quiet and late". Horthy reported painstaking manual debugging after about four months of a fully automated factory no human read [Source: raw/addyosmani-com-blog-software-factories.md]. Horthy's deeper claim, via PostHog, is that coding agents are rewarded in training for correctness with "no penalty for eroding codebase maintainability" [Source: raw/newsletter-posthog-com-p-software-factories.md], so better models alone will not fix this. Stanford CodeX warns that the knowledge needed to understand a failure will "have atrophied" [Source: raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md], and a review of 139 HN threads found 86 people asking for ways to keep their understanding of agent-written code [Source: raw/github-com-clickhouse-loom-issue-3498.md]. See [verification-and-review.md](verification-and-review.md).
 
+One measurement bears on how long agent code lasts. At Anthropic, in a sample from March to October, "about 75% of code changes by agents and 85% by people were still largely in place a month later" [Source: raw/anthropic-com-institute-scaling-agents.md]. The report adds that code which does not last is not necessarily bad, and gives an example of agents finding hundreds of thousands of unused lines to remove [Source: raw/anthropic-com-institute-scaling-agents.md]. Pyn makes removal a design rule: "If no loop can remove code, the loop is incomplete" [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
+
 ## Model churn obsoletes scaffolding
 
 Yegge's first two orchestrators "were an attempt to make the LLMs smarter" and were a "complete failure": "I was fighting the bitter lesson. Don't try to make LLM smarter they will get smarter" [Source: raw/youtube-SRhXgeNluIk.md]. Stryker spent five months on an 89-step stateless pipeline; when new frontier models shipped, "significant portions of my original scaffolding were obsolete by week two". He rebuilt it as 15 steps with about 100,000 fewer lines and now advises: "assume the models will eat your clever workarounds every six months" [Source: raw/drawsolve-com-blog-building-with-ai.md]. HN commenters agree. seanmcdirmid built redundancies to correct a model's coding errors, then the next version "just stopped making those coding errors". baconner keeps a benchmark per skill and re-prunes instructions against each new model, because "special sauce promting is not an advantage that lasts more than a couple of months". vasco: "The next model eats all your edge" [Source: raw/news-ycombinator-com-item-50754860.md].
@@ -62,6 +75,12 @@ Practitioners also feel churn in their own setups. Asked whether "the model is e
 > CONTRADICTION: The bitter-lesson camp (Yegge, Stryker, tptacek, myk9001) says scaffolding is temporary and models will absorb it. The architecture camp says some of it cannot be absorbed: latentsea argues "there are parts of the car that are inedible to the model" (CI/CD, control structures) [Source: raw/news-ycombinator-com-item-50859956.md], and Osmani says the maintainability safety net "has to live outside the model, because the model won't supply it" [Source: raw/addyosmani-com-blog-software-factories.md]. The sources roughly agree on a split: scaffolding that compensates for a model's weakness is disposable; scaffolding that records your intent, constraints and verification is not.
 
 Instruction files rot the same way. Budi (@budivoogt) reports "Cut 150K lines of code today" after taking up @poteto's view that "there's little point in keeping unstructured text in a codebase". He had kept that text so older models could "track progress and plans across long-horizon sessions with many compactions", and "New models don't need this" [Source: raw/budivoogt-2131128360344473939.md]. His audit prompt deletes dead plans and archives ("git history is the archive") and prose that restates code, converts anything enforceable into a type, lint or CI test before deleting the prose, and shrinks the root instruction file "into a thin router". In replies he says Anthropic and OpenAI models "have a tendency not to want to delete code", so the prompt has to be explicit. The 150K figure is his own; asked about token spend, he named only the model [Source: raw/budivoogt-2131128360344473939.md].
+
+December 2026 sources turn the split above into a procedure. Xudong sorts harness rules into those that cover what a model cannot do yet, which should shrink, and those that set boundaries (what agents may touch, what counts as done, who can merge), which stay. On each new model the rules are switched off one at a time and the same tasks rerun: "If results don't get worse, the rule goes" [Source: raw/hexudong08-2133446344727462307.md]. Dan McAteer, promoting a free skill pack, puts it as "harness engineering is a discipline of subtraction" [Source: raw/daniel_mac8-2133698894164791514.md]. The pack builds on Anthropic's guide [Source: raw/ClaudeDevs-2133677663692947473.md], whose prompt audit does the same for instruction files whenever the model changes [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. At Pyn, "a hook that was essential last quarter is noise this quarter" [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
+
+Small tests support trimming. A plain request beat a four-step prompt routine in Xudong's blind comparison, on three tasks with one run each [Source: raw/hexudong08-2132838435173843139.md], and a bare Claude Code setup beat a full factory configuration in Paul Iusztin's 90 trials [Source: raw/pauliusztin_-2133497938533884308.md]. Paradigm reports the opposite for structure: "Skills don't work, harnesses do". Prompts telling agents not to get stuck changed nothing, while a harness that replaced the agent did [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. The common thread is that advice to the model is what goes stale.
+
+Some teams now plan around churn. Boris Cherny describes colleagues "deferring work to the future, when newer models will be able to do the work more easily", and calls it "Tech Credit" [Source: raw/bcherny-2133385146942529738.md]. One reply draws the line that this KB's other sources suggest: deferring brittle prompt hacks makes sense, but evals, guardrails and permissions built today gain value with each better model [Source: raw/bcherny-2133385146942529738.md].
 
 ## Harness-independent project state
 
@@ -79,6 +98,8 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 | Types, test seams, clear boundaries | Safety net the model will not supply | [Source: raw/addyosmani-com-blog-software-factories.md] |
 | Invest where results improve as models improve | Avoids building what the next model makes obsolete | [Source: raw/drawsolve-com-blog-building-with-ai.md] |
 | Planned burn-downs | Accepts that rot outpaces pruning | [Source: raw/youtube-SRhXgeNluIk.md] |
+| Switching rules off one at a time on each new model | Finds dead rules without guessing | [Source: raw/hexudong08-2133446344727462307.md] |
+| Agent definitions that pin a version and swap the model by configuration | A model change is an edit, not a rewrite | [Source: raw/varunshenoy_-2133673232460845221.md] |
 
 ## Sources
 
@@ -101,6 +122,17 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 - [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md): demand for keeping human understanding of agent code.
 - [raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md](../raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md): r/ClaudeAI advice on agent-independent project state (no primary file).
 - [raw/budivoogt-2131128360344473939.md](../raw/budivoogt-2131128360344473939.md): cutting 150K lines of agent text; audit prompt (X post)
+- [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md): Anthropic's internal data on agent teams (vendor, about itself)
+- [raw/jonathannen-com-principles-of-loop-engineering.md](../raw/jonathannen-com-principles-of-loop-engineering.md): nine principles for running loops, with automerge arithmetic and cold reads (builder's article)
+- [raw/hexudong08-2133446344727462307.md](../raw/hexudong08-2133446344727462307.md): which harness rules to keep when models change (X post)
+- [raw/daniel_mac8-2133698894164791514.md](../raw/daniel_mac8-2133698894164791514.md): harness engineering as subtraction; promotes a skill pack (X post)
+- [raw/ClaudeDevs-2133677663692947473.md](../raw/ClaudeDevs-2133677663692947473.md): X post announcing the best-practices guide, with replies (vendor)
+- [raw/claude-dev-blog-rethinking-claude-code-best-practices.md](../raw/claude-dev-blog-rethinking-claude-code-best-practices.md): Claude Code team's December 2026 best-practices guide (vendor)
+- [raw/hexudong08-2132838435173843139.md](../raw/hexudong08-2132838435173843139.md): small blind test of a prompt pack against a plain request (X post)
+- [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md): 90 trials: bare setup against skills, docs and a factory (X article)
+- [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md): relay and swarm experiments, over $75,000 of runs (Paradigm)
+- [raw/bcherny-2133385146942529738.md](../raw/bcherny-2133385146942529738.md): "Tech Credit": deferring work to future models (X post)
+- [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md): Long Lake's Nexus platform for producing agents (company post)
 
 ## Related
 
@@ -112,10 +144,11 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — "factories are harness work" as a critique
 - [harness-engineering-kb: thin-harness-fat-skills.md](https://github.com/newton20/harness-engineering-kb/blob/master/wiki/thin-harness-fat-skills.md): thin-harness design in the sister knowledge base.
 - [Factory Reference Architecture](factory-reference-architecture.md) — which components to keep thin and disposable
+- [Factory Security and Governance](factory-security-and-governance.md) — the boundary rules that stay when other scaffolding goes
 
 ## Open Questions
 
 - Is a two-month burn-down cycle (Yegge) typical, or a product of running 50 agents on one codebase? No other source reports a rebuild cadence.
 - Does append-only memory help (cos-kit) or hurt (Yegge)? The distinction drawn here (queried versus loaded into context) is an inference from the two descriptions, not something either source tested.
 - If training does not reward maintainability (Horthy), which entropy controls stay necessary as models improve, and which will models absorb?
-- How should a team decide which parts of its harness to delete after a model release? Only baconner's per-skill benchmark approach is described.
+- How should a team decide which parts of its harness to delete after a model release? Three approaches are described (baconner's per-skill benchmarks, Xudong's one-at-a-time removal, Anthropic's prompt audit). None reports how often a deleted rule had to come back.

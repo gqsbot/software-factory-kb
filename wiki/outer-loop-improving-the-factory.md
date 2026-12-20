@@ -25,9 +25,17 @@ sources:
   - raw/github-com-clickhouse-loom-issue-3498.md
   - raw/drawsolve-com-blog-building-with-ai.md
   - raw/budivoogt-2131128360344473939.md
-source_count: 22
+  - raw/claude-dev-blog-our-prs-doubled-every-45-days.md
+  - raw/jonathannen-com-principles-of-loop-engineering.md
+  - raw/news-ycombinator-com-item-50903585.md
+  - raw/claude-dev-blog-rethinking-claude-code-best-practices.md
+  - raw/hexudong08-2133446344727462307.md
+  - raw/UberEng-2133247173173408237.md
+  - raw/hexudong08-2132838435173843139.md
+  - raw/jmwind-2133007274528379291.md
+source_count: 30
 status: draft
-last_compiled: 2026-12-16
+last_compiled: 2026-12-19
 ---
 
 # The Outer Loop: Improving the Factory
@@ -64,6 +72,8 @@ Audits need deterministic counting. Orbi's author had three read-only Codex sess
 
 Sample size is a real limit. Buetow notes that a skill that works four times in five may have a 20% failure rate or may just be unlucky; asking an agent to retro your own sessions leaves you without "enough data really to make a good judgment", which is his argument for pooling runs from many users in a factory [Source: raw/youtube-tnokpn0xs8c.md].
 
+Two newer accounts describe the loop in production. Anthropic's runs every day: look at outcomes, compare them with eval baselines, and update the approval classifiers when something slips [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. At Pyn, an agent watches session recordings, finds where users struggled and fixes the problem; the instructions then change too, to keep similar problems out of new code. The author's rule for who may do that is "The loop cannot rewrite its own instructions", although "a supervisor loop can rewrite subordinate instructions" [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. A less guarded version: ttul's factory reads its own metrics, logs and Slack, and "The self-fix PRs automatically deploy" [Source: raw/news-ycombinator-com-item-50903585.md].
+
 ## Step 3: put the fix in the strongest layer
 
 The most repeated practice is turning corrections into checks the next run cannot skip. Lauren Tan ranks where a correction can live, strongest first: the codebase and architecture (make the bad pattern impossible), static analysis (lint, compilers, CI), rules and skills, style guides and human review, and verification skills; a correction that lives only in chat "is invisible to the next session" [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. In the livestream she adds that rules, skills and human review are "the most expensive parts of an agent loop", so fixes should move upward [Source: raw/youtube-7_kbBlaCQ9k.md].
@@ -79,6 +89,8 @@ Kiro automates the capture. Every correction is already on a board item or PR, a
 
 > CONTRADICTION: Lauren Tan wants the repository locked down until bad code is "almost impossible" to write [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. Buetow found that his guardrails became "a blocker" for frontier models and that loosening them worked better, while keeping hard guardrails for cheaper models [Source: raw/youtube-tnokpn0xs8c.md]. Yegge describes "over fencing": agents piled up so many self-protective rules that they found "no legal work left" despite 2,000 open beads [Source: raw/youtube-SRhXgeNluIk.md]. A likely reconciliation is that deterministic checks on code are cheap to keep while prose rules accumulate, but no source tests this.
 
+A simple routine for small teams comes from Anthropic's guide: every few weeks, have an agent read the review comments and reverts on the last 50 merged pull requests, find problems that came up at least twice, and propose a test, a lint rule or, failing those, one line for the review instructions [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Pyn adds the opposite duty: "A loop has to be able to subtract", so some loop must be able to delete code, and old hooks should go as readily as new ones arrive [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
+
 ## Step 4: share the fix with everyone
 
 Centralization is what makes one fix count many times. Buetow: you gain "the ability to tweak one skill" and improve the workflow for everybody, with central control over skills, agent prompts, MCP access and agent identities [Source: raw/youtube-tnokpn0xs8c.md]. Kiro turns one person's successful experiment into a factory skill "so everyone gets it" [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Warp declares workers, skills and MCP servers in definition files, and changes hosted on GitHub "go through pull request review like any other code"; teams start from the shared `warp/core@^1` component and tune it with parameters or overlays [Source: raw/docs-warp-dev-platform-software-factory.md]. Firecrawl recommends installing pinned skill versions fleet-wide so agents do not carry drifting local copies [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. At Grimm, a factory-wide policy change can be one English sentence to the manager, such as telling quick-fix agents to batch small PRs every few hours [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md].
@@ -90,6 +102,8 @@ Böckeler expects shared "harness templates" of guides and sensors, but predicts
 A factory that logs everything can rerun old work under a new workflow. Buetow: "you can rerun everything in a software factory with a different workflow at any time", run two workflows in parallel on the same task, and let "opinionated ideas die quickly" [Source: raw/youtube-tnokpn0xs8c.md]. Warp Benchmarks "compare configurations on the same tasks" [Source: raw/docs-warp-dev-platform-software-factory.md]; the Beyond Coding host describes splitting factory workloads "similar to how I would do an A, B test" [Source: raw/youtube-hk0wDHSJ8nA.md]. Kiro gives the factory an internal edge build where it is allowed to make mistakes, so the team can see where it goes wrong before loosening review on main [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Canvas plans offline fixtures with negative controls for "evaluator failure, spec drift, stale evidence, budget exhaustion and repeated failure" [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md].
 
 The same discipline applies to the factory's own instructions. Budi's audit prompt ends in "a blinded context ablation": pre-register a prune rule, export clean snapshots that differ only in the instruction text (full, pruned, minimal), "Run 3 fresh isolated replicates per condition", grade with automated checks plus "a separate-family blinded judge", delete whatever fails the rule, and "turn recurring failure modes into tests or lints, never new prose" [Source: raw/budivoogt-2131128360344473939.md].
+
+Rules can be tested by removing them. When a new model ships, Xudong turns harness rules off one at a time and reruns the same tasks: "If results don't get worse, the rule goes" [Source: raw/hexudong08-2133446344727462307.md]. Larger tests exist too: Anthropic tuned and tested its approval classifiers on past changes, with a set held out, before letting them approve anything [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md], and Uber reruns 1,075 past tasks to compare models, now in under 2 hours per model instead of about 3 days [Source: raw/UberEng-2133247173173408237.md]. Small tests can mislead. Iusztin ran each setup three times, and Xudong labels a comparison of prompt packs "3 tasks, one run each" and says to read the direction, not the decimals [Source: raw/hexudong08-2132838435173843139.md].
 
 ## What to measure
 
@@ -105,8 +119,13 @@ Sources converge on measuring human attention and stopped failures rather than o
 | Cost per task and model mix ("can I use a cheaper model") | Buetow [Source: raw/youtube-tnokpn0xs8c.md] |
 | Token "fuel efficiency" | Yegge [Source: raw/youtube-SRhXgeNluIk.md] |
 | Merges, not PRs opened ("Throughput isn't progress") | 1,070-run coordinator [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md] |
+| Reverts per 1,000 merged changes; share of past incidents the reviewer catches | Anthropic (vendor) [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md] |
+| Agreement between the PR description and a blind reading of the diff | Pyn [Source: raw/jonathannen-com-principles-of-loop-engineering.md] |
+| Incidents per 10,000 merged PRs | Shopify [Source: raw/jmwind-2133007274528379291.md] |
 
 Snowflake's framing applies: "using tokens is not the goal" [Source: raw/youtube-dx9WXeDSg7I.md]. Patio11 warns adopters to "resist the temptation to root your local grader or Goodhart yourself" [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md].
+
+Rates per change need care. Under the Shopify chart, replies point out that splitting the same work into twice as many pull requests halves the rate with no change in safety, and one adds: "On-call doesn't feel incidents per PR. They feel incidents per week" [Source: raw/jmwind-2133007274528379291.md]. Anthropic's revert rate has the same denominator and leaves out fix-forwards [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Publish the absolute count and the typical change size next to the rate.
 
 ## Governance as a purpose
 
@@ -142,6 +161,14 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md) — check evidence per run, lesson review queue demand
 - [raw/drawsolve-com-blog-building-with-ai.md](../raw/drawsolve-com-blog-building-with-ai.md) — scaffolding made obsolete by new models
 - [raw/budivoogt-2131128360344473939.md](../raw/budivoogt-2131128360344473939.md) — blinded context ablation of instruction files (X post)
+- [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md) — how Anthropic decides which PRs skip human review, with revert rates (vendor)
+- [raw/jonathannen-com-principles-of-loop-engineering.md](../raw/jonathannen-com-principles-of-loop-engineering.md) — nine principles for running loops, with automerge arithmetic and cold reads (builder's article)
+- [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md) — HN thread on loop engineering: critics, testing practice and a factory builder's account
+- [raw/claude-dev-blog-rethinking-claude-code-best-practices.md](../raw/claude-dev-blog-rethinking-claude-code-best-practices.md) — Claude Code team's December 2026 best-practices guide (vendor)
+- [raw/hexudong08-2133446344727462307.md](../raw/hexudong08-2133446344727462307.md) — which harness rules to keep when models change (X post)
+- [raw/UberEng-2133247173173408237.md](../raw/UberEng-2133247173173408237.md) — Uber's benchmark of 19 models on its own merged PRs (company engineering post)
+- [raw/hexudong08-2132838435173843139.md](../raw/hexudong08-2132838435173843139.md) — small blind test of a prompt pack against a plain request (X post)
+- [raw/jmwind-2133007274528379291.md](../raw/jmwind-2133007274528379291.md) — Shopify chart of PR velocity and incidents per 10k PRs (X post)
 
 ## Related
 
@@ -152,10 +179,12 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — why tuned skills and rules decay
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md) — attention as the metric the loop optimizes
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — cost and token transparency
+- [Criticisms and Open Debates](criticisms-and-open-debates.md) — small benchmarks that found harness additions did not help
+- [Case Studies and Implementations](case-studies-and-implementations.md) — who runs these loops and at what scale
 
 ## Open Questions
 
-- No source reports a controlled before/after measurement of an outer-loop change (for example, a skill edit) across many runs; the Microsoft instruction-file result is the closest, and it is reported second-hand by a vendor.
+- No source reports a controlled before/after measurement of an outer-loop change (for example, a skill edit) across many runs. The closest are the Microsoft instruction-file result, reported second-hand by a vendor, and Pyn's falling share of poorly described pull requests, which has no control group [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
 - How many runs are enough to judge a skill? Buetow raises the question but gives no threshold.
 - Who reviews auto-proposed skill changes, and how are bad lessons removed? Kiro, Warp and AgentRail propose; none describes rejection or rollback rates.
 - The Warp inner/outer loop quote comes from the research dump's search notes; the fetched Warp page does not contain it verbatim.
