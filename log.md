@@ -130,3 +130,10 @@ Append-only log of all operations.
 - **2026-12-20T04:33:19.404Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/build/status/2132587857533690062 → raw/build-2132587857533690062.md
 - **2026-12-20T04:33:19.407Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
 - **2026-12-20T04:52:26.574Z** — Compiled 29 sources into 15 articles. 0 new articles, 15 updated. 15 health issues (all info-level missing cross-links).
+
+- **2026-12-20T17:00:32.439Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/omarsar0/status/2133944381535387959 → raw/omarsar0-2133944381535387959.md (56 replies)
+- **2026-12-20T17:00:39.421Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=50967147 → raw/news-ycombinator-com-item-50967147.md
+- **2026-12-20T17:00:40.391Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/addyosmani/status/2134195032739754184 → raw/addyosmani-2134195032739754184.md (100 replies)
+- **2026-12-20T17:00:41.237Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/zachlloydtweets/status/2133970569779638723 → raw/zachlloydtweets-2133970569779638723.md (27 replies)
+- **2026-12-20T17:00:42.086Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/donnfelker/status/2134319178139984258 → raw/donnfelker-2134319178139984258.md (107 replies)
+- **2026-12-20T17:00:42.088Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs

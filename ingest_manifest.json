@@ -714,5 +714,52 @@
       "https://grok.com/news/reinvent-the-sdlc-around-superintelligence"
     ],
     "fetched_at": "2026-12-20T04:33:19.403Z"
+  },
+  "https://x.com/omarsar0/status/2133944381535387959": {
+    "status": "fetched",
+    "file": "raw/omarsar0-2133944381535387959.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://arxiv.org/abs/2612.28759",
+      "https://academy.dair.ai/papers/what-do-additional-agents-buy-a-controlled-comparison-of-single-multi-agent-syst-2612.28759"
+    ],
+    "fetched_at": "2026-12-20T17:00:32.439Z",
+    "replies_fetched": 56
+  },
+  "https://news.ycombinator.com/item?id=50967147": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-50967147.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "comments": 32,
+    "fetched_at": "2026-12-20T17:00:39.420Z"
+  },
+  "https://x.com/addyosmani/status/2134195032739754184": {
+    "status": "fetched",
+    "file": "raw/addyosmani-2134195032739754184.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-20T17:00:40.391Z",
+    "replies_fetched": 100
+  },
+  "https://x.com/zachlloydtweets/status/2133970569779638723": {
+    "status": "fetched",
+    "file": "raw/zachlloydtweets-2133970569779638723.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-20T17:00:41.237Z",
+    "replies_fetched": 27
+  },
+  "https://x.com/donnfelker/status/2134319178139984258": {
+    "status": "fetched",
+    "file": "raw/donnfelker-2134319178139984258.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-20T17:00:42.086Z",
+    "replies_fetched": 107
   }
 }
