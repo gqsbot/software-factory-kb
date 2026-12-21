@@ -761,5 +761,60 @@
     "links_found": [],
     "fetched_at": "2026-12-20T17:00:42.086Z",
     "replies_fetched": 107
+  },
+  "https://x.com/omarsar0/status/2135028777868730520": {
+    "status": "fetched",
+    "file": "raw/omarsar0-2135028777868730520.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://arxiv.org/abs/2612.31265",
+      "https://academy.dair.ai/papers/decentralized-agent-swarms-how-do-agents-communicate-and-coordinate-2612.31265"
+    ],
+    "fetched_at": "2026-12-21T17:00:37.216Z",
+    "replies_fetched": 30
+  },
+  "https://x.com/HowToPrompt__/status/2135020908515307987": {
+    "status": "fetched",
+    "file": "raw/HowToPrompt__-2135020908515307987.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-21T17:00:38.082Z",
+    "replies_fetched": 16
+  },
+  "https://x.com/ContextWindow_/status/2134476488334348766": {
+    "status": "fetched",
+    "file": "raw/ContextWindow_-2134476488334348766.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://arxiv.org/abs/2612.29132"
+    ],
+    "fetched_at": "2026-12-21T17:00:38.900Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/addyosmani/status/2134453729986560380": {
+    "status": "fetched",
+    "file": "raw/addyosmani-2134453729986560380.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://claude.dev/blog/rethinking-claude-code-best-practices",
+      "https://twitter.com/addyosmani/status/2132737146096353512"
+    ],
+    "fetched_at": "2026-12-21T17:00:39.839Z",
+    "replies_fetched": 100
+  },
+  "https://x.com/antigravity/status/2133353958206845109": {
+    "status": "fetched",
+    "file": "raw/antigravity-2133353958206845109.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+    ],
+    "fetched_at": "2026-12-21T17:00:40.701Z",
+    "replies_fetched": 92
   }
 }
