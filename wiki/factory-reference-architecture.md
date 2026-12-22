@@ -36,7 +36,7 @@ sources:
   - raw/varunshenoy_-2133673232460845221.md
 source_count: 31
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # Factory Reference Architecture
@@ -224,6 +224,7 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - [Case Studies and Implementations](case-studies-and-implementations.md) — the systems in the table, one by one
 - [What Is a Software Factory?](what-is-a-software-factory.md) — the definitions and maturity levels this architecture implements
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — how factories rot and why scaffolding should stay disposable
+- [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — how to prepare the codebase, tests and preview environments the line depends on
 
 ## Open Questions
 

@@ -29,9 +29,11 @@ sources:
   - raw/pauldix-com-elements-of-a-software-factory.md
   - raw/pauldix-2132961835397664934.md
   - raw/varunshenoy_-2133673232460845221.md
-source_count: 26
+  - raw/donnfelker-2134319178139984258.md
+  - raw/ContextWindow_-2134476488334348766.md
+source_count: 28
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # What Is a Software Factory?
@@ -56,7 +58,7 @@ Addy Osmani traces the phrase to Bob Bemer's 1968 paper "The economics of progra
 
 **Loop engineering at scale.** Osmani builds the term from three layers: a loop (one agent repeating gather-act-check), a harness (the sandbox, tools, memory and gates around a loop) and a factory: "A factory isn't a smarter agent; it's many harnessed loops feeding one review gate, with a human owning the outer loop" [Source: raw/addyosmani-com-blog-software-factories.md]. Firecrawl repeats the framing and defines the factory as "the system around a coding agent rather than the agent itself": intake, isolation, tools, verification and a merge gate, with the agent as "the cheapest piece" [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
 
-**Governance and improvement.** Buetow calls loop engineering at scale "another low resolution version" of the idea. For him a factory has two purposes: governance (visibility into which skills and tools engineers' agents use and how well they work) and control over improving the factory (finding the skills and policies that cause loops or wasted tool calls, then fixing one skill for everyone). "A software factory is built on the premise of being able to measure everything"; the rest is platform engineering plus evaluations for probabilistic agents [Source: raw/youtube-tnokpn0xs8c.md].
+**Governance and improvement.** Buetow calls loop engineering at scale "another low resolution version" of the idea. For him a factory has two purposes: governance (visibility into which skills and tools engineers' agents use and how well they work) and control over improving the factory (finding the skills and policies that cause loops or wasted tool calls, then fixing one skill for everyone). "A software factory is built on the premise of being able to measure everything"; the rest is platform engineering plus evaluations for probabilistic agents [Source: raw/youtube-tnokpn0xs8c.md]. In a December reply on X, Buetow says factories "solve a platform problem" and not an AI problem, so a well-run workflow inside a command-line tool is not automatically a factory [Source: raw/donnfelker-2134319178139984258.md].
 
 **Just automations.** Saarinen says "it's easier to think that software factories are just automations": pick a trigger and a kind of work (bug fixing, a maintenance loop, removing unused feature flags while notifying the owner) and automate that. He adds that much of a factory is "just your codebase": the right tests and environment, which many companies lack. Because the factory metaphor implies volume, he doubts whole-feature building can be automated, since each feature is built once [Source: raw/youtube-EbZHAgYglbw.md]. A Hacker News commenter reduces it further: "nothing but triggers and remote agents" [Source: raw/news-ycombinator-com-item-50859956.md].
 
@@ -99,7 +101,7 @@ The most used axis is how much of the line runs without human eyes on the code.
 
 Osmani defines a dark factory as one where "code ships that no human has read, verified only by other machines," borrowing the image from FANUC's lights-out plants. Dark factories pile up comprehension debt "with the tests green the whole way"; a lit factory moves judgment upstream so reviewers read a 200-line plan rather than 2,000 lines of code. The switch is per loop, not per factory: a loop earns the dark only if its check is cheap, frequent and hard to fake [Source: raw/addyosmani-com-blog-software-factories.md].
 
-The "dim" factory comes from Sonar's sponsored piece in MIT Technology Review: people are involved "at the key stages, where they can make a difference, and quality is engineered into everything else." It prescribes explicit line-stop triggers, deterministic checks kept out of the agent's reach, agentic review by a different model, and an audit trail. Its adoption figures (5% of developers and managers use agentic software factories, 34% expect to within a year) come without a cited survey, in content paid for by the vendor of the SonarQube platform [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md].
+The "dim" factory comes from Sonar's sponsored piece in MIT Technology Review: people are involved "at the key stages, where they can make a difference, and quality is engineered into everything else." It prescribes explicit line-stop triggers, deterministic checks kept out of the agent's reach, agentic review by a different model, and an audit trail. Its adoption figures (5% of developers and engineering managers use agentic software factories, 34% expect their teams to adopt them within a year) come without a cited survey, in content paid for by the vendor of the SonarQube platform [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md].
 
 StrongDM's team is the reference dark factory: "Code must not be written by humans" and "Code must not be reviewed by humans," with correctness shown by scenario tests held outside the codebase and run against clones of third-party services [Source: raw/simonwillison-net-2026-feb-7-software-factory.md]. PostHog's Jina Yoon treats the field as a two-axis spectrum (share of code written by agents, closeness of human reading) and lists what lights-off requires: high adoption, validation to mergeability where "writing unit tests or reasoning about their own code is not enough," and guardrails that assume failure. PostHog itself sits mid-way, with agents writing about 70% of PRs and humans skimming at least 80% of those [Source: raw/newsletter-posthog-com-p-software-factories.md].
 
@@ -117,7 +119,7 @@ StrongDM's team is the reference dark factory: "Code must not be written by huma
 
 Qodo's caution applies to all of them: "Teams say 'factory' at level 2 and stop asking the level 3 and 4 questions" [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Buetow and Saarinen both reject the top rung as a near-term goal: specs-in, software-out is a "black box" Buetow does not expect, because humans stay in specification, and those specs then become the yardstick for verifying output [Source: raw/youtube-tnokpn0xs8c.md] [Source: raw/youtube-EbZHAgYglbw.md]. The HPMA rung is covered in [HPMA](hpma-highly-persistent-multi-agent-models.md).
 
-## Inner loop and outer loop: one phrase, five meanings
+## Inner loop and outer loop: one phrase, six meanings
 
 Sources use the same pair of words for different boundaries, so check which one a source means:
 
@@ -126,6 +128,7 @@ Sources use the same pair of words for different boundaries, so check which one 
 - **Snowflake (Vivek Raghunathan):** inner loop is code from a developer's workspace to main; outer loop is release velocity after main [Source: raw/youtube-dx9WXeDSg7I.md].
 - **Spotify, via Firecrawl:** inner loop is deterministic verifiers; outer loop is CI and PR checks [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
 - **Lauren Tan:** inner loop is the agent writing and verifying code; the outer loop is connectors and events that start cloud agents, which only helps once the repository is trustworthy [Source: raw/youtube-7_kbBlaCQ9k.md] [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md].
+- **Recurva (research paper):** neither loop ships software. The inner loop edits an agent's prompts, tool guidance and scripts, and the outer loop improves that inner loop [Source: raw/ContextWindow_-2134476488334348766.md].
 
 Buetow describes the Warp meaning without the label, as the factory's second purpose [Source: raw/youtube-tnokpn0xs8c.md]. See [The Outer Loop](outer-loop-improving-the-factory.md).
 
@@ -166,6 +169,8 @@ Evidence for the second meaning is still thin in this corpus. Say which one you 
 - [raw/pauldix-com-elements-of-a-software-factory.md](../raw/pauldix-com-elements-of-a-software-factory.md): twelve building blocks of a factory (essay by a database founder)
 - [raw/pauldix-2132961835397664934.md](../raw/pauldix-2132961835397664934.md): X post introducing the building-blocks essay
 - [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md): Long Lake's Nexus platform for producing agents (company post)
+- [raw/donnfelker-2134319178139984258.md](../raw/donnfelker-2134319178139984258.md) — Buetow's reply calling factories a platform problem (X thread)
+- [raw/ContextWindow_-2134476488334348766.md](../raw/ContextWindow_-2134476488334348766.md) — Recurva's use of inner and outer loop (X post on a paper)
 
 ## Related
 
@@ -176,6 +181,7 @@ Evidence for the second meaning is still thin in this corpus. Say which one you 
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md) — what the light, dim and dark settings mean for reviewers
 - [Case Studies and Implementations](case-studies-and-implementations.md) — how named factories instantiate these definitions
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — the dismissals of the term and of dark factories in full
+- [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — the codebase work behind the view that a factory is mostly your codebase
 
 ## Open Questions
 

@@ -35,9 +35,16 @@ sources:
   - raw/news-ycombinator-com-item-50902486.md
   - raw/jmwind-2133007274528379291.md
   - raw/hexudong08-2132838435173843139.md
-source_count: 32
+  - raw/donnfelker-2134319178139984258.md
+  - raw/omarsar0-2133944381535387959.md
+  - raw/antigravity-2133353958206845109.md
+  - raw/HowToPrompt__-2135020908515307987.md
+  - raw/omarsar0-2135028777868730520.md
+  - raw/zachlloydtweets-2133970569779638723.md
+  - raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md
+source_count: 39
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # Criticisms and Open Debates
@@ -59,6 +66,14 @@ The Ask HN "Why doesn't Anthropic ship a software factory?" collected two differ
 - **It does not work.** maxrev17: "it doesn't work. That's why. If it did they'd have built and shipped one." The original poster's company mandated one; it pushes "more code than ever before" with the same quality problems and no more features. Others argue who writes the code "was never a bottleneck" and predict AI will make business software "better, not more"; another finds current factories weaker than a model, harness and human working together.
 - **It is temporary.** tptacek: "'factories' are harness work", and Anthropic staff believe the action is in "compounding improvements to the models themselves". He offered a $100 charity bet that a frontier model will one-shot a software factory within 18 months. myk9001 adds that "elaborate crutches" around models go out of date within months.
 - **Defenders.** Another commenter says their platform was built with a factory inside their own app; latentsea argues a factory is "control theory applied to software engineering", like CI/CD (continuous integration and delivery) for human teams, with parts "inedible to the model".
+
+Donn Felker makes the "temporary" case on X: "The Software Factory hype will die off soon", because "The models will get so good that you won’t need a software factory". This is a forecast. It rests on Felker's experience of building agent systems that the next model release replaced. In replies Felker narrows it: "I’m not saying it’s useless", only that attention will move on, and factory products that work across several vendors' models are "coming very soon" [Source: raw/donnfelker-2134319178139984258.md].
+
+Some of the replies separate the label from the parts underneath, and they name different parts as the ones that last. Others simply agree with Felker. The saved thread is missing its oldest replies [Source: raw/donnfelker-2134319178139984258.md]:
+
+- **Controls.** kbat: "Smarter models kill prompt hacks, not OS primitives", meaning permission limits, isolation and saved state. Stefano Straus lists four things that outlived every label: tests the agent cannot quietly edit, a permission model, a log of what ran, and someone reading the diff.
+- **Product definition.** WFScot says a factory is first a way to define and organize the products you want to build, and that the machinery behind it will keep getting simpler.
+- **Nothing special.** Sergey Plisov agrees with Felker: factories "are just another harness", and the latest models no longer need them.
 
 See [entropy-model-churn-and-the-bitter-lesson.md](entropy-model-churn-and-the-bitter-lesson.md) for the bitter-lesson argument in full.
 
@@ -84,7 +99,7 @@ The debate now has more data on both sides. Anthropic says about a third of its 
 
 Skeptics argue a single agent with built-in subagents does most of what large fleets do, at lower cost [Source: raw/news-ycombinator-com-item-50645541.md]; JustFinishedBSG notes the people who used to say nine women cannot make a baby in a month now push "token-guzzling, multi-agent workflows" [Source: raw/news-ycombinator-com-item-50645541.md]. A speaker in a JetBrains interview has seen organizations mandate one factory for all engineers and later call it "a mistake" [Source: raw/youtube-hk0wDHSJ8nA.md]. Snowflake's Vivek Raghunathan warns "using tokens is not the goal" [Source: raw/youtube-dx9WXeDSg7I.md]. Details in [multi-agent-coordination-failure-modes.md](multi-agent-coordination-failure-modes.md).
 
-Larger experiments have since arrived. Paradigm found that "Swarms outperformed fleets across the difficulty levels and swarm sizes we tested", where a fleet is many agents running independently with the best result kept, on one optimization task [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]; a commenter credits better context management instead of the swarm [Source: raw/danrobinson-2134060291562561814.md]. Anthropic finds that larger teams finish sooner but says smaller ones "can eventually match" them, and that on one task a better model beat a bigger team [Source: raw/anthropic-com-institute-scaling-agents.md]. For ordinary feature work, builders still cap out early: Galfré stops at four parallel slices [Source: raw/galfrevn-com-articles-agent-swarm.md].
+Larger experiments have since arrived. Paradigm found that "Swarms outperformed fleets across the difficulty levels and swarm sizes we tested", where a fleet is many agents running independently with the best result kept, on one optimization task. On hard targets, its swarms sometimes got there both faster and more cheaply than one agent running for a long time. The evidence is weaker against a relay, which is one long chain of short-lived agents. Paradigm saw signs that four relays in parallel can beat a single long relay at high spending: they edged ahead after about $350. But it says the sample was small and this finding was not statistically significant (p between 0.31 and 0.46) [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. A commenter replied that, apart from speed, any benefits come "from better context management", and later added "maybe i should read the thing" [Source: raw/danrobinson-2134060291562561814.md]. Anthropic finds that larger teams finish sooner but says smaller ones "can eventually match" them, and that on one task a better model beat a bigger team [Source: raw/anthropic-com-institute-scaling-agents.md]. One builder reports an early limit in daily work: Galfré runs at most four parallel slices, because beyond that verifying and merging becomes the bottleneck [Source: raw/galfrevn-com-articles-agent-swarm.md]. The skeptics' best evidence is a Cambridge and Google benchmark paper: on the newest models tested, Sonnet 5 and Gemini 3.8 Flash, a tuned single agent matched or beat every multi-agent system, given the same compute. A multi-agent system beat the best single agent only on older or weaker models, Sonnet 4.6 and Qwen3-235B [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. A reply citing the paper says its authors do not present this as a broad case against multi-agent systems: on the two newest models, subagents running in parallel shortened the slowest runs, at a higher cost [Source: raw/omarsar0-2133944381535387959.md]. The figures are in [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md). A Salesforce AI Research benchmark paper gives each side something: on one benchmark, eight workers beat one by 32% with Qwen3.8-27B and by 19% with GLM-5.3-Flash. But agents wrote competing file versions in up to 77% of tasks and checked each other's work while running in fewer than 9%, and the first page does not say whether the single worker got equal compute [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
 
 ## Hype versus evidence
 
@@ -93,15 +108,20 @@ The most-cited HPMA (highly persistent multi-agent) numbers come from the Situat
 | Claim | Check | Source |
 |---|---|---|
 | The letter's major claims | A FourWeekMBA claim check rated 3 of 12 as matching filings, 2 contradicted or overstated, 7 forecasts or fund estimates (search snippet only) | [Source: raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md] |
-| Average lab researcher has 12x uplift (internal survey) | The letter itself notes METR thinks these self-assessments overestimate, partly by ignoring Amdahl's law | [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md] |
+| Average Anthropic researcher has 12x uplift (Anthropic internal survey, as cited in the letter) | The letter itself notes that METR thinks these self-assessments are overestimates. METR doubts that employees adjust correctly for Amdahl's law, which says that the parts of a job AI does not speed up limit the total gain | [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md] |
 | patio11: Stripe minions code and merge thousands of PRs weekly | HN's daylily: Stripe's own post says they are "human-reviewed" | [Source: raw/news-ycombinator-com-item-50645541.md] |
-| The fund's track record | HN commenters quote a WSJ report of a 65% loss after fees in Q3; a search result cites a 67% July loss | [Source: raw/news-ycombinator-com-item-50645541.md], [Source: raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md] |
-| 5% use factories, 34% expect to within a year | Sponsored content, no study named | [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md] |
+| The fund's track record | The letter itself reports a 65.0% net loss in Q3, including a 67% net drawdown in July, but still a net gain, at the end of Q3, of 88.5% for 2026 and 477.6% since the fund launched in November 2024 (the fund's own figures) | [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md] |
+| Sonar: 5% of developers and engineering managers use agentic software factories, and 34% expect their teams to adopt them within a year | Sponsored content, no study named | [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md] |
 | Anthropic: agent teams speed up research and code (vendor report) | The report itself says message and code volume overstates productivity; HN readers add that counting agent-to-agent chat inflates the shares | [Source: raw/anthropic-com-institute-scaling-agents.md], [Source: raw/news-ycombinator-com-item-50902486.md] |
-| Shopify: incidents per 10,000 PRs fell as PRs rose | Replies: smaller, more numerous PRs lower the ratio by themselves; no absolute incident count is given | [Source: raw/jmwind-2133007274528379291.md] |
-| Anthropic: reverts fell two thirds while merges rose sevenfold | Same denominator problem, and "Fix-forwards are not counted as reverts" | [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md] |
-| A popular prompt pack raises output quality | One user's blind test scored a plain request 7.3 against 6.0 for the full routine, "at a tenth of the time and cost"; three tasks, one run each | [Source: raw/hexudong08-2132838435173843139.md] |
+| Shopify: bad and worst incidents per 10,000 merged PRs (four-week rolling) fell as weekly PRs rose | Replies: smaller, more numerous PRs lower the ratio by themselves. The post states no incident count, but its chart implies one (see below the table) | [Source: raw/jmwind-2133007274528379291.md; image 2133007274528379291_0.jpg] |
+| Anthropic: reverts per 1,000 merged changes fell two thirds while merges rose more than sevenfold (vendor report) | The rate fell, but the number of reverts rose (see below the table), and "Fix-forwards are not counted as reverts" | [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md] |
+| A popular prompt pack raises output quality | One user replayed three of their own past conversations, with a simulated user answering the agent's questions from what the real one had said. Two blind judges scored a plain request 7.3 on average against 6.0 for the full routine, "at a tenth of the time and cost". Each setup ran once per task, and the judges split on one task | [Source: raw/hexudong08-2132838435173843139.md] |
+| Google: agents in its Antigravity product sped up 9 of 10 simulation engines, "up to 54% faster" (vendor post) | A reply says Google's own blog reports up to 54% less time, which is a different figure; the post does not say how much people edited the 63 merged PRs. See [case studies](case-studies-and-implementations.md) | [Source: raw/antigravity-2133353958206845109.md] |
+| "Google DeepMind solved the biggest problem in self-improving AI" (X post) | Moving a harness tuned for Opus to Gemini lowered the score on workspace tasks to 68.41, below the untuned harness's 73.89. The headline jump came from further optimization: 84.75 with SIM (the paper's log of past edits) against 73.42 without it. By a reply's account that is one run per setup, with token and runtime costs not matched. A separate coding experiment with ten source runs found SIM ahead of continuing without it by 2.36 points on average. See [the outer loop](outer-loop-improving-the-factory.md) | [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg] |
+| "By the end of 2027, software factories will be self-improving" (Zach Lloyd, CEO of Warp, which sells a factory platform) | A forecast with no results attached. Replies warn that a factory able to edit its own checks can loosen them. See [the outer loop](outer-loop-improving-the-factory.md) | [Source: raw/zachlloydtweets-2133970569779638723.md], [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md] |
 | Permit.io "Software Factory Security" | A launch listing written by AI from the vendor's page; rated low originality in a crowded field | [Source: raw/nowfound-app-launch-software-factory-security.md] |
+
+**Compiler analysis.** A rate per change can fall while the count behind it rises, so both rate claims need the count. Anthropic's rate of 4.9 reverts per 1,000 on 13,362 merges in June is about 65 reverts. Its 1.6 per 1,000 on 100,788 merges in October is about 161, roughly 2.5 times as many [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Shopify's chart goes the other way. Its rate is a four-week rolling figure, so this estimate uses four-week totals of merged PRs. In mid-November 2025 the chart shows about 3.05 bad and worst incidents per 10,000 PRs on about 49,000 PRs in four weeks, or roughly 15 incidents. In November 2026 it shows 0.08 on about 260,000 PRs, or roughly 2. That averages about 3.7 incidents a week against 0.5. The rate fell about 38-fold while PRs rose about 5-fold, so the growth in PRs does not explain the whole drop. The size of the drop depends on the starting week, and mid-November 2025 is close to the chart's highest rate. From the low in early July 2025 (about 0.77 on about 52,000 PRs in four weeks, or roughly 1 incident a week), the rate fell about 10-fold and the weekly count about halved. That halving is about 4 incidents in four weeks against about 2, too few to rule out chance. The Shopify numbers are approximate, because most are read off the chart [Source: raw/jmwind-2133007274528379291.md; image 2133007274528379291_0.jpg].
 
 patio11 discloses that he consults for the fund, and while urging readers to try multiagent coding asks them to "resist the temptation to root your local grader or Goodhart yourself" [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md]. The best-measured evidence is small and self-reported: Kumar's board export [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md], the 1,070-run coordination log [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md], and Aegis's 36 of 43 attacks blocked with 5 of 15 normal requests wrongly blocked [Source: raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md]. Raghunathan concedes that outcome evidence at Snowflake is still "anecdotal" while inputs are measured [Source: raw/youtube-dx9WXeDSg7I.md].
 
@@ -110,7 +130,7 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 ## Open debates in one place
 
 1. **Do factories work?** Kumar says "not yet, in my experience"; Snowflake, patio11 and Anthropic report wins, mostly anecdotal or unaudited; Iusztin's small benchmark found a bare setup cheaper and slightly better.
-2. **Durable or temporary?** Harness work absorbed by models (tptacek), or a control layer models cannot eat (latentsea, Osmani)?
+2. **Durable or temporary?** Harness work absorbed by models (tptacek, Felker), or a control layer models cannot eat (latentsea, Osmani)?
 3. **Where does human judgment sit?** Every diff (PostHog skims 80%), specification and risk gates (Sonar, Qodo-style one-way doors), or nowhere (StrongDM)? Anthropic's answer is by policy: about a third of changes get no human review, and some areas always do.
 4. **One agent or a fleet?** Practitioners mostly favor a primary agent with short-lived subagents; the letter envisions persistent virtual departments.
 5. **Who is accountable** when code no human read fails?
@@ -120,7 +140,7 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 
 - [raw/tej-as-blog-ai-software-factories-were-a-mistake.md](../raw/tej-as-blog-ai-software-factories-were-a-mistake.md): Daiku board data, handoff diagnosis, new rules, Horthy and Piekarczyk critiques, summit word count.
 - [raw/news-ycombinator-com-item-50859956.md](../raw/news-ycombinator-com-item-50859956.md): "it doesn't work", "harness work", the $100 bet, buzzword and accountability comments.
-- [raw/news-ycombinator-com-item-50645541.md](../raw/news-ycombinator-com-item-50645541.md): factory-as-hobby, theory of constraints, Stripe correction, fund-loss quotes, fleet skepticism.
+- [raw/news-ycombinator-com-item-50645541.md](../raw/news-ycombinator-com-item-50645541.md): factory-as-hobby, theory of constraints, Stripe correction, fleet skepticism.
 - [raw/newsletter-posthog-com-p-software-factories.md](../raw/newsletter-posthog-com-p-software-factories.md): no criteria, spectrum framing (vendor newsletter).
 - [raw/youtube-7_kbBlaCQ9k.md](../raw/youtube-7_kbBlaCQ9k.md): Lauren Tan on the term and on automating slop (transcript).
 - [raw/youtube-EbZHAgYglbw.md](../raw/youtube-EbZHAgYglbw.md): Saarinen's "just automations" view (transcript).
@@ -129,7 +149,7 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md](../raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md): dim factory alternative, Wharton finding, adoption stats (sponsored by Sonar).
 - [raw/addyosmani-com-blog-software-factories.md](../raw/addyosmani-com-blog-software-factories.md): comprehension debt in dark factories.
 - [raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md](../raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md): disclosure, Goodhart warning.
-- [raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md](../raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md): headline claims and the METR caveat (investor letter).
+- [raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md](../raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md): headline claims, the METR caveat and the fund's own returns (investor letter).
 - [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md): factories that build factories (transcript).
 - [raw/youtube-hk0wDHSJ8nA.md](../raw/youtube-hk0wDHSJ8nA.md): discarded factory mandates (transcript).
 - [raw/youtube-dx9WXeDSg7I.md](../raw/youtube-dx9WXeDSg7I.md): tokens are not the goal; outcome evidence anecdotal (transcript).
@@ -137,7 +157,7 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [raw/nowfound-app-launch-software-factory-security.md](../raw/nowfound-app-launch-software-factory-security.md): AI-written vendor listing as an example of evidence quality.
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md): measured field report.
 - [raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md](../raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md): measured guard-layer results.
-- [raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md](../raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md): FourWeekMBA claim check and Investing.com loss report (search snippets).
+- [raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md](../raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md): FourWeekMBA claim check (search snippet).
 - [raw/poteto-2130046873268334977.md](../raw/poteto-2130046873268334977.md): Lauren Tan's "weasel word" post (X post)
 - [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md): 90 trials: bare setup against skills, docs and a factory (X article)
 - [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md): HN thread on loop engineering: critics, testing practice and a factory builder's account
@@ -150,6 +170,13 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [raw/news-ycombinator-com-item-50902486.md](../raw/news-ycombinator-com-item-50902486.md): HN thread criticizing Anthropic's agent-scaling report
 - [raw/jmwind-2133007274528379291.md](../raw/jmwind-2133007274528379291.md): Shopify chart of PR velocity and incidents per 10k PRs (X post)
 - [raw/hexudong08-2132838435173843139.md](../raw/hexudong08-2132838435173843139.md): small blind test of a prompt pack against a plain request (X post)
+- [raw/donnfelker-2134319178139984258.md](../raw/donnfelker-2134319178139984258.md) — forecast that the factory hype will fade, and the replies; some repliers promote their own factory products (X post)
+- [raw/omarsar0-2133944381535387959.md](../raw/omarsar0-2133944381535387959.md) — Cambridge and Google paper comparing one agent with multi-agent systems (X post and image of the paper's first page)
+- [raw/antigravity-2133353958206845109.md](../raw/antigravity-2133353958206845109.md) — Google promoting its Antigravity product, with skeptical replies (vendor X post)
+- [raw/HowToPrompt__-2135020908515307987.md](../raw/HowToPrompt__-2135020908515307987.md) — headline claim about Self-Improvement Memory, and the setup details in a reply (X post)
+- [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper on gains and waste in coding swarms (X post and image of the paper's first page)
+- [raw/zachlloydtweets-2133970569779638723.md](../raw/zachlloydtweets-2133970569779638723.md) — forecast of self-improving factories by the CEO of a factory vendor, with skeptical replies (X post)
+- [raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md](../raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md) — Zach Lloyd's role at Warp
 
 ## Related
 
@@ -163,11 +190,11 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [HPMA Runtime Design](hpma-runtime-design.md) — the machinery fleet skeptics question
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — cost and output figures behind the hype-versus-evidence table
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — how to test a harness change before trusting it
+- [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — the evidence on one agent against a fleet
 
 ## Open Questions
 
 - Horthy's "Why Software Factories Fail" and Piekarczyk's essay are known here only through Kumar's summary; both should be ingested.
 - The FourWeekMBA claim check returned 403; which 3 claims matched filings and which 2 were contradicted is unknown.
-- The fund's loss is reported as 65% after fees for Q3 (WSJ, via HN) and as a 67% July loss (Investing.com, via search snippet); neither primary article is in raw/.
 - Will tptacek's 18-month bet (a frontier model one-shotting a software factory) resolve, and how would anyone judge it?
 - No public source reports a lights-off factory's defect or incident rate over time. Anthropic's revert rate is the closest, but it mixes reviewed and unreviewed changes and excludes fix-forwards.

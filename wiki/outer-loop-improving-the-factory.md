@@ -33,16 +33,21 @@ sources:
   - raw/UberEng-2133247173173408237.md
   - raw/hexudong08-2132838435173843139.md
   - raw/jmwind-2133007274528379291.md
-source_count: 30
+  - raw/ContextWindow_-2134476488334348766.md
+  - raw/HowToPrompt__-2135020908515307987.md
+  - raw/zachlloydtweets-2133970569779638723.md
+  - raw/pauliusztin_-2133497938533884308.md
+  - raw/paradigm-xyz-writing-swarm-scaling-laws.md
+source_count: 35
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # The Outer Loop: Improving the Factory
 
 The inner loop ships software; the outer loop improves the factory that ships it (Warp's phrasing, as recorded in the research dump [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]). Across sources the outer loop has the same parts: trace and measure every run, use agents to find where runs loop, stall or waste tool calls, route those findings to a human, and land the fix in the strongest shared layer available (code structure, lint, tests, then skills and rules) so it applies to every future run. Florian Buetow puts it as the second of a factory's two purposes, next to governance: "control over improving the factory" [Source: raw/youtube-tnokpn0xs8c.md]. He also argues it is the part current factory products build least [Source: raw/youtube-tnokpn0xs8c.md].
 
-## Three meanings of "outer loop"
+## Five meanings of "outer loop"
 
 The term is overloaded, and sources mean different things by it.
 
@@ -50,7 +55,7 @@ The term is overloaded, and sources mean different things by it.
 - **Event-driven work from connected tools.** Lauren Tan calls Grok Bot good at "the outer loop": plugging into Slack, Datadog, Sentry and similar tools, gathering information and kicking off cloud agents through routines [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md].
 - **Release velocity.** Snowflake's Vivek Raghunathan defines the inner loop as code from a developer's workspace to main, and the outer loop as how fast code in main gets released [Source: raw/youtube-dx9WXeDSg7I.md].
 
-Iusztin's "self-improving" stage is a fourth variant: monitoring and incident response feed production signals back into triage as new work [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. That improves the product, not the factory. When reading a source, check which loop it means.
+Iusztin's "self-improving" stage is a fourth variant: monitoring and incident response feed production signals back into triage as new work [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. That improves the product, not the factory. The Recurva research paper is a fifth: its inner loop already improves the harness (the prompts, tools and scripts around a model), and its outer loop improves that improver [Source: raw/ContextWindow_-2134476488334348766.md]. That is one level above the house meaning. When reading a source, check which loop it means.
 
 ## Why the factory needs its own loop
 
@@ -105,6 +110,59 @@ The same discipline applies to the factory's own instructions. Budi's audit prom
 
 Rules can be tested by removing them. When a new model ships, Xudong turns harness rules off one at a time and reruns the same tasks: "If results don't get worse, the rule goes" [Source: raw/hexudong08-2133446344727462307.md]. Larger tests exist too: Anthropic tuned and tested its approval classifiers on past changes, with a set held out, before letting them approve anything [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md], and Uber reruns 1,075 past tasks to compare models, now in under 2 hours per model instead of about 3 days [Source: raw/UberEng-2133247173173408237.md]. Small tests can mislead. Iusztin ran each setup three times, and Xudong labels a comparison of prompt packs "3 tasks, one run each" and says to read the direction, not the decimals [Source: raw/hexudong08-2132838435173843139.md].
 
+## When an optimizer runs the loop
+
+In most of the loops above, a person decides which fix to keep. Two research papers automate more of the work. An optimizer proposes edits to the harness, and candidate versions are scored on benchmark tasks. Recurva also tests a rule for which edits to keep. The material here does not show that a model makes every such decision in both studies. When the improving process is itself improved, researchers call this recursive self-improvement (RSI). Both results come from benchmarks, not production. This knowledge base holds each paper's first page and an X post about it, not the full papers [Source: raw/ContextWindow_-2134476488334348766.md; image 2134476488334348766_0.png] [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg].
+
+### Recurva: gains appeared where a checker existed
+
+Recurva comes from a group that includes HKUST(GZ), Ant International, the University of Cambridge and UCLA. It is a framework for building and checking self-improvement methods. The results below come from one method built on it, called Harness². The inner loop edits prompts, tool guidance and scripts for each task. The outer loop edits that inner loop and scores each candidate by running it. The model's weights stay frozen. Feedback that the method can see is kept apart from a sealed evaluation that it cannot see [Source: raw/ContextWindow_-2134476488334348766.md; image 2134476488334348766_0.png].
+
+| Benchmark | Feedback during the run | Reported result with DeepSeek-V4.1-Flash |
+|---|---|---|
+| CyberGym, 1,507 tasks: reproduce a software vulnerability | A crash check in a sandbox | Success rate rose from 28.47% to 42.87% |
+| Harvey LAB: legal tasks scored against a rubric | No objective check | Up 1.04 points, within noise |
+
+[Source: raw/ContextWindow_-2134476488334348766.md]
+
+The post explains the flat second result by the missing checker. The paper's abstract names two conditions on Harvey LAB, where "objective online feedback is absent and baseline headroom is scarce", and does not separate their effects [Source: raw/ContextWindow_-2134476488334348766.md; image 2134476488334348766_0.png]. A reply puts the starting score near 90%, which leaves little room to improve [Source: raw/ContextWindow_-2134476488334348766.md]. The abstract also reports a failure that any factory can repeat: edits from the inner loop "overfit visible feedback without generalizing to held-out tasks". They improved the score the loop could see, not the hidden one. This came from an A/B test of a "held-out retention rule", a rule for which edits to keep. The same test found that the rule's "filtering threshold falls within measurement noise", so its cut-off could not be told apart from random variation [Source: raw/ContextWindow_-2134476488334348766.md; image 2134476488334348766_0.png].
+
+### Self-Improvement Memory: pass on the history, not only the harness
+
+A paper dated 13 November 2026 asks what happens when a tuned harness moves to a new model. The X post credits Google DeepMind. The title page lists ten authors: most are at Google Cloud AI, two are at Google DeepMind, and two are linked to Pennsylvania State University. The paper's Self-Improvement Memory (SIM) is a log for the optimizer. It groups edits by the problem they addressed and records the reason, the predicted result and the observed result [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg]. Edits that made things worse stay in the log [Source: raw/HowToPrompt__-2135020908515307987.md].
+
+| Harness used by Gemini on workspace tasks | Score | Source |
+|---|---|---|
+| Basic starting harness, never optimized | 73.89 | [Source: raw/HowToPrompt__-2135020908515307987.md] |
+| Harness evolved for Claude Opus, moved as it was | 68.41 | [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg] |
+| The same harness after more optimization, without SIM | 73.42 | [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg] |
+| The same harness after more optimization, with SIM | 84.75 | [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg] |
+
+The jump to 84.75 is a small test. A reply from Knowra Papers, citing the paper's Table 6, says it moved from Opus 5.5 to Gemini 3.8 Flash on 383 tasks, with one run per condition and a Gemini model as judge [Source: raw/HowToPrompt__-2135020908515307987.md]. The better-replicated result is smaller, and it tests something else. Across ten independent starting runs in coding, SIM raised the final score by 2.36 points on average over continuing with the harness alone (p = 0.003) [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg]. Knowra Papers says SIM won nine of these ten paired coding runs [Source: raw/HowToPrompt__-2135020908515307987.md]. That test moved the harness to a newer version of a coding benchmark (Terminal-Bench 2.1 to 4), not to a new model, so it does not back up the 84.75 result, which rests on one run per condition. The abstract says SIM also scored higher in pairwise cross-model comparisons, but the first page gives no other scores or run counts for them [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg].
+It is unclear whether the two conditions used the same amount of compute. The X post says they had the "Same compute budget". Knowra Papers' reply speaks of cost, not budget, and calls it "unmatched token/runtime cost" [Source: raw/HowToPrompt__-2135020908515307987.md]. The paper's own caption claims only "matched rounds and candidates" [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg].
+
+**Compiler analysis.** SIM's lead over continuing without it is 11.33 points in the single-run test (84.75 minus 73.42) and 2.36 points in the ten-pair test. The first changed the model; the second changed the version of the coding benchmark. They cannot be averaged. The second is better replicated, but it does not show what happens when a team switches models.
+
+The habit carries over without an optimizer: keep a record of the changes that failed, with the reason. One reply describes such a list, with 17 disproved rules from 278 logged runs [Source: raw/HowToPrompt__-2135020908515307987.md]. That is the commenter's own count.
+
+### A vendor's forecast, and who guards the checks
+
+Zach Lloyd predicts that "By the end of 2027, software factories will be self-improving" [Source: raw/zachlloydtweets-2133970569779638723.md]. Lloyd is the CEO of Warp [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md], which sells a factory platform. This is a forecast, and the post gives no results. In Lloyd's picture, every defect triggers an automatic retro, a look back at what went wrong, which finds and plugs the hole in testing. Every new model or harness is benchmarked, and work is rerouted to whichever gives the best value. Agents suggest changes to the factory and A/B test them, so engineers are no longer the only ones tuning it [Source: raw/zachlloydtweets-2133970569779638723.md].
+
+Lloyd names three prerequisites: the factory defined as code, so that it can be branched and tested; a record of all past agent runs; and "Online evals and benchmarks" [Source: raw/zachlloydtweets-2133970569779638723.md]. Warp's own documentation describes related features: factory definition files, metrics, Scorers, Benchmarks and proposed changes for review. The overview page held here does not say that every past run is recorded or that evaluations run online, so it does not show that Warp already supplies all three [Source: raw/docs-warp-dev-platform-software-factory.md].
+
+The most common objection in the replies is that a factory able to edit itself can also lower its own bar. Others point to gaps in the records and the routing. All of these are commenters' opinions or their own experience [Source: raw/zachlloydtweets-2133970569779638723.md]:
+
+- **Keep the evals out of reach.** Gjin expects the factory to improve "until it learns a looser test is the cheapest fix". Mary Fyll wants the evals kept "outside the factory's own edit rights". Lex Federer agrees: "a check done by the thing being checked is not a check".
+- **Control who promotes a change.** The Armalo AI account would let agents propose and test freely, but says promotion "needs a held-out task set the proposing agent never saw". Dan Mercede kept a human approval gate on behavior changes in a system called Proctor.
+- **Distrust the record.** Lucas Martins has seen a failed tool call logged as a real attempt. A retro that reads such a trace would "optimize the wrong thing".
+- **Watch the rules pile up.** Without a clean log of what failed, LML_88 says, "every retro just stacks new rules on top of old ones until the instructions fight each other".
+- **Check more than the score.** The account fuzzystripe notes that automatic routing can pick a higher-scoring model that breaks rules on where data may be stored or on license terms.
+
+One reply disputes the first prerequisite. Bogdan Veliscu no longer thinks "that factories need to be defined as code", and says self-improving harnesses can come sooner. W. Thomas Payne writes "Mine already does this", without details [Source: raw/zachlloydtweets-2133970569779638723.md].
+
+Two items elsewhere on this page bear on the main objection, but neither shows a factory loosening its own checks. In a benchmark study, Recurva's inner loop overfit the feedback it could see, while the final evaluation stayed sealed. That shows held-out tasks can expose overfitting. It does not show that a held-out gate works: the abstract says an A/B test of a "held-out retention rule" found that its "filtering threshold falls within measurement noise". It says nothing for or against self-edited checks [Source: raw/ContextWindow_-2134476488334348766.md; image 2134476488334348766_0.png]. Pyn's author, as a design rule, does not let a loop rewrite its own instructions, though a supervisor loop may [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. [Factory Security and Governance](factory-security-and-governance.md) covers how to put checks under required owner review.
+
 ## What to measure
 
 Sources converge on measuring human attention and stopped failures rather than output volume.
@@ -155,7 +213,7 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [raw/github-com-svg153-canvas-software-factory-issue-470.md](../raw/github-com-svg153-canvas-software-factory-issue-470.md) — goodput and supervisory effort, negative-control fixtures
 - [raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md](../raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md) — missing plumbing, cost as tokens times price
 - [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md) — observability pain, over-fencing, garbage dump of rulings (transcript)
-- [raw/firecrawl-dev-blog-ai-software-factory.md](../raw/firecrawl-dev-blog-ai-software-factory.md) — instruction file beat model upgrades on dotnet/runtime; pinned skills (vendor blog)
+- [raw/firecrawl-dev-blog-ai-software-factory.md](../raw/firecrawl-dev-blog-ai-software-factory.md) — instruction file plus firewall configuration gained more on dotnet/runtime than any model upgrade in the same period; pinned skills (vendor blog)
 - [raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md](../raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md) — English policy changes in Grimm, Goodhart warning
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md) — role prompts with traps, throughput is not progress
 - [raw/github-com-clickhouse-loom-issue-3498.md](../raw/github-com-clickhouse-loom-issue-3498.md) — check evidence per run, lesson review queue demand
@@ -169,6 +227,11 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [raw/UberEng-2133247173173408237.md](../raw/UberEng-2133247173173408237.md) — Uber's benchmark of 19 models on its own merged PRs (company engineering post)
 - [raw/hexudong08-2132838435173843139.md](../raw/hexudong08-2132838435173843139.md) — small blind test of a prompt pack against a plain request (X post)
 - [raw/jmwind-2133007274528379291.md](../raw/jmwind-2133007274528379291.md) — Shopify chart of PR velocity and incidents per 10k PRs (X post)
+- [raw/ContextWindow_-2134476488334348766.md](../raw/ContextWindow_-2134476488334348766.md) — Recurva: nested improvement loops, with and without an online checker (X post and image of the paper's first page)
+- [raw/HowToPrompt__-2135020908515307987.md](../raw/HowToPrompt__-2135020908515307987.md) — Self-Improvement Memory when a harness moves to a new model, with setup details in replies (X post and image of the paper's first page)
+- [raw/zachlloydtweets-2133970569779638723.md](../raw/zachlloydtweets-2133970569779638723.md) — forecast of self-improving factories by the end of 2027, with replies on guarding the checks; the author runs Warp, which sells a factory platform, and some repliers promote their own tools (X post)
+- [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md) — controlled runs in which a skill made no difference (Paradigm)
+- [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md) — setup comparison in which skills, MCP servers and docs brought no measurable gain (X article)
 
 ## Related
 
@@ -181,11 +244,13 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — cost and token transparency
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — small benchmarks that found harness additions did not help
 - [Case Studies and Implementations](case-studies-and-implementations.md) — who runs these loops and at what scale
+- [What Is a Software Factory?](what-is-a-software-factory.md) — the other meanings of "inner loop" and "outer loop"
+- [Factory Security and Governance](factory-security-and-governance.md) — governance, the factory's other purpose
 
 ## Open Questions
 
-- No source reports a controlled before/after measurement of an outer-loop change (for example, a skill edit) across many runs. The closest are the Microsoft instruction-file result, reported second-hand by a vendor, and Pyn's falling share of poorly described pull requests, which has no control group [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
+- Recurva and SIM test automated harness edits on benchmarks, but no source reports a controlled before/after measurement of an outer-loop change (for example, a skill edit) in a working factory. The closest are three results without a control group. Firecrawl, a vendor, reports second-hand that agent success rose at Microsoft after an instruction file and firewall configuration were added, so the effect of the file alone is unknown [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. At Pyn, an agent that has not seen a pull request's description writes its own from the code change, and a judge grades how well the two agree. The share graded C or worse fell from 33% in September to 8% in November. Pull requests also got smaller in those months; with the mix of sizes held constant, the fall is from 28% to 10% [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. Anthropic, a vendor describing its own process, reports that reverts per 1,000 merged changes fell from 4.9 in June to 1.6 in October, and credits its daily outer loop with keeping quality steady. It also changed its reviewer and approval rules in that period, and fix-forwards are not counted as reverts [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Two controlled tests outside a working factory found no measurable gain from adding skills, with a few exceptions in the second [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md] [Source: raw/pauliusztin_-2133497938533884308.md]; see [Agent Readiness](agent-readiness-preparing-the-codebase.md).
 - How many runs are enough to judge a skill? Buetow raises the question but gives no threshold.
-- Who reviews auto-proposed skill changes, and how are bad lessons removed? Kiro, Warp and AgentRail propose; none describes rejection or rollback rates.
+- Who reviews auto-proposed skill changes, and how are bad lessons removed? Kiro, Warp and AgentRail propose; none describes rejection or rollback rates. SIM keeps failed edits on record for the next optimizer, but the material here does not say how many there were [Source: raw/HowToPrompt__-2135020908515307987.md]. Replies to Zach Lloyd's forecast ask the same question and suggest a held-out task set or a human gate, again with no rates; no answer from Lloyd is recorded [Source: raw/zachlloydtweets-2133970569779638723.md].
 - The Warp inner/outer loop quote comes from the research dump's search notes; the fetched Warp page does not contain it verbatim.
 - Do deterministic checks also accumulate into over-fencing, or is that limited to prose rules?

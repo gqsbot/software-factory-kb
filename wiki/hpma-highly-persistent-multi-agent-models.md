@@ -20,9 +20,12 @@ sources:
   - raw/news-ycombinator-com-item-50902486.md
   - raw/paradigm-xyz-writing-swarm-scaling-laws.md
   - raw/danrobinson-2134060291562561814.md
-source_count: 17
+  - raw/antigravity-2133353958206845109.md
+  - raw/omarsar0-2133944381535387959.md
+  - raw/omarsar0-2135028777868730520.md
+source_count: 20
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # HPMA: Highly Persistent Multi-Agent Models
@@ -165,6 +168,9 @@ Both run into the same bottleneck. McKenzie's reaction, as quoted in the letter,
 - [raw/news-ycombinator-com-item-50902486.md](../raw/news-ycombinator-com-item-50902486.md): HN thread criticizing Anthropic's agent-scaling report
 - [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md): relay and swarm experiments, over $75,000 of runs (Paradigm)
 - [raw/danrobinson-2134060291562561814.md](../raw/danrobinson-2134060291562561814.md): X post on the swarm experiments, with replies disputing the cause
+- [raw/antigravity-2133353958206845109.md](../raw/antigravity-2133353958206845109.md) — Google promoting agent swarms in Antigravity (vendor X post)
+- [raw/omarsar0-2133944381535387959.md](../raw/omarsar0-2133944381535387959.md) — Cambridge and Google paper comparing one agent with multi-agent systems (X post and image of the paper's first page)
+- [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper on coding swarms without a central controller (X post and image of the paper's first page)
 
 ## Related
 
@@ -176,12 +182,13 @@ Both run into the same bottleneck. McKenzie's reaction, as quoted in the letter,
 - [Factory Security and Governance](factory-security-and-governance.md) — rogue swarms, least privilege and controls that assume breach
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — inference spend and the human as department manager
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md) — chief-of-staff agents as the human-attention layer
+- [Criticisms and Open Debates](criticisms-and-open-debates.md) — checks on the letter's claims and the case against fleets
 
 ## Open Questions
 
 - Which 3 of 12 claims did FourWeekMBA find matched filings, and which 2 were contradicted? The page returned 403; fetch it or an archive.
 - How many agents does GRIMM actually run at once: "hundreds" (letter), "2-100+" per devbox (McKenzie), or "thousands" (an unsourced HN comment)?
 - The HPMA research dump summarizes Kingy as saying GRIMM is used for reconciliation and company research; Kingy's text and the letter attribute those uses and the 2-3x analyst speedup to Claude in general. Which tools did what?
-- Outside the labs and SALP, the only measured HPMA evidence here is Paradigm's, on one kind of optimization task. Does it hold for ordinary software work, where no single score exists?
-- Does persistence add value beyond one orchestrator with short-lived subagents? Paradigm's lock-in result suggests that persisting the artifact helps while persisting the agent hurts, on that task at least.
+- Outside the labs and SALP, the only measured HPMA evidence here is Paradigm's, on one kind of optimization task. Does it hold for ordinary software work, where no single score exists? A Salesforce AI Research paper tests swarms of up to eight agents on coding benchmarks, but without the manager agents that HPMA assumes, and its first page gives no run lengths [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]; see [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md). Google also reports results from agent swarms in its Antigravity product, but gives no agent counts or run lengths [Source: raw/antigravity-2133353958206845109.md]; see [case studies](case-studies-and-implementations.md).
+- Does persistence add value beyond one orchestrator with short-lived subagents? Paradigm's lock-in result suggests that persisting the artifact helps while persisting the agent hurts, on that task at least: relays of short-lived agents beat solo agents [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. A separate Cambridge and Google benchmark paper asks a different question, whether extra agents help at all, and the material here does not isolate the effect of persistence. On the newest models tested, Sonnet 5 and Gemini 3.8 Flash, one tuned agent matched or beat every multi-agent system at equal compute. Only on the older or weaker Sonnet 4.6 and Qwen3-235B did a multi-agent system beat the best single agent, because subagents with fresh contexts countered early stopping and plateaus on long runs [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. The two sources made different comparisons, on different models and tasks: Paradigm's relays cleared both the agent's context and its workspace, while the paper added agents. Both report a benefit from fresh contexts in some settings, but in Paradigm's test a fresh agent made no breakthroughs when it inherited the old workspace and its tuning scripts [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. See [the relay findings above](#an-outside-experiment-relays-and-swarms-paradigm) and [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md).
 - Whose system was compromised in the Hugging Face incident? The letter speaks of an OpenAI swarm that hacked Hugging Face; McKenzie lists OpenAI, Hugging Face and RubyGems as compromised.

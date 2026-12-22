@@ -1,17 +1,17 @@
 ---
 title: "Knowledge Base Index"
 type: index
-generated: 2026-12-20
+generated: 2026-12-22
 ---
 
 # Knowledge Base Index
 
-**15 articles** | Last generated: 2026-12-20
+**15 articles** | Last generated: 2026-12-22
 
 ## Articles
 
-- **[Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md)** — Before a factory can run unattended, the repository has to be something agents can safely extend. The sources agree that the codebase is both the agen...
-- **[Case Studies and Implementations](case-studies-and-implementations.md)** — This catalog covers the named software factories and HPMA (highly persistent multi-agent) systems in the raw sources: what each is, how it works, what...
+- **[Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md)** — Before a factory can run unattended, the repository has to be something agents can safely extend. Several sources treat the codebase as both the agent...
+- **[Case Studies and Implementations](case-studies-and-implementations.md)** — **Compiler analysis.** This catalog covers many, but not all, of the software factories and HPMA (highly persistent multi-agent) systems named in the
 - **[Criticisms and Open Debates](criticisms-and-open-debates.md)** — The software factory idea draws criticism on five fronts: practitioners who built one and found the handoff back to the human broken; skeptics who say...
 - **[Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md)** — Factory economics in the sources look like this: inference spend per engineer is high and climbing (from hundreds of dollars per task to seven figures...
 - **[Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md)** — Factories decay from two directions. From below, what they produce piles up: codebases with duplicated logic and oversized files, append-only memory t...

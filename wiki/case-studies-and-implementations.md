@@ -41,14 +41,21 @@ sources:
   - raw/UberEng-2133247173173408237.md
   - raw/jmwind-2133007274528379291.md
   - raw/varunshenoy_-2133673232460845221.md
-source_count: 38
+  - raw/antigravity-2133353958206845109.md
+source_count: 39
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # Case Studies and Implementations
 
-This catalog covers the named software factories and HPMA (highly persistent multi-agent) systems in the raw sources: what each is, how it works, what numbers it reports, and what it teaches. Almost all evidence is self-reported by builders or vendors; none is independently audited. Across very different setups the same lessons recur: human attention and review become the bottleneck, verification has to be independent of the agent that did the work, work in progress needs a cap, durable state belongs in files or logs rather than in agent context, and an agent's "done" is a claim to be checked.
+**Compiler analysis.** This catalog covers many, but not all, of the software factories and HPMA (highly persistent multi-agent) systems named in the raw sources: what each is, how it works, what numbers it reports, and what it teaches. Almost all evidence is self-reported by builders or vendors; none is independently audited. Across very different setups the same lessons recur:
+
+- Human attention and review become the bottleneck [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md].
+- Verification has to be independent of the agent that did the work [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md] [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md].
+- Work in progress needs a cap [Source: raw/piotr_minkowski-2125346335046119426.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md].
+- Durable state belongs in files, logs or a task board rather than in agent context [Source: raw/elsehow-cos-kit.md] [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
+- An agent's "done" is a claim to be checked [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md].
 
 ## At a glance
 
@@ -56,7 +63,7 @@ This catalog covers the named software factories and HPMA (highly persistent mul
 |---|---|---|---|
 | GRIMM | Fund's internal HPMA system | 42 PRs for $823 in a day | Essay by user; investor letter |
 | Gas Town / Wheelhouse | Personal factory | 50 to 100 features a day | Conference talk transcript |
-| Daiku factory | Solo startup factory | 70 tickets stuck "In Progress" | Builder's postmortem |
+| Daiku factory | Solo startup factory | 70 tickets "In Progress", 65 of them untouched for 10 or more days | Builder's postmortem |
 | Squid | Solo factory | First version abandoned | Builder's article |
 | Kubernetes factory | Personal factory | Max 3 issues at a time | X posts |
 | Pyn (Principles of Loop Engineering) | Company running a product through loops | 100 changes merged in a day, 23 by automerge | Builder's article |
@@ -64,21 +71,22 @@ This catalog covers the named software factories and HPMA (highly persistent mul
 | Model ladder swarm (Valentin Galfré) | One orchestrator session | Over 200 PRs merged in a day | Builder's article |
 | 1,070-run coordinator | One orchestrator session | About 1,070 runs in six weeks | Reddit post |
 | Chief of Staff approver | Agent org chart | Bug to production in about two hours | Reddit post |
-| Orbi | Open-source engine | 34% of 5,087 tests test internals | Reddit post |
+| Orbi | Open-source engine | Audit flagged about 34% of 5,087 hosted-product tests for testing internals, 29% without one benign pattern (a rough size) | Reddit post |
 | StrongDM | Dark factory | $1,000 tokens/day per engineer target | Company rules via Simon Willison |
 | Snowflake | Enterprise rollout | Code up 100% or more | Podcast transcript |
 | Mastra Factory | Open-source product | 238 agent PRs merged in a week | Show HN launch |
 | Linear | Triggered automations | None given | Podcast transcript |
 | Factory (Matan Grinberg) | Vendor | 70% AI-written in parts (chapter title) | Podcast excerpt |
-| Kiro | Team factory | None given | Vendor engineering blog |
-| Anthropic | Lab's internal line | 38,876 changes merged in a week; about a third with no human review | Vendor write-ups about itself |
+| Kiro | Team factory | About 85% of open board items already have a pull request | Vendor engineering blog |
+| Anthropic | Internal line for the Claude Code CLI and the Claude apps | 38,876 changes merged in a week; about a third with no human review, where policy allows | Vendor write-ups about itself |
 | Uber | Enterprise rollout and model benchmark | Over 70% of PRs attributed to agents | Company engineering post |
-| Shopify | Enterprise rollout | Incidents per 10,000 PRs falling as PRs rise | Chart in an X post |
-| Long Lake Nexus | Platform that produces agents | None given | Company post |
+| Shopify | Enterprise rollout | Bad and worst incidents per 10,000 PRs falling as PRs rise | Chart in an X post |
+| Long Lake Nexus | Platform that produces agents | Draft quotes in minutes instead of hours (company claim, no measurements) | Company post |
+| Google Antigravity | Agent swarms for science | 63 merged PRs across 9 simulation engines | Vendor X post |
 | Warp Factories | Commercial platform | None given | Product docs |
 | agentrail Software Factory | Open-source control plane | Not yet verified end to end | README |
-| cos-kit, lispm | HPMA toolkits | About a week of use; roadmap merged | README; GitHub issue |
-| canvas-software-factory, ClickHouse Loom | Research artifacts | 139 HN threads, 18,598 comments | GitHub issues |
+| cos-kit, lispm | HPMA toolkits | About a week of use (cos-kit); roadmap merged, by the author's own statement (lispm) | Show HN post; GitHub issue |
+| canvas-software-factory, ClickHouse Loom | Research artifacts | None given (canvas, a research plan); 139 HN threads, 18,598 comments (Loom) | GitHub issues |
 
 ## Personal and small-team factories
 
@@ -92,7 +100,7 @@ This catalog covers the named software factories and HPMA (highly persistent mul
 
 ### Daiku factory (Tejas Kumar)
 
-**Setup.** From 13 October a "pm" agent ran Daiku's Linear board and handed tickets to as many coding agents as his token quota allowed. **Numbers.** The board reached 1,149 tickets in eight weeks; on 4 December, 70 tickets were "In Progress" and 65 had not been touched in 10 or more days. An "Owner decision" label (options plus a recommendation) got 19 of 21 decisions made quickly, but no ticket used it after 14 October, while the board grew by more than 700 tickets. **Lessons.** The factory fails "at the point where the agents need a person": context-free questions, unclear status, reversible decisions escalated as if irreversible, and no felt progress. New rules: work-in-progress (WIP) limit of 3, agents decide two-way doors, every question carries options and blockers, and "A ticket an agent closed is a claim" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md].
+**Setup.** From 13 October a "pm" agent ran Daiku's Linear board and handed tickets to as many coding agents as his token quota allowed. **Numbers.** The board reached 1,149 tickets in eight weeks; on 4 December, 70 tickets were "In Progress" and 65 had not been touched in 10 or more days. An "Owner decision" label (options plus a recommendation) got 19 of 21 decisions made, most within a few days, but no ticket used it after 14 October, while the board grew by more than 700 tickets. **Lessons.** The factory fails "at the point where the agents need a person": context-free questions, unclear status, reversible decisions escalated as if irreversible, and no felt progress. Kumar calls the factory a mistake, has stopped running it and is back to using an agent as a tool. The new rules: build one thing at a time and test it before the next one starts, keep a work-in-progress (WIP) limit of 3, let agents decide two-way doors (choices that can be undone), make every question carry options and blockers, and remember that "A ticket an agent closed is a claim" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md].
 
 ### Squid (Paul Iusztin)
 
@@ -100,11 +108,11 @@ His first version chased full autonomy (remote workflows, parallel agents, one g
 
 ### Kubernetes factory (@piotr_minkowski)
 
-Piotr Mińkowski describes the factory in three X posts and publishes the code (`piomin/ai-software-factory`, plus a showcase repo). Opening an issue or reviewing a PR fires a GitHub webhook at Tekton, which "pulls the context and starts an agent in a pipeline"; the agent talks to a vLLM model "in the same cluster" [Source: raw/piotr_minkowski-2123697657936007565.md]. Four days later he added intake and pacing: a CronJob scans requirements issues, a planning agent "breaks them down and defines deps", at most 3 issues run at a time, and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. By December every agent ran "in an OpenShell sandbox with declarative policies", one isolated sandbox pod per agent run (OpenShell plus the Kubernetes Agent Sandbox), and failed runs auto-retry [Source: raw/piotr_minkowski-2129880619702256030.md]. In the replies, one reader said a model in the cluster with "nothing going out except calls to GitHub" suits shops that won't send their code to a model API [Source: raw/piotr_minkowski-2123697657936007565.md], and another asked how conflicts are resolved when two of the three parallel tasks touch overlapping files [Source: raw/piotr_minkowski-2125346335046119426.md]. The posts show the design, not results: they give no throughput, merge or failure figures.
+Piotr Mińkowski describes the factory in three X posts and publishes the code (`piomin/ai-software-factory`, plus a showcase repo). Opening an issue or reviewing a PR fires a GitHub webhook at Tekton, which "pulls the context and starts an agent in a pipeline"; the agent talks to a vLLM model "in the same cluster" [Source: raw/piotr_minkowski-2123697657936007565.md]. Four days later he added intake and pacing: a CronJob scans requirements issues, a planning agent "breaks them down and defines deps", at most 3 issues run at a time, and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. In a reply Mińkowski called three a starting value that should be increased after first tests [Source: raw/piotr_minkowski-2125346335046119426.md]. By December every agent ran "in an OpenShell sandbox with declarative policies", one isolated sandbox pod per agent run (OpenShell plus the Kubernetes Agent Sandbox), and failed runs auto-retry [Source: raw/piotr_minkowski-2129880619702256030.md]. In the replies, one reader said a model in the cluster with "nothing going out except calls to GitHub" suits shops that won't send their code to a model API [Source: raw/piotr_minkowski-2123697657936007565.md], and another asked how conflicts are resolved when two of the three parallel tasks touch overlapping files. Mińkowski answered that for now they resolve such conflicts themselves or instruct the agent during PR review [Source: raw/piotr_minkowski-2125346335046119426.md]. The posts show the design, not results: they give no throughput, merge or failure figures.
 
 ### Factory-floor UI (@TheCoderBtw)
 
-A solo builder took up @poteto's line that "agent UIs of the future will look like Factorio" and built World Canvas v1 for a hackathon project: a live map across several repos instead of chat tabs, with each agent drawn as a flat machine that stays "gray at rest so color only appears for active agents, waits, and clashes", wired together by belts. He tested it with up to 34 machines in one repo. He first went 3D, "the worst decision I made", until an engineer from Factory (the company) pulled him back to 2D, and says poteto's /reframe skill finally got agents to understand the look he wanted [Source: raw/TheCoderBtw-2125272904233525667.md]. It is a first version of an interface, with no usage data.
+A solo builder took up @poteto's line that "agent UIs of the future will look like Factorio" and built World Canvas v1 for a hackathon project: a design for a live map across several repos instead of chat tabs, with each part of a repo drawn as a flat machine that stays "gray at rest so color only appears for active agents, waits, and clashes", joined by belts [Source: raw/TheCoderBtw-2125272904233525667.md]. In the screenshots the machines have names such as Price Engine and Payout Router, and agent work shows up as colored zones, lines and tags laid over them [Source: raw/TheCoderBtw-2125272904233525667.md; image 2125272904233525667_1.jpg]. The version shown is "just an mjs UI render", not yet wired up; the layout was tried with up to 34 machines in one repo. The builder first went 3D, "the worst decision I made", until an engineer from Factory (the company) pulled them back to 2D, and says poteto's /reframe skill finally got agents to understand the look they wanted [Source: raw/TheCoderBtw-2125272904233525667.md]. It is a first version of an interface, with no usage data.
 
 ### The 1,070-run coordinator (Reddit)
 
@@ -116,7 +124,7 @@ The builder gave the "Approve" button to an agent: a Chief of Staff approves and
 
 ### Orbi
 
-One agent turns a GitHub issue into code and tests, a second reviews, and the change merges when review and CI pass; about 87% of the hosted product's test lines were last touched by the coding agent. Three read-only Codex sessions audited the tests against a six-category rubric and a script did the counting: 34% of 5,087 test cases (29% after excluding one benign pattern) assert implementation details. Causes were the team's own setup: tickets worded as implementation criteria, a vague AGENTS.md, and one-off refactor checks kept as permanent tests [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. See [Verification and Review](verification-and-review.md).
+One agent turns a GitHub issue into code and tests, a second reviews, and the change merges when review and CI pass; by git blame, the coding agent last touched about 87% of the hosted product's `it(...)` lines, the lines that declare a test. Three read-only Codex sessions audited the tests against a six-category rubric and a script did the counting: 34% of 5,087 test cases (29% after excluding one benign pattern) assert implementation details. The author calls this a rough size: a person checked only five flagged tests and no unflagged ones. A separate agent also classified 60 random tests without seeing the audit's answers. It was unsure about 3 and agreed with the audit on 46 of the other 57. In 10 of the 11 disagreements it saw an implementation check where the audit had not, so the author thinks the figure is probably low, but notes that agreement between two models does not prove either right. The causes looked like the team's own setup more than the model: tickets worded as implementation criteria, a vague AGENTS.md, and one-off refactor checks kept as permanent tests [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. See [Verification and Review](verification-and-review.md).
 
 ### Pyn (Principles of Loop Engineering)
 
@@ -132,7 +140,7 @@ One orchestrator session plans, writes briefs, verifies and merges. Workers on c
 
 ### A factory on autopilot (Karthik Hariharan)
 
-Hariharan gave each agent its own email, Linear and GitHub accounts and kept a manual approval step for production. Six months on: "The existence of the tickets and PRs feels vestigial", and approvals happen without reading the code [Source: raw/hkarthik-2133617899084685604.md]. The plan is to remove those steps. It is a closed-beta side project with no incident data.
+Hariharan gave each agent its own email, Linear and GitHub accounts and kept a manual approval step for production. Six months on: "The existence of the tickets and PRs feels vestigial", and approvals happen without reading the code [Source: raw/hkarthik-2133617899084685604.md]. Hariharan may remove some of those steps. In a reply they say a main agent checks the changes and sends screenshots when something looks off [Source: raw/hkarthik-2133617899084685604.md]. It is a closed-beta side project with no incident data.
 
 ## Company factories
 
@@ -154,11 +162,11 @@ Karri Saarinen runs a "personal software factory": feedback sent from inside his
 
 ### Factory (Matan Grinberg)
 
-Only a short auto-caption excerpt exists. Grinberg argues every piece of software will need rewriting within 6 to 12 months and that remediation cycle time must change; the host calls Factory a $5 billion company; a chapter title says 70% of code is AI-written in parts of Factory; and he says context rot hurts more "the worse your software factory is" [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]. Factory.ai pitches "a self-improving system" for the software lifecycle, with its Droid agent and AutoWiki [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
+Only a short auto-caption excerpt exists. Grinberg argues every piece of software will probably need rewriting, at least in parts, within 6 to 12 months and that remediation cycle time must change; the host calls Factory a $5 billion company; a chapter title says 70% of code is AI-written in parts of Factory; and he says context rot hurts more "the worse your software factory is" [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]. Factory.ai pitches "a self-improving system" for the software lifecycle, with its Droid agent and AutoWiki [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
 
 ### Kiro
 
-The Kiro agent team turns task-board items into released changes through scheduled workers on a shared host: Discover, Triage, Design, Implement, Release, Monitor, plus a Learn step that reads every human correction on board items and PRs and proposes skill changes. The process is published as an open-source "Manual" that teams instantiate [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. See [Human Attention and Approval Gates](human-attention-and-approval-gates.md).
+The Kiro agent team turns task-board items into released changes through scheduled workers on a shared host: Discover, Triage, Design, Implement, Release, Monitor, plus a Learn step that reads every human correction on board items and PRs and proposes skill changes. The process is published as an open-source "Manual" that teams instantiate [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. The team, a vendor describing its own factory, says about 85% of the open items on its board already have a pull request, but nothing ships without a person's review. It says 14% of open items wait on a decision the factory flagged for a person, and more than twice as many wait on a required review. So far the factory takes one-off tasks and bugs, not larger features that must first be designed and broken down [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. See [Human Attention and Approval Gates](human-attention-and-approval-gates.md).
 
 ### Anthropic
 
@@ -166,25 +174,31 @@ Anthropic describes its own line in three pieces from December 2026. Merged chan
 
 ### Uber
 
-Uber attributes more than 70% of its pull requests to local or cloud coding agents and chooses models with its own benchmark: 1,075 tasks replayed from merged changes in three monorepos, 19 models, four vendors. On its Go code seven models tied for first while cost per task varied more than fivefold [Source: raw/UberEng-2133247173173408237.md]. The post covers model choice, not how the agents' changes are reviewed or how often they fail in production.
+Uber attributes more than 70% of its pull requests to local or cloud coding agents and chooses models with its own benchmark: 1,075 tasks replayed from merged changes in three monorepos, 19 models, four vendors. In results dated 7 November, seven models tied for first on its Go code while cost per task varied more than fivefold. A reply says Uber's blog has since moved to eleven tied models, with results dated 15 December [Source: raw/UberEng-2133247173173408237.md]. The post says that engineers review the results of its managed agents, and that pull requests without a human review comment were left out of the benchmark. It gives little detail on routine review and no production failure rate [Source: raw/UberEng-2133247173173408237.md].
 
 ### Shopify
 
-Jean-Michel Lemieux posted a chart of pull requests merged a week at Shopify against incidents per 10,000 of them, with the first rising and the second falling: "I've spent 35 years in software dreaming of this graph". Replies by Lemieux credit an in-house review tool with "a v1 of risk / complexity trained on past year of incidents" [Source: raw/jmwind-2133007274528379291.md]. Commenters note that splitting work into smaller pull requests lowers the ratio by itself. There is no accompanying write-up here.
+Jean-Michel Lemieux posted a chart of pull requests merged a week at Shopify against bad and worst incidents per 10,000 of them (4-week rolling), with the first rising and the second falling: "I've spent 35 years in software dreaming of this graph". In a reply Lemieux describes an in-house review tool that does "a v1 of risk / complexity trained on past year of incidents", without saying it caused the fall [Source: raw/jmwind-2133007274528379291.md; image 2133007274528379291_0.jpg]. Commenters note that splitting work into smaller pull requests lowers the ratio by itself. There is no accompanying write-up here.
 
 ### Long Lake (Nexus)
 
-Long Lake buys and runs services businesses, and its Nexus platform turns out agents for them from shared parts: versioned YAML definitions, swappable models and harnesses, scoped credentials, queues and traces [Source: raw/varunshenoy_-2133673232460845221.md]. Examples in production include reviewing architectural drawings and processing invoices. No results are given, and the post doubles as recruiting.
+Long Lake buys and runs services businesses, and its Nexus platform turns out agents for them from shared parts: versioned YAML definitions, swappable models and harnesses, scoped credentials, queues and traces [Source: raw/varunshenoy_-2133673232460845221.md]. Examples in production include reviewing architectural drawings and processing invoices. The post claims draft quotes in minutes instead of hours and new staff productive in their first week instead of their first quarter, but gives no measurements, and it doubles as recruiting [Source: raw/varunshenoy_-2133673232460845221.md].
 
 ## Products and toolkits
 
 **Warp Factories.** A foreman routes work items from Slack, GitHub, Linear or Jira to workers through blueprint stages (default: research, triage, planning, implementation, security checks, review) with a plan-review gate. Definitions are code under an Open Factory Spec; metrics cover spend, autonomy and adoption, with scorers, benchmarks and self-improvement proposals. Warp advises one factory per set of repositories that ship together [Source: raw/docs-warp-dev-platform-software-factory.md].
 
+**Google Antigravity.** Google says researchers used Gemini models in Antigravity, its agent product, to run parallel agent swarms. It claims that agents sped up 9 of the 10 most-cited open-source simulation engines through 63 merged pull requests, by up to 54%. It also claims better accuracy scores on hard protein targets from an unmodified AlphaFold 3, and more than 800 enzymes designed and tested in the lab [Source: raw/antigravity-2133353958206845109.md]. All of this is a vendor describing its own product. The post does not say how many agents ran, for how long, or whether a manager agent led them, so it cannot be matched to this knowledge base's meaning of HPMA. One reply trusts the merged pull requests most, because outside maintainers had to accept them. Others ask what happened to the tenth engine and how many changes people had to edit first; no answer was recorded [Source: raw/antigravity-2133353958206845109.md].
+
+> CONTRADICTION: Google's post says "up to 54% faster". A reply says Google's own blog states that runs take up to 54% less time [Source: raw/antigravity-2133353958206845109.md]. The blog post is not in this knowledge base.
+
+**Compiler analysis.** The two are not the same. A run that takes 54% less time finishes in 46% of the original time, which is about 2.2 times as fast. A run that is 54% faster still takes about 65% of the original time.
+
 **agentrail Software Factory.** Core loop: agents propose, offline gates verify, people approve the exact plan or commit SHA, isolated effectors apply, a ledger records outcome and cost. Its "Rule of Two" means no component handles untrusted input, holds write credentials and mutates external state at once; agent sandboxes hold zero tokens. It is pre-1.0 and says the full live loop "has not yet been verified end-to-end" [Source: raw/agentrail-co-software-factory.md].
 
 **cos-kit.** A minimalist HPMA toolkit: a persistent chief of staff dispatching recursive subagents across Claude, Codex and Antigravity CLIs, least-privilege `zone.json`, an append-only SQLite event log as source of truth, a kanban and human inbox, and systemd units for an always-on sandboxed VM [Source: raw/elsehow-cos-kit.md]. Its author reported about a week of daily use [Source: raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md].
 
-**lispm HPMA runtime.** A four-phase roadmap (turn provenance and reversible turns; shared blackboard, leased task graph and verified merge queue; budgets, loop and stall monitor, escalation; retrieval and skill distillation), all marked merged with green CI on the day the issue opened. No usage reports exist [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. Design details: [HPMA Runtime Design](hpma-runtime-design.md).
+**lispm HPMA runtime.** A four-phase roadmap (turn provenance and reversible turns; shared blackboard, leased task graph and verified merge queue; budgets, loop and stall monitor, escalation; retrieval and skill distillation), all marked merged with green CI on the day the issue opened. The issue contains no usage reports, and the merge and CI status is the author's own statement [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. Design details: [HPMA Runtime Design](hpma-runtime-design.md).
 
 **Research artifacts.** canvas-software-factory's issue #470 plans to compare controls from OpenAI, Anthropic, Thoughtworks, StrongDM and others without giving up deterministic execution or WIP=1, and to measure "goodput and supervisory effort rather than PR count" [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md]. ClickHouse Loom's issue #3498 coded all 18,598 comments in 139 Hacker News threads; the top needs were specs kept with code (122 people), handoff between sessions (120), learning from repeated mistakes (100), one view of every active agent (97) and tracing commits back to runs and decisions (95). It scopes out sandboxing, CI and cost [Source: raw/github-com-clickhouse-loom-issue-3498.md].
 
@@ -192,11 +206,11 @@ Long Lake buys and runs services businesses, and its Nexus platform turns out ag
 
 ## Patterns across the cases
 
-- **Humans become the bottleneck.** Yegge, Kumar, the 1,070-run coordinator and Snowflake all hit review or decision capacity before generation capacity [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md] [Source: raw/youtube-dx9WXeDSg7I.md].
+- **Humans become the bottleneck.** Yegge, Kumar and the 1,070-run coordinator all report human review or decisions as a bottleneck; Snowflake names review, verification and CI. Yegge was also short of tokens [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md] [Source: raw/youtube-dx9WXeDSg7I.md].
 - **The reviewer must not be the author.** Orbi's second agent, the "Production VP," agentrail's offline verifier and StrongDM's hidden scenarios all separate checking from generating [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md] [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md] [Source: raw/agentrail-co-software-factory.md] [Source: raw/simonwillison-net-2026-feb-7-software-factory.md].
 - **Cap work in progress.** Max 3 issues (piotr_minkowski), WIP of 3 (Kumar), WIP=1 (canvas), merge before new work (1,070 runs) [Source: raw/piotr_minkowski-2125346335046119426.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md] [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md].
 - **Done is a claim.** Three independent builders arrived at the same rule: trust the commit, the user or the reporter, not the agent's report [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md] [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md] [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md].
-- **Factories rot and get rebuilt.** Yegge every two months, Iusztin's abandoned first Squid [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
+- **Factories get rebuilt.** Yegge rewrites the factory about every two months because it fills with garbage; Iusztin dropped the first Squid because it was overbuilt and could not be controlled mid-run [Source: raw/youtube-SRhXgeNluIk.md] [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
 
 > CONTRADICTION: StrongDM forbids human code review [Source: raw/simonwillison-net-2026-feb-7-software-factory.md], while Faire requires two human reviews on every agent PR [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Mastra sits between them, supervising high-risk items more than low-risk ones [Source: raw/news-ycombinator-com-item-50548660.md]. Anthropic is also in between, with about a third of changes merged without human review and a person always required for areas such as billing, user data and security [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md].
 
@@ -240,6 +254,7 @@ Long Lake buys and runs services businesses, and its Nexus platform turns out ag
 - [raw/UberEng-2133247173173408237.md](../raw/UberEng-2133247173173408237.md): Uber's benchmark of 19 models on its own merged PRs (company engineering post)
 - [raw/jmwind-2133007274528379291.md](../raw/jmwind-2133007274528379291.md): Shopify chart of PR velocity and incidents per 10k PRs (X post)
 - [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md): Long Lake's Nexus platform for producing agents (company post)
+- [raw/antigravity-2133353958206845109.md](../raw/antigravity-2133353958206845109.md) — Google promoting agent swarms in Antigravity for science, with replies questioning the figures (vendor X post)
 
 ## Related
 
@@ -260,7 +275,8 @@ Long Lake buys and runs services businesses, and its Nexus platform turns out ag
 - Nearly every number here is self-reported. Which cases have any external check (Mastra's PR counts are verifiable on GitHub; GRIMM, Snowflake and StrongDM spend figures are not)?
 - Yegge's figures come from auto-captions ("five billion a day of tokens," 22 accounts). Confirm against slides or a written source.
 - The Matan Grinberg material is a ~1,000-word caption excerpt plus chapter titles; the "70% AI-written" claim needs the full transcript.
-- piotr_minkowski's posts describe the design only. Does the public repo show the factory running, and how does the planner keep the three parallel issues off the same files?
+- piotr_minkowski's posts describe the design and link a demo and a showcase repo, but give no results. Does the public repo show the factory running? Asked about parallel tasks that touch the same files, the author said they resolve conflicts themselves for now or instruct the agent during PR review [Source: raw/piotr_minkowski-2125346335046119426.md]. Does the planner do anything to prevent such overlaps?
 - The 1,070-run poster's 22k-star claim was challenged in comments; is the project attribution correct?
 - lispm's four phases all merged on the day the roadmap issue opened. Is this a working runtime or a retroactive write-up?
 - agentrail says its full live loop is untested end to end; has anyone run it in production?
+- Google's Antigravity figures come from a post that links to a longer blog article, which is not in raw/. Which speedup is right, and how much did people change the 63 pull requests before they were merged?

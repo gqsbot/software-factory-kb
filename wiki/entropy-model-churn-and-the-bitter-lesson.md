@@ -33,9 +33,12 @@ sources:
   - raw/paradigm-xyz-writing-swarm-scaling-laws.md
   - raw/bcherny-2133385146942529738.md
   - raw/varunshenoy_-2133673232460845221.md
-source_count: 30
+  - raw/HowToPrompt__-2135020908515307987.md
+  - raw/donnfelker-2134319178139984258.md
+  - raw/omarsar0-2135028777868730520.md
+source_count: 33
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # Entropy, Model Churn and the Bitter Lesson
@@ -78,7 +81,13 @@ Instruction files rot the same way. Budi (@budivoogt) reports "Cut 150K lines of
 
 December 2026 sources turn the split above into a procedure. Xudong sorts harness rules into those that cover what a model cannot do yet, which should shrink, and those that set boundaries (what agents may touch, what counts as done, who can merge), which stay. On each new model the rules are switched off one at a time and the same tasks rerun: "If results don't get worse, the rule goes" [Source: raw/hexudong08-2133446344727462307.md]. Dan McAteer, promoting a free skill pack, puts it as "harness engineering is a discipline of subtraction" [Source: raw/daniel_mac8-2133698894164791514.md]. The pack builds on Anthropic's guide [Source: raw/ClaudeDevs-2133677663692947473.md], whose prompt audit does the same for instruction files whenever the model changes [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. At Pyn, "a hook that was essential last quarter is noise this quarter" [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
 
-Small tests support trimming. A plain request beat a four-step prompt routine in Xudong's blind comparison, on three tasks with one run each [Source: raw/hexudong08-2132838435173843139.md], and a bare Claude Code setup beat a full factory configuration in Paul Iusztin's 90 trials [Source: raw/pauliusztin_-2133497938533884308.md]. Paradigm reports the opposite for structure: "Skills don't work, harnesses do". Prompts telling agents not to get stuck changed nothing, while a harness that replaced the agent did [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. The common thread is that advice to the model is what goes stale.
+Small tests support trimming. A plain request beat a four-step prompt routine in Xudong's blind comparison, on three tasks with one run each [Source: raw/hexudong08-2132838435173843139.md]. In Paul Iusztin's benchmark, which built one app from scratch, a bare Claude Code setup scored 95% against 90% for a full software factory. The article does not say how many of its 90 trials tested the factory [Source: raw/pauliusztin_-2133497938533884308.md]; [Agent Readiness](agent-readiness-preparing-the-codebase.md) works out a likely number. Paradigm reports the opposite for structure, on one optimization problem with its own harness: "Skills don't work, harnesses do". Prompts telling agents not to get stuck changed nothing, while a harness that replaced the agent did [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. A Salesforce AI Research benchmark paper finds that the same advice can be worth much more to a weaker model. Communication guidance taken from stronger models raised a weaker swarm's reward by about 27 percentage points, but had "limited and inconsistent benefits for stronger swarms" [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. The rest of that paper is in [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md).
+
+**Compiler analysis.** Apart from the weaker swarm, written advice did little for scores in the tests above. Rules about how a swarm is organized may still save money: in the Salesforce paper's benchmarks, explicit ownership and stopping rules cut token use by at least 33% with performance preserved [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. The post and the paper's first page do not say whether those rules were written instructions or enforced by the harness, so the saving cannot be credited to written advice. None of these tests measured whether advice goes stale from one model to the next.
+
+Tuning can even become a handicap. In a benchmark from a Google paper, a harness evolved for Claude Opus scored 68.41 when moved to Gemini, below the 73.89 of a basic harness that had never been optimized. A reply says this part of the paper used one run per setup [Source: raw/HowToPrompt__-2135020908515307987.md]. Giving the optimizer a log of past edits and their results helped it adapt; [The Outer Loop](outer-loop-improving-the-factory.md) has the full figures and their limits.
+
+Donn Felker applies the argument to the factory itself. Felker says their own background-agent and agent-team systems "got wiped out the very next month by something from the frontier models", and predicts that models will get so good "that you won’t need a software factory". In replies Felker narrows this: "I’m not saying it’s useless", only that attention will move elsewhere, and factory products that work across vendors' models are "coming very soon" [Source: raw/donnfelker-2134319178139984258.md]. The other replies are covered in [Criticisms and Open Debates](criticisms-and-open-debates.md).
 
 Some teams now plan around churn. Boris Cherny describes colleagues "deferring work to the future, when newer models will be able to do the work more easily", and calls it "Tech Credit" [Source: raw/bcherny-2133385146942529738.md]. One reply draws the line that this KB's other sources suggest: deferring brittle prompt hacks makes sense, but evals, guardrails and permissions built today gain value with each better model [Source: raw/bcherny-2133385146942529738.md].
 
@@ -133,6 +142,9 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 - [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md): relay and swarm experiments, over $75,000 of runs (Paradigm)
 - [raw/bcherny-2133385146942529738.md](../raw/bcherny-2133385146942529738.md): "Tech Credit": deferring work to future models (X post)
 - [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md): Long Lake's Nexus platform for producing agents (company post)
+- [raw/HowToPrompt__-2135020908515307987.md](../raw/HowToPrompt__-2135020908515307987.md) — a harness tuned for one model scoring below an untuned one on another (X post on a Google paper)
+- [raw/donnfelker-2134319178139984258.md](../raw/donnfelker-2134319178139984258.md) — prediction that models will absorb software factories (X post)
+- [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — communication guidance that helped a weaker swarm far more than stronger ones (X post and image of the paper's first page)
 
 ## Related
 
@@ -145,10 +157,12 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 - [harness-engineering-kb: thin-harness-fat-skills.md](https://github.com/newton20/harness-engineering-kb/blob/master/wiki/thin-harness-fat-skills.md): thin-harness design in the sister knowledge base.
 - [Factory Reference Architecture](factory-reference-architecture.md) — which components to keep thin and disposable
 - [Factory Security and Governance](factory-security-and-governance.md) — the boundary rules that stay when other scaffolding goes
+- [Case Studies and Implementations](case-studies-and-implementations.md) — factories that were rebuilt or abandoned
+- [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — coordination advice that helps weaker models more than stronger ones
 
 ## Open Questions
 
 - Is a two-month burn-down cycle (Yegge) typical, or a product of running 50 agents on one codebase? No other source reports a rebuild cadence.
 - Does append-only memory help (cos-kit) or hurt (Yegge)? The distinction drawn here (queried versus loaded into context) is an inference from the two descriptions, not something either source tested.
 - If training does not reward maintainability (Horthy), which entropy controls stay necessary as models improve, and which will models absorb?
-- How should a team decide which parts of its harness to delete after a model release? Three approaches are described (baconner's per-skill benchmarks, Xudong's one-at-a-time removal, Anthropic's prompt audit). None reports how often a deleted rule had to come back.
+- How should a team decide which parts of its harness to delete after a model release? Three approaches are described (baconner's per-skill benchmarks, Xudong's one-at-a-time removal, Anthropic's prompt audit). None reports how often a deleted rule had to come back. A Google paper suggests that a log of why each edit was made helps an automated optimizer choose, on benchmarks [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg].

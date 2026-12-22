@@ -33,9 +33,14 @@ sources:
   - raw/ClaudeDevs-2133677663692947473.md
   - raw/jonathannen-com-principles-of-loop-engineering.md
   - raw/hkarthik-2133617899084685604.md
-source_count: 30
+  - raw/addyosmani-2134453729986560380.md
+  - raw/omarsar0-2133944381535387959.md
+  - raw/omarsar0-2135028777868730520.md
+  - raw/zachlloydtweets-2133970569779638723.md
+  - raw/github-com-svg153-canvas-software-factory-issue-470.md
+source_count: 35
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # Getting Started Playbook: Building Your First Software Factory
@@ -50,7 +55,7 @@ Linear's CEO frames factories as automations of a specific kind of work: "I want
 - **Signal:** you can describe the factory in one sentence ("bug reports with a repro become reviewed PRs").
 - **Details:** [what-is-a-software-factory.md](what-is-a-software-factory.md), [case-studies-and-implementations.md](case-studies-and-implementations.md).
 
-Before building anything, check that you need it. Galfré, who runs a swarm daily, says "For a small project, a single Claude Code session is enough" [Source: raw/galfrevn-com-articles-agent-swarm.md], and in Paul Iusztin's 90 trials a bare setup scored slightly higher than a full factory configuration at about a third of the cost [Source: raw/pauliusztin_-2133497938533884308.md]. Run your chosen work type through a plain session first and keep the result as the baseline that the factory has to beat.
+Before building anything, check that you need it. Galfré, who runs a swarm daily, says "For a small project, a single Claude Code session is enough" [Source: raw/galfrevn-com-articles-agent-swarm.md], and when Paul Iusztin had Claude Code build one app from scratch, a bare setup scored 95% against 90% for a full factory configuration that cost two or three times as much (the article gives both figures) [Source: raw/pauliusztin_-2133497938533884308.md]. "Bare" meant no extra skills, tool servers or documentation links. The agent still got a detailed build specification and 34 of the 92 tests to check its work against. Other trials in the same benchmark added features to an existing build or fixed bugs in it [Source: raw/pauliusztin_-2133497938533884308.md]. This is weak evidence: the article does not say how many of its 90 trials tested the factory, and [What it costs](economics-org-change-and-the-human-role.md) works out a likely number. Iusztin recommends the bare setup for quick prototypes and experiments, "until you are sure you care about code quality and keeping the code for the long run" [Source: raw/pauliusztin_-2133497938533884308.md]. Run your chosen work type through a plain session first and keep the result as the baseline that the factory has to beat.
 
 ## Step 1: Make the repo trustworthy before making it parallel
 
@@ -70,17 +75,23 @@ Build a single agent loop for the chosen work type and put verification outside 
 - **Signal:** the gate catches real defects, and you can name what each layer catches.
 - **Details:** [verification-and-review.md](verification-and-review.md).
 
-Make the gate mechanical where you can. With Claude Code, a stop hook that exits with code 2 sends the agent back to work; any other non-zero code lets it finish, a detail that replies to the guide's announcement also stress [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md] [Source: raw/ClaudeDevs-2133677663692947473.md]. Have a person approve the acceptance tests, then block the agent from editing them [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+Make the gate mechanical where you can. With Claude Code, a stop hook that exits with code 2 sends the agent back to work; any other non-zero code lets it finish, a detail that replies to the guide's announcement also stress [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md] [Source: raw/ClaudeDevs-2133677663692947473.md]. The script must also write the failure to stderr, the error output stream, because that is what the agent reads when it is sent back [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md] [Source: raw/addyosmani-2134453729986560380.md; image 2134453729986560380_0.jpg]. Addy Osmani advises quick checks that finish in under a minute, are skipped when no code changed and run at most three times in a row. Osmani also suggests asking Claude to break a test on purpose and show that the hook sends it back to fix it [Source: raw/addyosmani-2134453729986560380.md]. A cap also means that the agent can stop with checks still failing. The Claude Code team's own hook gives up after three tries, and its guide says to run the checks once more before you merge [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Have a person approve the acceptance tests, then block the agent from editing them [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Neither the hook nor the block applies everywhere. In Claude Code Projects, a coordinator session starts a thread for each task, and threads that run in the cloud do not load the repository's hooks or deny rules. Run the same checks in CI (continuous integration) on every pull request to cover them [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+
+Claude Code hooks run outside its sandbox, the feature that limits which files and hosts a command can reach. On your own machine, the tests that a hook starts are therefore not held back by it. For this reason, the longer example hooks in Anthropic's guide run their checks only in cloud sessions. The guide's short first example has no such guard [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
 ## Step 3: Add a queue, a coordinator and a WIP limit
 
-Only now add parallelism. @piotr_minkowski's factory shows the minimal shape: a scheduled job scans requirement issues, a planning agent breaks them down and sets dependencies, at most three issues run at a time, and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. Isolate every agent: the 1,070-run coordinator's worst failures came from shared state (shared temp file names, a cleanup that deleted another agent's live folder), fixed by giving each agent its own checkout, run folder and data folder [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Keep the WIP limit honest: Tejas Kumar's retrospective on his factory starts with "70 tickets 'In Progress' at the same time" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md], and the 1,070-run coordinator's rule is "Merge first, then start new work" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Default to one primary agent with short-lived subagents; practitioners who split work across peer agents report fragile handoffs and token-burning loops [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md].
+Only now add parallelism. @piotr_minkowski's factory shows the minimal shape: a scheduled job scans requirement issues, a planning agent breaks them down and sets dependencies, at most three issues run at a time, and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. Isolate every agent: the 1,070-run coordinator's worst failures came from shared state (shared temp file names, a cleanup that deleted another agent's live folder), fixed by giving each agent its own checkout, run folder and data folder, limiting every write and delete to an absolute path to something that agent made itself, and leaving leftovers to the coordinator [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Keep the WIP limit honest: Tejas Kumar's retrospective on his factory starts with "70 tickets 'In Progress' at the same time" [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md], and the 1,070-run coordinator's rule is "Merge first, then start new work" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Default to one primary agent with short-lived subagents; practitioners who split work across peer agents report fragile handoffs and token-burning loops [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md]. A Cambridge and Google benchmark paper goes further for recent models. It counts subagent setups as multi-agent, and finds that on Sonnet 5 and Gemini 3.8 Flash a tuned single agent matched or beat the benchmark scores of every one tested, given the same compute. It advises tuning one agent first and adding others only when a controlled comparison shows that they help [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. Speed is mixed. On these two models the paper reports up to three times lower median latency (the time a typical run takes) for single agents [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. A reply citing the paper says that parallel subagents shortened the slowest runs: their 90th-percentile latency was 0.68 to 0.88 times the single agent's, at 1.2 to 1.6 times the cost [Source: raw/omarsar0-2133944381535387959.md].
 
 - **Build:** a work queue (issues or a task board), a planner, a WIP cap, per-agent worktrees or sandboxes, role prompts kept in files.
 - **Signal:** merges keep pace with new work; nothing sits "in progress" that no one can explain.
 - **Details:** [factory-reference-architecture.md](factory-reference-architecture.md), [multi-agent-coordination-failure-modes.md](multi-agent-coordination-failure-modes.md).
 
-Tie the limit to the queue as well as to a number: "Stop making PRs when the queue is full" [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. Published caps sit between one and four items at a time, and Galfré advises waves of two before four, always on different files [Source: raw/galfrevn-com-articles-agent-swarm.md].
+Tie the limit to the queue as well as to a number: "Stop making PRs when the queue is full" [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. Published limits count different things. Piotr Mińkowski started with three issues at a time and expected to raise that after testing [Source: raw/piotr_minkowski-2125346335046119426.md]. Galfré runs at most four slices of work at once, and advises waves of two before four, always on different files [Source: raw/galfrevn-com-articles-agent-swarm.md]. The author of "Principles of Loop Engineering" gives each loop its own cap on open pull requests [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
+
+Tell each agent what it owns and when to stop. In a Salesforce AI Research benchmark paper on swarms of up to eight coding agents with no coordinator, such rules cut token use by at least 33% with no loss of performance [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
+
+**Compiler analysis.** The setup in this step has a coordinator and the paper's swarms did not, so the saving here may differ.
 
 ## Step 4: Design where human attention goes
 
@@ -94,7 +105,7 @@ Anthropic's policy is a usable starting template: no human for small changes wit
 
 ## Step 5: Turn on the outer loop
 
-Florian Buetow names two purposes for a factory: governance, and "control over improving the factory" [Source: raw/youtube-tnokpn0xs8c.md]. Record traces of every run, use an agent as a first-pass judge over them to find where runs loop or misuse tools, and fix the shared skill or rule once so it improves every run [Source: raw/youtube-tnokpn0xs8c.md]. Put each fix in the strongest layer available: a lint rule or test beats a sentence in a prompt [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md].
+Florian Buetow names two purposes for a factory: governance, and "control over improving the factory" [Source: raw/youtube-tnokpn0xs8c.md]. Record traces of every run, use an agent as a first-pass judge over them to find where runs loop or misuse tools, and fix the shared skill or rule once so it improves every run [Source: raw/youtube-tnokpn0xs8c.md]. Put each fix in the strongest layer available: a lint rule or test beats a sentence in a prompt [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. If agents may propose changes to the factory, keep the tests that judge those changes where the agents cannot edit them, as several replies to a forecast of self-improving factories advise [Source: raw/zachlloydtweets-2133970569779638723.md].
 
 - **Build:** run traces, a weekly review of failures, a place where corrections become checks or shared skills.
 - **Signal:** the same failure does not recur after its fix lands.
@@ -159,6 +170,7 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/nowfound-app-launch-software-factory-security.md](../raw/nowfound-app-launch-software-factory-security.md) — per-agent identity and policy outside the model (vendor)
 - [raw/elsehow-cos-kit.md](../raw/elsehow-cos-kit.md) — persistent chief of staff over stateless workers
 - [raw/github-com-lispmachinelab-lispm-issue-221.md](../raw/github-com-lispmachinelab-lispm-issue-221.md) — HPMA runtime requirements
+- [raw/github-com-svg153-canvas-software-factory-issue-470.md](../raw/github-com-svg153-canvas-software-factory-issue-470.md) — a WIP limit of 1 as a fixed rule (GitHub issue)
 - [raw/youtube-SRhXgeNluIk.md](../raw/youtube-SRhXgeNluIk.md) — garbage mountain and rebuilds
 - [raw/addyosmani-com-blog-software-factories.md](../raw/addyosmani-com-blog-software-factories.md) — comprehension debt
 - [raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md](../raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md) — fragile peer-agent splits
@@ -171,6 +183,10 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/ClaudeDevs-2133677663692947473.md](../raw/ClaudeDevs-2133677663692947473.md) — X post announcing the best-practices guide, with replies (vendor)
 - [raw/jonathannen-com-principles-of-loop-engineering.md](../raw/jonathannen-com-principles-of-loop-engineering.md) — nine principles for running loops, with automerge arithmetic and cold reads (builder's article)
 - [raw/hkarthik-2133617899084685604.md](../raw/hkarthik-2133617899084685604.md) — builder who approves production PRs without reading them (X post)
+- [raw/addyosmani-2134453729986560380.md](../raw/addyosmani-2134453729986560380.md) — proving that a stop hook works, and its limits (X post)
+- [raw/omarsar0-2133944381535387959.md](../raw/omarsar0-2133944381535387959.md) — Cambridge and Google paper: tune one agent before adding more (X post and image of the paper's first page)
+- [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper: ownership and stopping rules save tokens (X post and image of the paper's first page)
+- [raw/zachlloydtweets-2133970569779638723.md](../raw/zachlloydtweets-2133970569779638723.md) — replies on keeping evals out of the factory's reach, under a forecast by the CEO of Warp, a factory vendor (X post)
 
 ## Related
 
@@ -180,9 +196,17 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md) — risk tiers behind Step 4
 - [HPMA Runtime Design](hpma-runtime-design.md) — the machinery behind Step 7
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — reasons not to build one at all
+- [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — the repository work behind Step 1
+- [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — what goes wrong once Step 3 adds parallel agents
+- [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — the improvement loop behind Step 5
+- [Factory Security and Governance](factory-security-and-governance.md) — the controls behind Step 6
+- [HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md) — the concept behind Step 7
+- [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — the rot and rebuilds behind Step 8
+- [Case Studies and Implementations](case-studies-and-implementations.md) — the systems these steps are drawn from
+- [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — what a factory costs and how roles change
 
 ## Open Questions
 
 - No source measures outcomes (defect rates, lead time) before and after each step, so the ordering rests on practitioner reports, not controlled comparisons.
 - Where the human gate sits (Step 4) is contested: StrongDM removes human code review entirely while others require it on every agent PR; see [criticisms-and-open-debates.md](criticisms-and-open-debates.md).
-- WIP caps in the sources range from 1 to 4; no source tests what limit is right for a given team size.
+- The WIP caps cited here as numbers range from 1 to 4: Canvas holds to 1 [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md], Mińkowski started at 3 [Source: raw/piotr_minkowski-2125346335046119426.md], Kumar, whose factory had no limit and reached 70 tickets in progress, set a limit of 3 after giving up the factory and going back to using an agent as a tool [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md], and Galfré runs up to 4 [Source: raw/galfrevn-com-articles-agent-swarm.md]. They do not all count the same thing: Mińkowski caps issues, Galfré caps slices of work. The author of "Principles of Loop Engineering" caps open pull requests per loop but does not give the number [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. No source tests what limit is right for a given team size.

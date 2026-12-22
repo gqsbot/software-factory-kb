@@ -5,7 +5,9 @@ author: preethamrangu
 date: 2026-12-19
 fetched: 2026-12-20
 type: forum-thread
-status: raw
+status: compiled
+compiled_to: [wiki/agent-readiness-preparing-the-codebase.md]
+compiled_date: 2026-12-22
 source_method: hn_algolia_api
 points: 110
 linked_url: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner

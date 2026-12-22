@@ -143,3 +143,4 @@ Append-only log of all operations.
 - **2026-12-21T17:00:39.839Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/addyosmani/status/2134453729986560380 → raw/addyosmani-2134453729986560380.md (100 replies)
 - **2026-12-21T17:00:40.701Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/antigravity/status/2133353958206845109 → raw/antigravity-2133353958206845109.md (92 replies)
 - **2026-12-21T17:00:40.702Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-22T10:34:35.685Z** — Weekly compile: 10 sources. 0 new articles, 14 updated. 11 health issues (0 errors).

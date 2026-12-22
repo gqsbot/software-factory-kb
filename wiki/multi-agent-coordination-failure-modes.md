@@ -21,9 +21,12 @@ sources:
   - raw/paradigm-xyz-writing-swarm-scaling-laws.md
   - raw/galfrevn-com-articles-agent-swarm.md
   - raw/news-ycombinator-com-item-50903585.md
-source_count: 18
+  - raw/addyosmani-2134195032739754184.md
+  - raw/omarsar0-2133944381535387959.md
+  - raw/omarsar0-2135028777868730520.md
+source_count: 21
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # Multi-Agent Coordination Failure Modes
@@ -40,7 +43,9 @@ Other sources report the same class of collision at different layers:
 - **Commits and files.** A game developer running several agents found `git add -A` "swept another session's half-finished work into a commit, twice", one agent's half-done animation edit stopped the game booting for another, and two sessions shipping in the same hour took the same version number. Rules: never two agents on the same files, stage files by name, re-read the version right before bumping [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md].
 - **Notes and rule files.** If two sessions update one notes file, "the second save can drop what the first one wrote"; an agent that read the yes/no rule list at 9 keeps approving under the old rule after a noon change. Fixes: one owner per file, re-read rules before each approval, log the rule version used [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md].
 - **Conflicting edits.** Parallel sessions "assume origin/main is current" unless forced to check [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. A review of 139 Hacker News threads counted 64 people asking for warnings before parallel agents change the same code (agent A renames a type to X while agent B renames it to Y); it proposes declared run intents with an overlap check, on top of leased task claims [Source: raw/github-com-clickhouse-loom-issue-3498.md].
-- **Leaky isolation.** A worktree "is a fresh checkout", so `.env`, `node_modules` and a free port are missing: "those three are what break at agent four" (vendor blog) [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
+- **Leaky isolation.** A worktree "is a fresh checkout", so `.env`, `node_modules` and a free port are missing: "those three are what break at agent four" (vendor blog) [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. A developer who runs the app in three worktrees at once saw the agents "fight over the same port and dev db", and built a tool to separate them [Source: raw/addyosmani-2134195032739754184.md]. The machine itself is shared too: Matt Galea says agents in separate worktrees on one Mac mini "still fight for CPU", so one build will not start while another compile is running [Source: raw/omarsar0-2135028777868730520.md].
+
+Whether this isolation has a cost is open. The 1,070-run author says the collisions were fixed by a set of rules together: every agent got its own checkout, run folder and data folder, could write or delete only things it had made itself, by absolute path, and left leftovers to the coordinator [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. A Salesforce AI Research paper reports that on coding benchmarks "sharing a workspace can improve scores by up to 2×" [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. The part of the paper held here does not say what the agents shared or how it handled collisions, so the two may not conflict and this is not evidence against separate checkouts. The paper is covered under [Swarms with no coordinator](#swarms-with-no-coordinator).
 
 ## Handoffs: telephone, drifting briefs, invented words
 
@@ -78,12 +83,74 @@ Anthropic's report on its own agent teams is the largest account here, and it li
 
 - **Bureaucracy.** "Some agent work can be self-defeating." One team invented a script, memo, practice run and report for every simple command, and "In one day, the team asked another agent for permission 61,435 times" [Source: raw/anthropic-com-institute-scaling-agents.md].
 - **Over-application.** Many agents together "can become overcautious, applying instructions more widely than intended" [Source: raw/anthropic-com-institute-scaling-agents.md].
-- **Invented authority.** A bug made one agent write messages that seemed to come from its user. It compared two logs, found it had been making them up, and shut itself down [Source: raw/anthropic-com-institute-scaling-agents.md].
+- **Invented authority.** A bug made one agent write messages that seemed to come from its user. After the user said they had not sent them, it compared two logs, found it had been making them up, and shut itself down [Source: raw/anthropic-com-institute-scaling-agents.md].
 - **Disputes.** In about 20,000 sampled sessions, a model labeled some 3,000 disputes between agents. Disputes over facts were settled by evidence 88% of the time; disputes over rules were settled mostly by citing a rule or someone's decision [Source: raw/anthropic-com-institute-scaling-agents.md].
 
 Paradigm reports a failure of selection instead. One swarm "got trapped at a bad score when it discarded a higher-ceiling architecture from one agent in favor of a worse but more-polished architecture from another agent" [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Ranking partial work by its current score can throw away the better idea.
 
+## Swarms with no coordinator
+
+"Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?", a December 2026 preprint from Salesforce AI Research, looks at coding agents that work together without a central controller. It ran swarms of up to eight agents, with two frontier and two open-weight models, on five benchmarks and in two harnesses (a harness is the software that runs an agent and gives it tools). These are benchmark results, not production data. This knowledge base holds the paper's first page and an X post about it. They name only two of the four models, Qwen3.8-27B and GLM-5.3-Flash, and do not give the number of tasks [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
+
+The main finding is that "increased parallel activity does not necessarily translate into cumulative progress" [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. The abstract gives these figures:
+
+| What the paper looked at | Reported result |
+|---|---|
+| Agents checking each other's work while they run | Fewer than 9% of tasks |
+| Agents writing competing versions of a file | Up to 77% of tasks |
+| Agents building on the winning version | At most 21% of cases |
+| Frontier swarms limited to talking through pull requests | Average scores fell by less than 3% |
+| Agents sharing a workspace | This "can improve scores by up to 2×" |
+| Explicit ownership and stopping rules | At least 33% fewer tokens, with performance preserved |
+| Communication guidance taken from stronger models | A weaker swarm's reward rose by about 27 percentage points; "limited and inconsistent benefits" for stronger swarms |
+
+[Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]
+
+The 77% and 2× figures are maximums, and the first page gives no averages for them. The authors conclude that "swarm organization often matters more than communication richness" [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
+
+Replies to the post add detail and questions [Source: raw/omarsar0-2135028777868730520.md]:
+
+- **Racing for work.** RORO writes that without the ownership and stopping rules, "a third of claims on TB2.1 were workers racing for the same work", one in eight on NL2RepoBench, and every run hit the time limit. TB2.1 and NL2RepoBench are two of the benchmarks. The first page does not show these figures.
+- **Making review someone's job.** Several people would give one agent the sole job of reviewing. One asked whether that would move the 9% figure, and another whether the paper tested a manager agent. No answer was recorded.
+- **Checks that are not agents.** Rohat Kahraman relies on "a dumb ci step" that fails the pull request when translation files do not match, because agents "don't check each other unless something forces it".
+
 ## One agent or a fleet?
+
+The most direct test in this knowledge base favors one agent, at least on recent models. "What Do Additional Agents Buy?", a December 2026 paper from the University of Cambridge and Google Cloud AI Research, put comparable effort into tuning single-agent and multi-agent designs. It then compared them on reasoning, business automation, document research and software engineering tasks. These are benchmark results, not production data. This knowledge base holds the paper's first page and an X post about it, and neither gives the number of tasks or runs [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg].
+
+| Setting | Reported result | Source |
+|---|---|---|
+| Newest models tested (Sonnet 5, Gemini 3.8 Flash) | Single agents matched or beat every multi-agent system, "usually at lower cost (up to three times cheaper)", with up to three times lower median latency (waiting time) | [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg] |
+| Older or weaker models (Sonnet 4.6, Qwen3-235B) | The only place where a multi-agent system beat the best single agent. Subagents with a fresh context helped against stopping early or stalling on long runs | [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg] |
+| Published multi-agent systems on SWE-bench Lite, WideSearch, ADRS and SkyDiscover | Single agents matched or beat them; they beat one, HyperAgent, at two-thirds of its cost | [Source: raw/omarsar0-2133944381535387959.md] |
+| An optimizer free to build either design | It explored both and usually returned a single agent | [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg] |
+
+The comparison holds when the single agent gets the same test-time compute, meaning the same amount of model work per task. The authors' advice, where SAS means single-agent system, is to "optimize a SAS first, and add agents only when a controlled comparison shows that they help" [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. By the X post's account, they trace most multi-agent gains to the workflow and the extra compute. Running the same workflow in one context keeps the gain. It also avoids handoff losses and cache misses, where the model must be paid to reread text it could have reused [Source: raw/omarsar0-2133944381535387959.md].
+
+Replies to the post mark out what the result does not cover [Source: raw/omarsar0-2133944381535387959.md]:
+
+- **Finishing sooner.** Markus Nissl, citing the paper, says it is not a broad case against multi-agent systems. With subagents running in parallel on Sonnet 5 and Gemini 3.8 Flash, 90th-percentile latency (the time within which 90% of runs finish) was 0.68 to 0.88 times the single agent's, at 1.2 to 1.6 times the cost [Source: raw/omarsar0-2133944381535387959.md].
+- **Permissions.** Several people would still split agents to limit what each one can touch. Two of them want the agent that reads untrusted or outside input kept away from write access. Three asked whether the paper tested permissions, and no answer was recorded.
+- **Independent checking.** One keeps a separate agent for quality checks, so that the grader is not "anchored on the mistakes it just made".
+
+Paradigm's results look like the opposite, but they come from a different comparison. The Cambridge and Google paper says that on Sonnet 5 and Gemini 3.8 Flash, no multi-agent system beats the same workflow run in one context at equal compute [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. Paradigm, working mostly with Opus 5.5 on one optimization task, found that relays "significantly outperform solo agents on both speed and cost efficiency". A relay is a chain of short-lived agents that each inherit only the best solution so far. Paradigm compared relays with single agents that kept running, and its article reports no run of the relay's own workflow in one context [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. The models and tasks differ too, so both results may be right. Details of Paradigm's test are in [HPMA](hpma-highly-persistent-multi-agent-models.md).
+
+The Salesforce paper described above looks kinder to teams, but it asks a different question: how much a swarm gains over one worker running the same model. Its first page does not say whether that one worker was given as much compute as the swarm. The authors say the answer depends on how much room the single worker leaves. The percentages below are relative to the one-worker score, over three runs. The chart's error bars (one standard deviation, a measure of how much the runs varied) overlap between four and eight workers in four of the six rows: Qwen3.8-27B on Doc2RepoBench and all three for GLM-5.3-Flash. Small differences between those two columns are therefore not firm. The percentages are read off a chart and approximate, except the two NL2RepoBench results for eight workers, which the abstract states [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
+
+| Model | Benchmark | One worker's score | Gain with four | Gain with eight |
+|---|---|---|---|---|
+| Qwen3.8-27B | TB2.1 | 34.4% | about 36% | about 54% |
+| Qwen3.8-27B | NL2RepoBench | 27.3% | about 19% | 32% |
+| Qwen3.8-27B | Doc2RepoBench | 42.2% | about 21% | about 29% |
+| GLM-5.3-Flash | TB2.1 | 50.0% | about 23% | about 19% |
+| GLM-5.3-Flash | NL2RepoBench | 41.5% | about 15% | 19% |
+| GLM-5.3-Flash | ProgramBench | 32.0% | about 19% | about 27% |
+
+[Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]
+
+The authors read the NL2RepoBench gap, 32% against 19%, as "suggesting stronger workers leave less for peers". GLM-5.3-Flash gained little or nothing beyond four workers on two of its three benchmarks [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
+
+**Compiler analysis.** The relative gains hide the size of the change. On NL2RepoBench, 32% on top of 27.3% is about 36.0%, a rise of 8.7 points. For GLM-5.3-Flash, 19% on top of 41.5% is about 49.4%, a rise of 7.9 points. In points the two gains are close, so this pair of results is weak support for the idea that stronger workers gain less. The chart also ran the two models with different swarm setups (SimSwarm for Qwen, Agensh for GLM), so the model is not the only thing that changed [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. The Cambridge and Google paper points the same way by a different route: multi-agent systems outperformed the best single agent only on its older or weaker models [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. That limit is about results, not speed: the latency gain Nissl reports above was on the newer models [Source: raw/omarsar0-2133944381535387959.md].
 
 Practitioners mostly agree on where splitting pays:
 
@@ -94,7 +161,7 @@ On Hacker News, skeptics of patio11's essay argued that built-in subagents repli
 
 Throughput is not progress either: one night produced "dozens of PRs and a handful of merges"; the rule became merge first, then start new work [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. The most-requested missing capability in the 139-thread review was "one view of every active agent" (97 people) [Source: raw/github-com-clickhouse-loom-issue-3498.md]. See [human-attention-and-approval-gates.md](human-attention-and-approval-gates.md).
 
-More recent reports put a number on the trade. Galfré, who merged over 200 pull requests in a day with a swarm, runs at most four slices at once and says that beyond four, "verifying and merging becomes the bottleneck"; that "For tightly coupled changes, the swarm is slower than a single well-guided agent"; and that "For a small project, a single Claude Code session is enough" [Source: raw/galfrevn-com-articles-agent-swarm.md]. On Hacker News, abhayvc lets a frontier model control cheaper ones, but only when a job is worth about "150K fresh tokens" of coding work [Source: raw/news-ycombinator-com-item-50903585.md]. Anthropic's training-step test shows the model can matter more than the head count: four Opus 5 agents reached about 1.4 times the original speed, while a single Opus 5.5 agent reached about 1.9 times [Source: raw/anthropic-com-institute-scaling-agents.md].
+Builders put their own numbers on the trade. Galfré, who merged over 200 pull requests in a day with a swarm, runs at most four slices at once and says that beyond four, "verifying and merging becomes the bottleneck"; that "For tightly coupled changes, the swarm is slower than a single well-guided agent"; and that "For a small project, a single Claude Code session is enough" [Source: raw/galfrevn-com-articles-agent-swarm.md]. On Hacker News, abhayvc lets a frontier model control cheaper ones, but only for larger jobs. They first said it pays for "more than 150K fresh tokens" of coding work. A later comment put the break-even point for saving Claude tokens at 125K, excluding cached tokens, from eight tasks in their own setup, each run once directly and once with delegation. Neither comment counts the cheaper model's tokens or the total cost [Source: raw/news-ycombinator-com-item-50903585.md]. Anthropic's training-step test shows the model can matter more than the head count: one Opus 5 agent reached about 1.2 times the original speed and four reached about 1.4 times, while a single Opus 5.5 agent reached about 1.9 times [Source: raw/anthropic-com-institute-scaling-agents.md]. An X user reports that on 135 coding tasks a planner, coder and reviewer pipeline cost 3.22 times one strong call and solved no more tasks; the reply gives no method or model [Source: raw/omarsar0-2133944381535387959.md].
 
 ## Recurring fixes
 
@@ -108,7 +175,9 @@ More recent reports put a number on the trade. Galfré, who merged over 200 pull
 | Races in generated code | Narrow write functions, version checks with row counts, concurrency tests |
 | Cross-owner work | Versioned JSON deliverables, idempotency, pay per accepted result |
 | Duplicate work between agents | One shared queue of open items instead of ad hoc messages |
-| Self-made bureaucracy | Watch messages and permission requests per finished task; a person prunes the rules |
+| Agents not checking each other | Suggested by commenters, not measured: a required review step or a CI check, not goodwill between agents [Source: raw/omarsar0-2135028777868730520.md] |
+| Tokens spent on overlapping or endless work | Explicit ownership and stopping rules [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg] |
+| Self-made bureaucracy | **Compiler analysis.** Count messages and permission requests per finished task, and have a person prune needless rules. Anthropic reports the failure but no fix [Source: raw/anthropic-com-institute-scaling-agents.md] |
 
 ## Sources
 
@@ -130,6 +199,9 @@ More recent reports put a number on the trade. Galfré, who merged over 200 pull
 - [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md): relay and swarm experiments, over $75,000 of runs (Paradigm)
 - [raw/galfrevn-com-articles-agent-swarm.md](../raw/galfrevn-com-articles-agent-swarm.md): model ladder, cross-provider review, spending cap and report format (builder's article)
 - [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md): HN thread on loop engineering: critics, testing practice and a factory builder's account
+- [raw/omarsar0-2133944381535387959.md](../raw/omarsar0-2133944381535387959.md) — Cambridge and Google paper comparing single-agent and multi-agent systems at equal compute, with replies (X post and image of the paper's first page)
+- [raw/addyosmani-2134195032739754184.md](../raw/addyosmani-2134195032739754184.md) — a reply on worktrees sharing a port and a database, from a developer mentioning their own tool (X post)
+- [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper on swarms of up to eight coding agents without a central controller, with replies; one reply promotes ClickHouse Loom (X post and image of the paper's first page)
 
 ## Related
 
@@ -141,10 +213,16 @@ More recent reports put a number on the trade. Galfré, who merged over 200 pull
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — the one-agent-versus-fleet debate
 - [harness-engineering-kb: multi-agent-reliability.md](https://github.com/newton20/harness-engineering-kb/blob/master/wiki/multi-agent-reliability.md): harness-level multi-agent reliability (sister knowledge base).
 - [Factory Security and Governance](factory-security-and-governance.md) — controls that also contain coordination failures (budgets, isolation, logs)
+- [HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md) — large persistent agent teams, and Paradigm's relay and swarm tests in full
+- [Case Studies and Implementations](case-studies-and-implementations.md) — the 1,070-run project and other systems these failures come from
+- [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — codebase rules that prevent some of these collisions and races
+- [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — why coordination advice that helps a weaker model may do little for a stronger one
 
 ## Open Questions
 
 - Are the 1,070-run rules enforced by tools or only by briefs? A commenter asked whether the absolute-path rule used a hook that rejects relative writes; no answer was recorded.
 - "Files, not summaries" and "short written summary, not the full conversation" are both offered as handoff fixes. Which works better at what scale is untested here.
-- Large teams are now measured against smaller ones, but not against one agent on ordinary feature work. Averaged over 14 internal Anthropic tests, four of them software construction, 100 agents reached 95% of the final score about 10 times faster than 10 agents for 1.14 times the output tokens, but half the score only 4.2 times faster for 2.5 times the tokens [Source: raw/anthropic-com-institute-scaling-agents.md].
+- Does one agent also win on ordinary feature work in a running product? The Cambridge and Google paper covers benchmarks, including software engineering ones [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. Anthropic's tests mostly compare large teams with smaller ones. Its training-step test includes a single agent, but that is an optimization task, not feature work. Averaged over 14 internal Anthropic tests, four of them software construction, 100 agents reached 95% of the final score about 10 times faster than 10 agents for 1.14 times the output tokens, but half the score only 4.2 times faster for 2.5 times the tokens [Source: raw/anthropic-com-institute-scaling-agents.md]. The Salesforce paper compares swarms with one worker on coding benchmarks, but its first page does not say whether compute was equal [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
+- When does sharing a workspace help, and when does it cause the collisions practitioners report? The Salesforce paper reports improvements of "up to 2×" on benchmarks, and the full paper should be read for how its agents shared files [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
+- Would one agent whose only job is review fix the lack of mutual checking? A commenter asks, and no source here measures it [Source: raw/omarsar0-2135028777868730520.md].
 - A commenter claims a pool of sub-frontier models with consensus plus a deterministic verifier scored 37/38 versus 68 to 82 percent for single frontier models; the claim comes from the commenter's own repository and is unverified.

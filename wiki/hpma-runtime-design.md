@@ -23,9 +23,10 @@ sources:
   - raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md
   - raw/anthropic-com-institute-scaling-agents.md
   - raw/paradigm-xyz-writing-swarm-scaling-laws.md
-source_count: 20
+  - raw/omarsar0-2135028777868730520.md
+source_count: 21
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # HPMA Runtime Design
@@ -58,7 +59,7 @@ cos-kit's L2 layer is an append-only SQLite + FTS5 `events` table storing chats 
 
 Persistent swarms need a shared task structure that survives agent restarts. cos-kit ships a SQLite kanban (`cos task`, `cos board`) with owners per task [Source: raw/elsehow-cos-kit.md]; GRIMM has its task board [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]; lispm moves from point-to-point coordination to a "lease-backed task DAG" and a shared blackboard [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. Loom's task claims "have leases and fences, so two agents do not own the same task", and a task that exhausts its attempts becomes blocked on a person [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Leases matter because a crashed or stalled agent otherwise holds work forever.
 
-Anthropic describes the same need at larger scale. One team working on proofs moved from ad hoc messages to a shared queue of missing lemmas so that agents would not repeat each other's work, and one long-running agent schedules other teams' heavy reads of a central database "much like an air traffic controller assigning takeoff and landing slots", sending only the largest requests to a person [Source: raw/anthropic-com-institute-scaling-agents.md].
+Anthropic describes the same need. In one long-running test modeled on mathematical research, a team working on proofs used a shared queue of missing lemmas instead of ad hoc messages, so that agents would not repeat each other's work. In Anthropic's own operations, one long-running agent schedules other teams' heavy reads of a central database "much like an air traffic controller assigning takeoff and landing slots", sending only the largest requests to a person [Source: raw/anthropic-com-institute-scaling-agents.md].
 
 ## Requirement 4: isolation, reversibility and provenance
 
@@ -73,6 +74,8 @@ This is where designs diverge. GRIMM's agents "talk to each other" [Source: raw/
 lispm's shared blackboard is the runtime-level version of the structured option [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. Loom adds advisory collision warnings: a run declares its intended paths or symbols, and other runs are warned before editing overlapping code; "Nothing is locked" [Source: raw/github-com-clickhouse-loom-issue-3498.md]. For agents from different organizations, one practitioner's rule was "deliverable to deliverable", not agent-to-agent trust: a bounded task, a versioned JSON format, idempotent tasks, cost paid per accepted result, and "one retry, then a person" [Source: raw/reddit-com-r-ai-agents-comments-1yl157o-has-your-agent-ever-coordinated.md].
 
 > CONTRADICTION: Anthropic's agents now talk to each other constantly: 88% of its public internal messages in October ran from agent to agent [Source: raw/anthropic-com-institute-scaling-agents.md]. Paradigm found that swarms of relays "performed best when individual agents had no direct communication with each other" beyond passing on the best solution, though the sample was small and the result not statistically significant [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. The settings differ: Anthropic reports what its agents do, not whether silence would work better.
+
+A Salesforce AI Research preprint tests part of this on coding benchmarks. Swarms of up to eight agents on frontier models lost less than 3% of their average score when they could communicate only through pull requests. The authors also report that sharing a workspace can improve scores "by up to 2×" [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. These swarms had no central controller, so the result says little about how a coordinator should brief its workers. The 2× figure is a maximum. The paper's first page, the only part held here, gives no average gain and does not say what the agents shared or how they avoided collisions, so it is not yet evidence against the per-agent checkouts in Requirement 4. See [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md).
 
 ## Requirement 6: verified landing
 
@@ -137,6 +140,7 @@ The letter warns that keeping agent swarms from going rogue is hard and gives re
 - [raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md](../raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md) — per-agent isolation at scale
 - [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md) — Anthropic's internal data on agent teams (vendor, about itself)
 - [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md) — relay and swarm experiments, over $75,000 of runs (Paradigm)
+- [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper: pull-request-only communication and shared workspaces in coding swarms (X post and image of the paper's first page)
 
 ## Related
 
@@ -153,6 +157,6 @@ The letter warns that keeping agent swarms from going rogue is hard and gives re
 
 - How GRIMM stores memory, handles budgets or lands work is not described in any source; only its board, chat, manager and coach roles are.
 - None of the designs reports metrics for multi-day runs (stall rate, spend per accepted result, escalation rate). Anthropic's report gives usage and speed, not these.
-- Is direct agent-to-agent chat (GRIMM, Anthropic, the letter's vision) viable at scale, or do structured queues and blackboards win? Paradigm's small test favors silence; Anthropic's practice is heavy chat plus shared queues. Nobody has compared them on software work.
+- Is direct agent-to-agent chat (GRIMM, Anthropic, the letter's vision) viable at scale, or do structured queues and blackboards win? Paradigm's small test favored swarms of relays that passed on their best solution and exchanged no direct messages, but the result was not statistically significant [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Anthropic's agents message each other heavily, though in one test modeled on mathematical research a team replaced ad hoc messages with a shared queue [Source: raw/anthropic-com-institute-scaling-agents.md]. On coding benchmarks, limiting frontier swarms to pull requests cost less than 3% of the average score [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. Reports of moving from chat to a queue are single examples: Anthropic's test and a Reddit commenter's setup [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md]. Paradigm and Salesforce did compare ways of communicating by experiment. But no source here reports a controlled test of direct chat against a structured queue or blackboard, or a comparison of communication modes over runs lasting days.
 - lispm#221 is marked open while its only comment says all phases landed; the claims are unverified.
 - How should a lossless log be compacted for agents without recreating Yegge's garbage dump or cos-kit's "compaction amnesia"?
