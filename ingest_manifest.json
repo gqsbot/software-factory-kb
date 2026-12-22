@@ -816,5 +816,56 @@
     ],
     "fetched_at": "2026-12-21T17:00:40.701Z",
     "replies_fetched": 92
+  },
+  "https://x.com/omarsar0/status/2135383615899128261": {
+    "status": "fetched",
+    "file": "raw/omarsar0-2135383615899128261.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://arxiv.org/abs/2612.31936",
+      "https://academy.dair.ai/papers/skill2env-reinforcing-agents-with-collective-skills-2612.31936"
+    ],
+    "fetched_at": "2026-12-22T17:00:36.841Z",
+    "replies_fetched": 25
+  },
+  "https://x.com/singularityhack/status/2135062453369127254": {
+    "status": "fetched",
+    "file": "raw/singularityhack-2135062453369127254.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://arxiv.org/abs/2612.24280"
+    ],
+    "fetched_at": "2026-12-22T17:00:37.759Z",
+    "replies_fetched": 1
+  },
+  "https://x.com/bcherny/status/2135160262756123032": {
+    "status": "fetched",
+    "file": "raw/bcherny-2135160262756123032.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://borischerny.com/ai/2026/12/21/software-singularity.html"
+    ],
+    "fetched_at": "2026-12-22T17:00:38.602Z",
+    "replies_fetched": 108
+  },
+  "https://x.com/zachlloydtweets/status/2134695330205810864": {
+    "status": "fetched",
+    "file": "raw/zachlloydtweets-2134695330205810864.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-22T17:00:39.397Z",
+    "replies_fetched": 58
+  },
+  "https://news.ycombinator.com/item?id=51000342": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-51000342.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "comments": 13,
+    "fetched_at": "2026-12-22T17:00:52.666Z"
   }
 }

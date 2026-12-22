@@ -144,3 +144,10 @@ Append-only log of all operations.
 - **2026-12-21T17:00:40.701Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/antigravity/status/2133353958206845109 → raw/antigravity-2133353958206845109.md (92 replies)
 - **2026-12-21T17:00:40.702Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
 - **2026-12-22T10:34:35.685Z** — Weekly compile: 10 sources. 0 new articles, 14 updated. 11 health issues (0 errors).
+
+- **2026-12-22T17:00:36.842Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/omarsar0/status/2135383615899128261 → raw/omarsar0-2135383615899128261.md (25 replies)
+- **2026-12-22T17:00:37.759Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/singularityhack/status/2135062453369127254 → raw/singularityhack-2135062453369127254.md (1 replies)
+- **2026-12-22T17:00:38.602Z** — Ingested tweet via x_api_v2_text: https://x.com/bcherny/status/2135160262756123032 → raw/bcherny-2135160262756123032.md (108 replies)
+- **2026-12-22T17:00:39.397Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/zachlloydtweets/status/2134695330205810864 → raw/zachlloydtweets-2134695330205810864.md (58 replies)
+- **2026-12-22T17:00:52.666Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=51000342 → raw/news-ycombinator-com-item-51000342.md
+- **2026-12-22T17:00:52.669Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
