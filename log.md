@@ -192,3 +192,10 @@ Append-only log of all operations.
 
 - **2026-12-23T01:37:28Z** — Compiled 36 sources into 16 articles: 2 new (ai-code-review-bot-and-slop, persistent-bot-workspaces-orca), 14 updated, plus README.md and outputs/build-brief-code-review-bot-and-bot-workspace.md. Health: 0 errors, 3 citation-density warnings, 11 info.
 - **2026-12-23T05:21:50.930Z** — Added outputs/kickoff-brainstorm-task.md (first design session for the building agents); linked from README.md and the build brief.
+
+- **2026-12-23T17:00:44.070Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=51019266 → raw/news-ycombinator-com-item-51019266.md
+- **2026-12-23T17:00:54.718Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=50992330 → raw/news-ycombinator-com-item-50992330.md
+- **2026-12-23T17:00:55.638Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/ClaudeDevs/status/2135437432845750523 → raw/ClaudeDevs-2135437432845750523.md (86 replies)
+- **2026-12-23T17:00:56.361Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/warpdotdev/status/2135441975000314037 → raw/warpdotdev-2135441975000314037.md (2 replies)
+- **2026-12-23T17:00:57.147Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/maxvonhippel/status/2135157152654508084 → raw/maxvonhippel-2135157152654508084.md (2 replies)
+- **2026-12-23T17:00:57.148Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs

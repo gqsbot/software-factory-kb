@@ -1094,5 +1094,56 @@
     "type": "article",
     "source_method": "notes_from_written_recap",
     "fetched_at": "2026-12-23T01:29:21.103Z"
+  },
+  "https://news.ycombinator.com/item?id=51019266": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-51019266.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "comments": 139,
+    "fetched_at": "2026-12-23T17:00:44.070Z"
+  },
+  "https://news.ycombinator.com/item?id=50992330": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-50992330.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "comments": 101,
+    "fetched_at": "2026-12-23T17:00:54.717Z"
+  },
+  "https://x.com/ClaudeDevs/status/2135437432845750523": {
+    "status": "fetched",
+    "file": "raw/ClaudeDevs-2135437432845750523.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://anthropic.com/research/oss-scanner-dec-2026"
+    ],
+    "fetched_at": "2026-12-23T17:00:55.638Z",
+    "replies_fetched": 86
+  },
+  "https://x.com/warpdotdev/status/2135441975000314037": {
+    "status": "fetched",
+    "file": "raw/warpdotdev-2135441975000314037.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2134035681554935808"
+    ],
+    "fetched_at": "2026-12-23T17:00:56.361Z",
+    "replies_fetched": 2
+  },
+  "https://x.com/maxvonhippel/status/2135157152654508084": {
+    "status": "fetched",
+    "file": "raw/maxvonhippel-2135157152654508084.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/alonzo-church-application-of-recursive-arithmetic-to-the-problem-of-circuit-synthesissummaries-of-talks-presented-at-the-summer-institute-for-symbolic-logic-cornell-university-1957-2nd-edn-communications-research-division-institute-for-defense-analyses-princeton-n-j-1960-pp-350-3a45a/DD3AFF839765355B2029B4A22B633BA0",
+      "https://djinn.rs",
+      "https://tacitresearch.com/blog/proved-faster-machine-code/"
+    ],
+    "fetched_at": "2026-12-23T17:00:57.147Z",
+    "replies_fetched": 2
   }
 }
