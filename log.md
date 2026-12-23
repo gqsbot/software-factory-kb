@@ -191,3 +191,4 @@ Append-only log of all operations.
 - **2026-12-23T01:29:21.103Z** — Added raw/youtube-cNn7L4-tmKs.md (notes from a written recap, no transcript available) and raw/poteto-2131281895103385616-parody-diagram.md (satire, decoded from the QR code in the post).
 
 - **2026-12-23T01:37:28Z** — Compiled 36 sources into 16 articles: 2 new (ai-code-review-bot-and-slop, persistent-bot-workspaces-orca), 14 updated, plus README.md and outputs/build-brief-code-review-bot-and-bot-workspace.md. Health: 0 errors, 3 citation-density warnings, 11 info.
+- **2026-12-23T05:21:50.930Z** — Added outputs/kickoff-brainstorm-task.md (first design session for the building agents); linked from README.md and the build brief.

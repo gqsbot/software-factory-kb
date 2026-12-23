@@ -6,6 +6,7 @@ A knowledge base on building software with coding agents: software factories, ag
 
 | You want to | Read |
 |---|---|
+| Start the first design session with agents | [Kickoff task](outputs/kickoff-brainstorm-task.md) |
 | Build something with agents now | [Build brief: a code review bot, then a small bot workspace](outputs/build-brief-code-review-bot-and-bot-workspace.md) |
 | Build a review bot or reduce AI slop | [Building an AI Code Review Bot and Reducing AI Slop](wiki/ai-code-review-bot-and-slop.md) |
 | Run lasting bots across a team and several machines | [Persistent Bot Workspaces: Orca and What to Copy](wiki/persistent-bot-workspaces-orca.md) |

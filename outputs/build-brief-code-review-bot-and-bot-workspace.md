@@ -8,7 +8,7 @@ audience: coding agents that will build this
 
 # Build Brief: a Code Review Bot, Then a Small Bot Workspace
 
-This brief is for the agents that will do the building. It says what the maintainer wants, what the knowledge base supports, and in what order to work. The requirements in the next section come from the maintainer. Everything else is a recommendation drawn from the wiki, and the maintainer can overrule it. Follow the links for the evidence.
+This brief is for the agents that will do the building. It says what the maintainer wants, what the knowledge base supports, and in what order to work. The requirements in the next section come from the maintainer. Everything else is a recommendation drawn from the wiki, and the maintainer can overrule it. Follow the links for the evidence. To run the first design session, use the [kickoff task](kickoff-brainstorm-task.md).
 
 ## What the maintainer wants
 
@@ -67,6 +67,8 @@ Keep "the review failed" separate from "the review found nothing". A refused, cu
 ## Part 2: the bot workspace
 
 Start this once the review bot has run for a while. It then becomes the first bot in the workspace.
+
+The maintainer plans to use Orca itself to build all this. Before you build a part, check whether Orca already does it well enough, and build only what is missing.
 
 ### Suggested order
 
