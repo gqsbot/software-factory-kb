@@ -1,20 +1,24 @@
 ---
 title: "Build Brief: a Code Review Bot, Then a Small Bot Workspace"
 type: report
-date: 2026-12-22
+date: 2026-12-23
 status: draft
 audience: coding agents that will build this
 ---
 
 # Build Brief: a Code Review Bot, Then a Small Bot Workspace
 
-This brief is for the agents that will do the building. It says what the maintainer wants, what the knowledge base supports, and in what order to work. The requirements in the next section come from the maintainer. Everything else is a recommendation drawn from the wiki, and the maintainer can overrule it. Follow the links for the evidence. To run the first design session, use the [kickoff task](kickoff-brainstorm-task.md).
+This brief is for the agents that will do the building. It says what the maintainer wants, what the knowledge base supports, and in what order to work. The requirements in the next section come from the maintainer. Everything else is a recommendation drawn from the wiki, and the maintainer can overrule it. Follow the links for the evidence. To run the first research and design sessions, use the [kickoff task](kickoff-brainstorm-task.md).
+
+**Two of these parts already exist.** The maintainer has a review bot in progress and a tool that coordinates coding agents. Read this brief as a checklist to compare them with, not as an order to start over.
 
 ## What the maintainer wants
 
-**First: an automatic code review bot.** It should improve AI code review and cut AI slop, using the methods of Lauren Tan (poteto).
+**First: a better review bot.** The existing one covers one domain and misses bugs in tests. It should catch more, without a flood of false alarms, and then grow into a general review bot.
 
-**Then: a smaller, specialized version of [Orca](https://github.com/stablyai/orca)** with these parts:
+**Second: an anti-slop bot.** It works all the time to improve the code and the system, using the methods of Lauren Tan (poteto).
+
+**Third: a bot workspace** like [Orca](https://github.com/stablyai/orca), but smaller and specialized. Whether to build it on the existing coordination tool, borrow from Orca, use Orca or fork it is still open. It should have these parts:
 
 1. An LLM Council.
 2. Several bots with different jobs. They relay messages, keep notes and chase people.
@@ -23,6 +27,8 @@ This brief is for the agents that will do the building. It says what the maintai
 5. Bots that talk to each other, so that people only give the final approval.
 6. Work spread over several cloud dev boxes, for example by free memory.
 7. One activity center that records every item, so that nothing gets lost.
+
+**Fourth: the factory.** The bots hand work to each other, and people approve.
 
 ## Read these first
 
@@ -37,6 +43,8 @@ Files in `raw/` are source material. Some of them, such as the pstack and thermo
 ## Part 1: the code review bot
 
 ### Milestones
+
+For the existing bot, mark each milestone as "has", "partly" or "missing", and work on the gaps. Milestones 4 and 6 belong to the anti-slop bot.
 
 | # | Build | Done when |
 |---|---|---|
@@ -68,7 +76,7 @@ Keep "the review failed" separate from "the review found nothing". A refused, cu
 
 Start this once the review bot has run for a while. It then becomes the first bot in the workspace.
 
-The maintainer plans to use Orca itself to build all this. Before you build a part, check whether Orca already does it well enough, and build only what is missing.
+The maintainer would like to use Orca for this work, but it is not yet approved for work code. Settle that and the workspace decision in the [kickoff task](kickoff-brainstorm-task.md#workstream-c-the-workspace-decision) before you build any step below. Then build only what the chosen base does not already do well enough.
 
 ### Suggested order
 
@@ -78,7 +86,7 @@ The maintainer plans to use Orca itself to build all this. Before you build a pa
 | 2 | **Bot definition.** A folder in git with a mission file, a memory file, a schedule and permissions | Review changes to a mission like code |
 | 3 | **Workers.** Each task gets its own worktree. A worker reports done once, with a task ID and an attempt ID | A silent worker is unknown, not dead. Check before you replace it |
 | 4 | **Scheduled patrols.** A cheap check runs first and skips the run when nothing changed. Report an error or timeout in the check as a failure, not as "nothing changed" | Start with one patrol a day, then shorten the interval |
-| 5 | **Teams adapter.** Mention a bot, get a reply in the thread, answer a question | Orca's connector list has no Teams entry, so this must be built. Check what your organization allows before you start |
+| 5 | **Teams adapter.** Mention a bot, get a reply in the thread, answer a question | Orca's connector list has no Teams entry. Two community pull requests that add one, [#49193](https://github.com/stablyai/orca/pull/49193) and [#49234](https://github.com/stablyai/orca/pull/49234), were closed without merging in December 2026 and may be a starting point. Check what your organization allows first |
 | 6 | **Bot-to-bot handoff.** One bot assigns an item to another | No free chat between bots. The item is the message |
 | 7 | **Several dev boxes.** See the placement rule below | Add this when one machine is full |
 | 8 | **Council command.** A question, a rubric and a list of models go in; separate answers, blind ranking and a final answer come out | Use ranking and a final answer for hard designs. For the last review, run the models separately, skip the ranking, and keep every finding that a run proves |
@@ -126,10 +134,10 @@ Check each license again at the version you copy from.
 
 ## Questions for the maintainer
 
-1. Which repository does the review bot start with, and what is its main language?
-2. Where are the pull requests hosted? The bot's identity, permissions and events depend on it.
+1. Which repository comes after the ones that the review bot already covers?
+2. Is Orca approved for work code, and may any data pass through its cloud?
 3. Which models may see this code? A second vendor adds an independent view, but may not be allowed.
-4. What counts as success for milestone 5: which share of comments acted on, and which false-alarm rate?
+4. What counts as success for the review bot: which catch rate, which false-alarm rate, and which share of comments acted on?
 5. What is the monthly budget, and who is told when it runs out?
 6. May a bot post in the team's Teams channel, and who approves that app?
 

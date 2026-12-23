@@ -199,3 +199,4 @@ Append-only log of all operations.
 - **2026-12-23T17:00:56.361Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/warpdotdev/status/2135441975000314037 → raw/warpdotdev-2135441975000314037.md (2 replies)
 - **2026-12-23T17:00:57.147Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/maxvonhippel/status/2135157152654508084 → raw/maxvonhippel-2135157152654508084.md (2 replies)
 - **2026-12-23T17:00:57.148Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-23T20:57:42.204Z** — Rewrote the kickoff task around existing bots: review bot gaps, anti-slop bot, workspace decision, connecting the bots. Updated the build brief and README to match.
