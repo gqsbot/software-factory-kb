@@ -38,7 +38,9 @@ sources:
   - raw/zachlloydtweets-2133970569779638723.md
   - raw/pauliusztin_-2133497938533884308.md
   - raw/paradigm-xyz-writing-swarm-scaling-laws.md
-source_count: 35
+  - raw/github-com-cursor-plugins-pstack-review-skills.md
+  - raw/omarsar0-2135383615899128261.md
+source_count: 37
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -96,6 +98,8 @@ Kiro automates the capture. Every correction is already on a board item or PR, a
 
 A simple routine for small teams comes from Anthropic's guide: every few weeks, have an agent read the review comments and reverts on the last 50 merged pull requests, find problems that came up at least twice, and propose a test, a lint rule or, failing those, one line for the review instructions [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Pyn adds the opposite duty: "A loop has to be able to subtract", so some loop must be able to delete code, and old hooks should go as readily as new ones arrive [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
 
+pstack's `correct` skill is a ready-made version of this step. It reads recent commits, reverts and review comments, groups the mistakes, and acts on any class that "has happened twice". The fix goes to architecture first, then types or lint, then a test, and to documentation last, because "Nothing fails when an agent skips them." An exception needs a reason, an expiry date and a person's approval, and a rule is dropped once its mistake can no longer happen [Source: raw/github-com-cursor-plugins-pstack-review-skills.md].
+
 ## Step 4: share the fix with everyone
 
 Centralization is what makes one fix count many times. Buetow: you gain "the ability to tweak one skill" and improve the workflow for everybody, with central control over skills, agent prompts, MCP access and agent identities [Source: raw/youtube-tnokpn0xs8c.md]. Kiro turns one person's successful experiment into a factory skill "so everyone gets it" [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Warp declares workers, skills and MCP servers in definition files, and changes hosted on GitHub "go through pull request review like any other code"; teams start from the shared `warp/core@^1` component and tune it with parameters or overlays [Source: raw/docs-warp-dev-platform-software-factory.md]. Firecrawl recommends installing pinned skill versions fleet-wide so agents do not carry drifting local copies [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. At Grimm, a factory-wide policy change can be one English sentence to the manager, such as telling quick-fix agents to batch small PRs every few hours [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md].
@@ -144,6 +148,8 @@ It is unclear whether the two conditions used the same amount of compute. The X 
 **Compiler analysis.** SIM's lead over continuing without it is 11.33 points in the single-run test (84.75 minus 73.42) and 2.36 points in the ten-pair test. The first changed the model; the second changed the version of the coding benchmark. They cannot be averaged. The second is better replicated, but it does not show what happens when a team switches models.
 
 The habit carries over without an optimizer: keep a record of the changes that failed, with the reason. One reply describes such a list, with 17 disproved rules from 278 logged runs [Source: raw/HowToPrompt__-2135020908515307987.md]. That is the commenter's own count.
+
+Skills can also train the model itself. NVIDIA's Skill2Env turned 3,400 public agent skills into about 8,000 test environments, and 150 steps of reinforcement learning on them raised Qwen-3.8 27B by 9.0 points on Terminal-Bench 2.1 [Source: raw/omarsar0-2135383615899128261.md]. The pipeline takes its tests and rubrics from the source skill, so it depends on skills that say how to check the result.
 
 ### A vendor's forecast, and who guards the checks
 
@@ -232,6 +238,8 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [raw/zachlloydtweets-2133970569779638723.md](../raw/zachlloydtweets-2133970569779638723.md) — forecast of self-improving factories by the end of 2027, with replies on guarding the checks; the author runs Warp, which sells a factory platform, and some repliers promote their own tools (X post)
 - [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md) — controlled runs in which a skill made no difference (Paradigm)
 - [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md) — setup comparison in which skills, MCP servers and docs brought no measurable gain (X article)
+- [raw/github-com-cursor-plugins-pstack-review-skills.md](../raw/github-com-cursor-plugins-pstack-review-skills.md) — pstack skills for review, evidence, corrections and landing (MIT)
+- [raw/omarsar0-2135383615899128261.md](../raw/omarsar0-2135383615899128261.md) — X post on NVIDIA's Skill2Env paper
 
 ## Related
 
@@ -246,6 +254,7 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [Case Studies and Implementations](case-studies-and-implementations.md) — who runs these loops and at what scale
 - [What Is a Software Factory?](what-is-a-software-factory.md) — the other meanings of "inner loop" and "outer loop"
 - [Factory Security and Governance](factory-security-and-governance.md) — governance, the factory's other purpose
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — where repeated findings come from
 
 ## Open Questions
 

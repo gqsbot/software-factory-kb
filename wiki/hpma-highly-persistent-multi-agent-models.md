@@ -183,6 +183,7 @@ Both run into the same bottleneck. McKenzie's reaction, as quoted in the letter,
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — inference spend and the human as department manager
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md) — chief-of-staff agents as the human-attention layer
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — checks on the letter's claims and the case against fleets
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — persistent bots in a shipping product
 
 ## Open Questions
 

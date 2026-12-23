@@ -35,9 +35,12 @@ sources:
   - raw/claude-dev-blog-our-prs-doubled-every-45-days.md
   - raw/jonathannen-com-principles-of-loop-engineering.md
   - raw/news-ycombinator-com-item-50903585.md
-source_count: 32
+  - raw/youtube-cNn7L4-tmKs.md
+  - raw/cyiao11-2134271103052698104.md
+  - raw/sunyuzheng-2134418570889351257.md
+source_count: 35
 status: draft
-last_compiled: 2026-12-19
+last_compiled: 2026-12-22
 ---
 
 # Human Attention and Approval Gates
@@ -96,6 +99,8 @@ Other ways to shrink a decision: review a plan before code exists, so a long cod
 
 > CONTRADICTION: Osmani wants human judgment moved upstream to plans and architecture [Source: raw/addyosmani-com-blog-software-factories.md], and Paul Iusztin puts the human at brainstorming, planning and the final check [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]; but an HN commenter (brap) on the Mastra Factory launch finds "reviewing tested code to be much easier than reviewing plans/designs, which are often full of ungrounded assumptions" [Source: raw/news-ycombinator-com-item-50548660.md].
 
+Orca's team (a vendor describing itself) attacks the cost of a decision from two sides. Scheduled patrols mean that nobody has to remember whom to chase, and bots pass problems straight to the bot that owns them, so a person only gives the final approval [Source: raw/youtube-cNn7L4-tmKs.md]. The CEO also refuses proposals with a single option. Each must show several, name the choice and give the reason, and her design bot has to put three or four options side by side, including the current state [Source: raw/youtube-cNn7L4-tmKs.md] [Source: raw/cyiao11-2134271103052698104.md]. The limits show too: 134 items were waiting for her during the stream [Source: raw/youtube-cNn7L4-tmKs.md], and a user of the product finds two or three agents comfortable and says that with too many open, the results become impossible to keep up with [Source: raw/sunyuzheng-2134418570889351257.md].
+
 ## Chief-of-staff approver agents
 
 One team handed the "Approve" button itself to an agent. Its Chief of Staff agent "knows what I've already decided" and says yes or no, a separate Production VP agent reviews and can block ("It didn't write the code, so it has no reason to defend it"), and a bug reported at 7:13 shipped at 9:15 after the reviewer rejected a fix that passed 227 of 227 tests [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]. What still reaches the owner is "legal, money, and anything big that can't be undone", as "a real decision with a recommendation, not a button I click half asleep." He accepts decisions that are "80% right", and the same setup later told a user a bug was "fixed and live" when it was not [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]. Yegge says the factory builders he knows have in common an "agentic chief of staff" [Source: raw/youtube-SRhXgeNluIk.md], and the Situational Awareness letter imagines an always-on "Chief of Staff" coordinating hundreds of agents (a forecast) [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. The risk is the automation bias Sonar describes, one level up: an approver agent is only as good as the written yes/no criteria it was given [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md].
@@ -152,6 +157,9 @@ A Harvard study of 655 firms, as cited by Anthropic, found that coding agents ra
 - [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md) — how Anthropic decides which PRs skip human review, with revert rates (vendor)
 - [raw/jonathannen-com-principles-of-loop-engineering.md](../raw/jonathannen-com-principles-of-loop-engineering.md) — nine principles for running loops, with automerge arithmetic and cold reads (builder's article)
 - [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md) — HN thread on loop engineering: critics, testing practice and a factory builder's account
+- [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
+- [raw/cyiao11-2134271103052698104.md](../raw/cyiao11-2134271103052698104.md) — a viewer's notes on Orca's bots, with replies about risk
+- [raw/sunyuzheng-2134418570889351257.md](../raw/sunyuzheng-2134418570889351257.md) — livestream host's summary and critical replies (discloses an investment)
 
 ## Related
 
@@ -163,6 +171,8 @@ A Harvard study of 655 firms, as cited by Anthropic, found that coding agents ra
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — "factories were a mistake" and the no-human-review debate
 - [Factory Reference Architecture](factory-reference-architecture.md) — WIP limits, merge queues and where gates sit
 - [HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md) — the Chief of Staff manager agent in the HPMA vision
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — which findings deserve a person's time
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — patrols, bot-to-bot handoffs and an overflowing inbox
 
 ## Open Questions
 

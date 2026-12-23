@@ -34,7 +34,12 @@ sources:
   - raw/claude-dev-blog-our-prs-doubled-every-45-days.md
   - raw/pauldix-com-elements-of-a-software-factory.md
   - raw/varunshenoy_-2133673232460845221.md
-source_count: 31
+  - raw/zachlloydtweets-2134695330205810864.md
+  - raw/orca-dev-docs-activity.md
+  - raw/youtube-cNn7L4-tmKs.md
+  - raw/orca-dev-docs-ways-to-run.md
+  - raw/orca-dev-docs-remote-servers.md
+source_count: 36
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -114,6 +119,15 @@ Planning is treated as the highest-leverage stage. Iusztin calls it "the most im
 
 Galfré's small version makes the coordinator's job explicit: "The orchestrator barely writes code. It plans, writes briefs, verifies and merges". Each task starts with the cheapest model and climbs a ladder (worker, senior, principal) only after two failures with the same brief, and the brief is reviewed first "because the problem is almost always there" [Source: raw/galfrevn-com-articles-agent-swarm.md]. Anthropic's guide describes a coordinator that starts one thread per task, with a caveat: threads in its cloud projects do not read the repository's deny rules or hooks [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
+How much should a coordinator decide for itself? Zach Lloyd, CEO of Warp (a vendor), predicts a middle way: "rough guardrails and human-in-the-loop checkpoints, while giving agents as much room as possible". A single orchestrator that improvises invents a new process for every project, which makes results hard to track, and a rigid waterfall gets in the model's way [Source: raw/zachlloydtweets-2134695330205810864.md]. The replies are more specific about where the fixed rules belong [Source: raw/zachlloydtweets-2134695330205810864.md]:
+
+- **At the boundaries, not the stages.** @marrowleaf lets agents plan freely, "but merging, spending and deleting follow boring fixed rules".
+- **On the change, not the step.** @Hermessino_AI would pause on migrations, auth or deploy config and let the rest run.
+- **In a hook, not a prompt.** @MohakBajaj5: "a prompt can be argued with, a non-zero exit can't".
+- **Not in the agent's hands.** @rosemaryajukaL would let the agent rearrange the work but not choose who signs off.
+
+These are opinions from practitioners and vendors, not results.
+
 ## Work representation and WIP limits
 
 The factory needs a structure that agents can read and update at agent speed. Options in the sources: a kanban board (Mastra calls its factory "a configurable agentic kanban board that's @-taggable in Slack" [Source: raw/news-ycombinator-com-item-50548660.md]), Yegge's beads, "an agent speed task tracker that turns into a knowledge graph" [Source: raw/youtube-SRhXgeNluIk.md], a task DAG (Canvas keeps "deterministic execution, signed contracts, DAG or WIP=1" as fixed [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md]; lispm uses a lease-backed task DAG [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]), and task inboxes whose claims carry leases and fences so two agents never own one task [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Yegge's warning is that work behaves like a fluid that "gets stalled up in pools", so routing and stall detection matter as much as the board [Source: raw/youtube-SRhXgeNluIk.md].
@@ -148,11 +162,15 @@ Anthropic's published pipeline separates three jobs that many factories merge in
 
 Observability is where homegrown factories hurt most. Yegge: "Observability is always really hard" [Source: raw/youtube-SRhXgeNluIk.md]. Among the needs Loom did not yet cover, the most requested in its read of 139 HN threads was "one view of every active agent" (97 people), with a stuck flag and a waiting-on-a-person state [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Buetow's minimum stack is an OpenTelemetry service, trace logging of all inputs and outputs, a metrics tool, an orchestration layer and one object store reused for agents, skills, policies and traces [Source: raw/youtube-tnokpn0xs8c.md]. Warp tracks spend, efficiency, PR productivity, autonomy and adoption [Source: raw/docs-warp-dev-platform-software-factory.md]. Iusztin's "buy line" is the moment engineers you do not personally supervise run agents, when "observability, tracing, cost tracking" become someone's full-time job [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. How this data improves the factory is covered in [outer-loop-improving-the-factory.md](outer-loop-improving-the-factory.md).
 
+Orca shows one answer for a small team: an inbox that collects finished turns, waiting agents and bot items, where an item that still needs an answer cannot be cleared (marked experimental) [Source: raw/orca-dev-docs-activity.md]. A single list does not reduce the load by itself: the CEO's own bot had 134 items waiting during a livestream [Source: raw/youtube-cNn7L4-tmKs.md].
+
 ## Local versus remote
 
 > CONTRADICTION: Buetow argues factories belong in the cloud for central control and agents "that can die and get auto respawned" [Source: raw/youtube-tnokpn0xs8c.md]. Iusztin, after his overbuilt first version became undebuggable, runs only local agents in worktrees and has "never felt the need for 24/7 remote agents" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. Most products support both: AgentRail scales from SQLite on a laptop to a Tailscale team to self-hosted Postgres [Source: raw/agentrail-co-software-factory.md], Mastra runs local or platform sandboxes [Source: raw/mastra-ai-template-factory.md], and Warp's Factory MCP lets a local agent send work to a factory, take it over and hand it back [Source: raw/docs-warp-dev-platform-software-factory.md].
 
 Iusztin's design rule cuts across the debate: keep granular commands (plan, implement one task, review one step) and an end-to-end command that chains them, so a person can "step in, halt it, redirect it" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
+
+Orca offers four choices for where work runs: the desktop, a host over SSH, an always-on server, or a fresh cloud machine per workspace [Source: raw/orca-dev-docs-ways-to-run.md]. Its CEO links several machines and has a bot send work to the least busy one [Source: raw/youtube-cNn7L4-tmKs.md]. The Orca pages held here describe naming a machine or matching one that has the project ready, not placement by free memory. They also warn that without a memory cap "one runaway job can push the whole server into the kernel's out-of-memory killer" [Source: raw/orca-dev-docs-remote-servers.md]. See [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md).
 
 ## Components mapped to implementations
 
@@ -212,6 +230,11 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md) — how Anthropic decides which PRs skip human review, with revert rates (vendor)
 - [raw/pauldix-com-elements-of-a-software-factory.md](../raw/pauldix-com-elements-of-a-software-factory.md) — twelve building blocks of a factory (essay by a database founder)
 - [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md) — Long Lake's Nexus platform for producing agents (company post)
+- [raw/zachlloydtweets-2134695330205810864.md](../raw/zachlloydtweets-2134695330205810864.md) — Warp's CEO on guardrails versus agent judgment, with replies (vendor)
+- [raw/orca-dev-docs-activity.md](../raw/orca-dev-docs-activity.md) — the activity inbox (vendor docs)
+- [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
+- [raw/orca-dev-docs-ways-to-run.md](../raw/orca-dev-docs-ways-to-run.md) — the four run modes (vendor docs)
+- [raw/orca-dev-docs-remote-servers.md](../raw/orca-dev-docs-remote-servers.md) — servers and memory caps (vendor docs)
 
 ## Related
 
@@ -225,6 +248,8 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - [What Is a Software Factory?](what-is-a-software-factory.md) — the definitions and maturity levels this architecture implements
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — how factories rot and why scaffolding should stay disposable
 - [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — how to prepare the codebase, tests and preview environments the line depends on
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — the review stage in detail
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — the same components in one shipping product
 
 ## Open Questions
 

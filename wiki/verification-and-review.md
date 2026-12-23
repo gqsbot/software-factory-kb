@@ -45,7 +45,10 @@ sources:
   - raw/addyosmani-2134453729986560380.md
   - raw/ContextWindow_-2134476488334348766.md
   - raw/omarsar0-2135028777868730520.md
-source_count: 42
+  - raw/github-com-cursor-plugins-pstack-review-skills.md
+  - raw/borischerny-com-ai-2026-12-21-software-singularity-html.md
+  - raw/github-com-cursor-plugins-thermos.md
+source_count: 45
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -76,6 +79,8 @@ Independence has limits. On a five-reviewer board, a commenter warns that "Separ
 Builders keep arriving at the same rule with small refinements. Galfré's reviewer always comes from a different provider than the writer, can only read, and ends with MERGE, FIX or REJECT; the key detail is that "you give the reviewer the code, not your conclusion", because a reviewer told that the code is fine will agree [Source: raw/galfrevn-com-articles-agent-swarm.md]. Anthropic's guide splits review into three jobs: "A fresh agent finds the problems", "The agent working on the PR fixes them", and "Your rules decide if the PR can merge" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Pyn's reviewers run on a different model and did not write the change [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
 
 Putting several agents on a job does not supply this check by itself. In a Salesforce AI Research benchmark study of coding swarms without a central controller, agents checked each other's work as they ran in fewer than 9% of tasks [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. Several commenters would make review an assigned step or give it to one agent, but no source here measures whether that fixes the problem [Source: raw/omarsar0-2135028777868730520.md]. See [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md).
+
+Lauren Tan's pstack skills put the same rule into the landing step: "Only a verdict from an agent that did not write the code counts, because an author checks what it meant to build." A green CI run and an approving bot review do not count, "because neither runs the change as a user would". The verdict is also tied to one patch, so a rebase that changes the patch needs a new one [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) turns these rules into a design for a review bot.
 
 ## Rule 2: layer the checks, cheapest first
 
@@ -117,6 +122,8 @@ A further step is to have the agent use the running product. A screenshot in a s
 
 A verify skill does not force the check to run. Osmani says that with the steps in the skill, "Claude can make sure they are followed before code gets committed" [Source: raw/addyosmani-2134195032739754184.md]. Anthropic's guide to its own product also recommends the skill, but warns that "verify is still an instruction, so Claude can skip it" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
+pstack's `blast-radius` skill grades the evidence for a claim that a change is safe. The scale has five steps: you said so ("Worthless on its own"), you pointed at the line, you showed that the bad case cannot happen, you ran it, and you reproduced it in the running app [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. It is a prompt, not a measured method, but it gives a reviewer a short way to say how strong a claim is.
+
 ## Auditing agent-written tests: Goodhart in practice
 
 Simon Willison notes that agent-written tests only help "if they don't cheat and assert true" [Source: raw/simonwillison-net-2026-feb-7-software-factory.md], and Stanford's CodeX recounts StrongDM's agents writing `return true` before invoking Goodhart's law [Source: raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md]. amluto: models are "very strongly tuned to 'succeed'", producing code that passes its own test while "a good fraction is completely wrong if you step back" [Source: raw/news-ycombinator-com-item-50645541.md]. Patrick McKenzie warns against the urge to "root your local grader or Goodhart yourself" [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md].
@@ -156,11 +163,15 @@ Review agents can be evaluated like any other model, with past changes as the te
 - **Uber** scores coding agents on 1,075 of its own merged pull requests. A patch must build, pass hidden tests, break nothing else and stay in scope before a model judges its quality. Two lessons carry over: score gaps under about 0.07 are noise on its Go tasks, and an early run "showed a model reading the solution commit" in git history, so commands such as `git log` and `git blame` are now blocked [Source: raw/UberEng-2133247173173408237.md].
 - **Pyn** grades each pull request description with a "cold read": an agent that has not seen the description describes the change from the diff, and a judge compares the two [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
 
+A single replay can be as useful as a score. Boris Cherny of Anthropic (a vendor, about its own models) describes a bug from March that "made it past every human and automated check we had". Replayed later with all of the code in view, "Opus 4.6 still missed it, and Opus 4.7, released ten weeks later, caught it" [Source: raw/borischerny-com-ai-2026-12-21-software-singularity-html.md]. This is one bug, chosen after the fact. It suggests keeping escaped bugs as test cases and rerunning them whenever the review model changes.
+
 ## Reviewer boards and adversarial reviewers
 
 One consultant runs designs past five reviewer agents (Attacker, Integrator, Night Shift, Compliance Officer, Client's Voice) who read separately and in parallel; a sixth chairs, checks that every checklist question was answered, and returns go, go after fixes, or redesign, while the human settles disagreements [Source: raw/reddit-com-r-ai-agents-comments-1yfx397-before-i-build-an-ai-system-for.md]. Commenters proposed testing the board on an old design with a known incident, making each reviewer cite the line behind a conclusion, and adding a standing dissenter, and warned that a merged verdict can launder a real disagreement [Source: raw/reddit-com-r-ai-agents-comments-1yfx397-before-i-build-an-ai-system-for.md]. In the chief-of-staff setup, a reviewer "whose job is to say no" rejected a working fix with 227 of 227 tests green because it would bill customers for a sick day as 8 hours of work [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md].
 
 Grading a reviewer on known past failures, which the commenters above proposed for the board, now ships as a tool for code review. Anthropic (a vendor, about its own product) says /eval-builder in Claude Code "finds PRs that introduced a bug you later fixed and builds a test set", runs /code-review on them and shows "which bugs it caught and which it missed"; the stated use is to test the reviewer "on your own code before you roll it out to your team" [Source: raw/ClaudeDevs-2132635379463537078.md]. The reviewer is graded on bugs that actually reached the repo.
+
+Two published skill sets show how adversarial review works in practice. pstack's `interrogate` sends several adversaries at one change and keeps a finding only "when a run proves it"; style and naming are out of scope, and it reports how many findings each adversary lost and why [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. Cursor's `thermos` runs a correctness and security reviewer beside a code quality reviewer and gives overlapping findings more weight [Source: raw/github-com-cursor-plugins-thermos.md]. Neither comes with a published catch rate or false-alarm rate.
 
 ## Comprehension debt: what review is still for
 
@@ -210,6 +221,9 @@ Osmani defines comprehension debt as "the widening gap between how much code exi
 - [raw/addyosmani-2134195032739754184.md](../raw/addyosmani-2134195032739754184.md) — having the agent run the app and walk user journeys, with replies on flakiness and cost; some replies promote products (X post)
 - [raw/ContextWindow_-2134476488334348766.md](../raw/ContextWindow_-2134476488334348766.md) — Recurva: harness edits that overfit visible feedback (X post and image of the paper's first page)
 - [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — how rarely agents in a swarm check each other (X post and image of the paper's first page)
+- [raw/github-com-cursor-plugins-pstack-review-skills.md](../raw/github-com-cursor-plugins-pstack-review-skills.md) — pstack skills for review, evidence, corrections and landing (MIT)
+- [raw/borischerny-com-ai-2026-12-21-software-singularity-html.md](../raw/borischerny-com-ai-2026-12-21-software-singularity-html.md) — Boris Cherny's essay on AI-written software (vendor employee)
+- [raw/github-com-cursor-plugins-thermos.md](../raw/github-com-cursor-plugins-thermos.md) — Cursor's two-reviewer review skill (vendor, MIT)
 
 ## Related
 
@@ -223,6 +237,8 @@ Osmani defines comprehension debt as "the widening gap between how much code exi
 - [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — false "done" reports and other failures that checks have to catch
 - [Factory Security and Governance](factory-security-and-governance.md) — keeping checks and approvals out of the agent's reach
 - [Case Studies and Implementations](case-studies-and-implementations.md) — how named factories separate checking from generating
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — these rules applied to one review bot
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — a product that leaves verification to its users
 
 ## Open Questions
 

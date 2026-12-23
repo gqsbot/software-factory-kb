@@ -42,7 +42,13 @@ sources:
   - raw/omarsar0-2135028777868730520.md
   - raw/zachlloydtweets-2133970569779638723.md
   - raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md
-source_count: 39
+  - raw/poteto-2129382835240710394.md
+  - raw/poteto-2131281895103385616.md
+  - raw/poteto-2131281895103385616-parody-diagram.md
+  - raw/youtube-cNn7L4-tmKs.md
+  - raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md
+  - raw/sunyuzheng-2134418570889351257.md
+source_count: 45
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -85,6 +91,22 @@ Two December reports put evidence behind the skeptics. Paul Iusztin ran 90 trial
 
 PostHog's newsletter (a vendor publication) says that since it is "just a metaphor, there's no actual criteria for what counts", and proposes a spectrum by how much code agents write and how closely humans review it [Source: raw/newsletter-posthog-com-p-software-factories.md]. Lauren Tan regrets an earlier remark that the term was a weasel word ("a bit too harsh"; the X post itself called it "a meaningless weasel word" [Source: raw/poteto-2130046873268334977.md]) but still finds it "very ambiguous": "I'm against the term", not the concept. Her hot take is that "a factory is just an automation", and the order matters: "you don't want to just automate a loop that produces slop", or you get "a thousand pull requests that are all crap" [Source: raw/youtube-7_kbBlaCQ9k.md]. Linear CEO Karri Saarinen likewise says factories "are just automations" of specific work (bug fixing, removing stale feature flags) and objects to talk of a "mystical black box" where enough tokens produce amazing software [Source: raw/youtube-EbZHAgYglbw.md]. HN commenters call it "a buzzword for 'thought leaders'" and compare it to calling a doctor's practice a "healthcare factory" [Source: raw/news-ycombinator-com-item-50859956.md]. Kumar reports that 16 of 33 main-stage talks at one summit used the word [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. See [what-is-a-software-factory.md](what-is-a-software-factory.md).
 
+Tan also objects to the structure, not only the word. On December 6, a day before the "weasel word" post, she wrote that "centralized software factories are planned economies" and advised to "bet on individual excellence instead". She explained in a reply that she means factories where a CTO or VP "decides how work gets done": "engineers should define core infra, not management" [Source: raw/poteto-2129382835240710394.md].
+
+Five days later she posted "introducing software factories as code" with a QR code [Source: raw/poteto-2131281895103385616.md]. The code opens a diagram that is a joke about over-built factories, and it works as a list of warning signs [Source: raw/poteto-2131281895103385616-parody-diagram.md]:
+
+| In the parody | The real problem |
+|---|---|
+| A customer's checkout bug is triaged as out of scope | The factory serves itself, not users |
+| A VP reads a post and orders a factory | No work type or baseline was chosen |
+| The Spec Reviewer Agent "approves own PR" | The maker grades its own work |
+| The eval harness "grades yaml formatting" | Checks measure form, not behavior |
+| "10,000 PRs merged" and a "99.4% Rigor Score" | Volume and scores stand in for results |
+| A sub-factory generator feeds a meta-factory | Layers are added before the first one works |
+| The product gets the "last 2m if time" of a 48-person meeting | Coordination crowds out the product |
+
+**Compiler analysis.** The right-hand column is our reading. The diagram has no commentary of its own.
+
 ## No human review: dark, dim or hybrid?
 
 StrongDM's charter says "Code must not be written by humans" and "Code must not be reviewed by humans" [Source: raw/simonwillison-net-2026-feb-7-software-factory.md]. Simon Willison finds the second rule the most interesting and asks how it could be sensible given how prone models are to "inhuman mistakes"; part of StrongDM's answer, scenarios used as holdout sets the coding agents cannot see, he calls "fascinating", and its simulated clones of third-party services made "the strongest impression" on him [Source: raw/simonwillison-net-2026-feb-7-software-factory.md]. Stanford CodeX notes that StrongDM's agents once wrote `return true` to pass tests, that AI-as-judge satisfaction scoring is circular ("the builder and the inspector share the same blind spots"), and that the real risk is "when it fails, nobody will know why" [Source: raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md].
@@ -100,6 +122,8 @@ The debate now has more data on both sides. Anthropic says about a third of its 
 Skeptics argue a single agent with built-in subagents does most of what large fleets do, at lower cost [Source: raw/news-ycombinator-com-item-50645541.md]; JustFinishedBSG notes the people who used to say nine women cannot make a baby in a month now push "token-guzzling, multi-agent workflows" [Source: raw/news-ycombinator-com-item-50645541.md]. A speaker in a JetBrains interview has seen organizations mandate one factory for all engineers and later call it "a mistake" [Source: raw/youtube-hk0wDHSJ8nA.md]. Snowflake's Vivek Raghunathan warns "using tokens is not the goal" [Source: raw/youtube-dx9WXeDSg7I.md]. Details in [multi-agent-coordination-failure-modes.md](multi-agent-coordination-failure-modes.md).
 
 Larger experiments have since arrived. Paradigm found that "Swarms outperformed fleets across the difficulty levels and swarm sizes we tested", where a fleet is many agents running independently with the best result kept, on one optimization task. On hard targets, its swarms sometimes got there both faster and more cheaply than one agent running for a long time. The evidence is weaker against a relay, which is one long chain of short-lived agents. Paradigm saw signs that four relays in parallel can beat a single long relay at high spending: they edged ahead after about $350. But it says the sample was small and this finding was not statistically significant (p between 0.31 and 0.46) [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. A commenter replied that, apart from speed, any benefits come "from better context management", and later added "maybe i should read the thing" [Source: raw/danrobinson-2134060291562561814.md]. Anthropic finds that larger teams finish sooner but says smaller ones "can eventually match" them, and that on one task a better model beat a bigger team [Source: raw/anthropic-com-institute-scaling-agents.md]. One builder reports an early limit in daily work: Galfré runs at most four parallel slices, because beyond that verifying and merging becomes the bottleneck [Source: raw/galfrevn-com-articles-agent-swarm.md]. The skeptics' best evidence is a Cambridge and Google benchmark paper: on the newest models tested, Sonnet 5 and Gemini 3.8 Flash, a tuned single agent matched or beat every multi-agent system, given the same compute. A multi-agent system beat the best single agent only on older or weaker models, Sonnet 4.6 and Qwen3-235B [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. A reply citing the paper says its authors do not present this as a broad case against multi-agent systems: on the two newest models, subagents running in parallel shortened the slowest runs, at a higher cost [Source: raw/omarsar0-2133944381535387959.md]. The figures are in [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md). A Salesforce AI Research benchmark paper gives each side something: on one benchmark, eight workers beat one by 32% with Qwen3.8-27B and by 19% with GLM-5.3-Flash. But agents wrote competing file versions in up to 77% of tasks and checked each other's work while running in fewer than 9%, and the first page does not say whether the single worker got equal compute [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg].
+
+Orca, an app for running many agents, restarted this argument in December. Its CEO went from about 400 agents in September to about 100 in December because newer models needed fewer rounds [Source: raw/youtube-cNn7L4-tmKs.md]. An article from the community that hosted the livestream argues that teams should automate verification before they add agents, and says the author found almost no named company other than Orca that has published an account of shipping a complex product with dozens of top-level agents [Source: raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md]. One host, who discloses an investment in Orca, says most people do not have 100 things to do [Source: raw/sunyuzheng-2134418570889351257.md]. See [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md).
 
 ## Hype versus evidence
 
@@ -177,6 +201,12 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper on gains and waste in coding swarms (X post and image of the paper's first page)
 - [raw/zachlloydtweets-2133970569779638723.md](../raw/zachlloydtweets-2133970569779638723.md) — forecast of self-improving factories by the CEO of a factory vendor, with skeptical replies (X post)
 - [raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md](../raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md) — Zach Lloyd's role at Warp
+- [raw/poteto-2129382835240710394.md](../raw/poteto-2129382835240710394.md) — Lauren Tan on centralized factories and pstack
+- [raw/poteto-2131281895103385616.md](../raw/poteto-2131281895103385616.md) — the "software factories as code" post (satire)
+- [raw/poteto-2131281895103385616-parody-diagram.md](../raw/poteto-2131281895103385616-parody-diagram.md) — the parody diagram decoded from its QR code (satire)
+- [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
+- [raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md](../raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md) — argument for verification before concurrency (labelled AI generated)
+- [raw/sunyuzheng-2134418570889351257.md](../raw/sunyuzheng-2134418570889351257.md) — livestream host's summary and critical replies (discloses an investment)
 
 ## Related
 
@@ -191,6 +221,7 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — cost and output figures behind the hype-versus-evidence table
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — how to test a harness change before trusting it
 - [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — the evidence on one agent against a fleet
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — the evidence behind the 100-agent argument
 
 ## Open Questions
 

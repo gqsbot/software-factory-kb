@@ -42,7 +42,10 @@ sources:
   - raw/jmwind-2133007274528379291.md
   - raw/varunshenoy_-2133673232460845221.md
   - raw/antigravity-2133353958206845109.md
-source_count: 39
+  - raw/youtube-cNn7L4-tmKs.md
+  - raw/sunyuzheng-2134418570889351257.md
+  - raw/DunNewtonLiu-2123662682910015582.md
+source_count: 42
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -82,6 +85,8 @@ last_compiled: 2026-12-22
 | Uber | Enterprise rollout and model benchmark | Over 70% of PRs attributed to agents | Company engineering post |
 | Shopify | Enterprise rollout | Bad and worst incidents per 10,000 PRs falling as PRs rise | Chart in an X post |
 | Long Lake Nexus | Platform that produces agents | Draft quotes in minutes instead of hours (company claim, no measurements) | Company post |
+| Orca (Stably AI) | Five-person product team with shared bots | About 100 agents, down from about 400 in September | CEO's livestream (notes); vendor docs |
+| Grok Bot team (Lauren Tan) | Product team with a locked-down codebase | About 11,000 PRs in a month, about 0.5% reverted | Third-party recap of a talk |
 | Google Antigravity | Agent swarms for science | 63 merged PRs across 9 simulation engines | Vendor X post |
 | Warp Factories | Commercial platform | None given | Product docs |
 | agentrail Software Factory | Open-source control plane | Not yet verified end to end | README |
@@ -184,6 +189,14 @@ Jean-Michel Lemieux posted a chart of pull requests merged a week at Shopify aga
 
 Long Lake buys and runs services businesses, and its Nexus platform turns out agents for them from shared parts: versioned YAML definitions, swappable models and harnesses, scoped credentials, queues and traces [Source: raw/varunshenoy_-2133673232460845221.md]. Examples in production include reviewing architectural drawings and processing invoices. The post claims draft quotes in minutes instead of hours and new staff productive in their first week instead of their first quarter, but gives no measurements, and it doubles as recruiting [Source: raw/varunshenoy_-2133673232460845221.md].
 
+### Orca (Stably AI)
+
+Orca's team of five builds an open-source app for running coding agents, and runs its own work through it. A few bots and the CEO manage about 100 agents: one bot ranks user feedback before the morning stand-up, one checks merged code every hour, one takes bugs from the tracker, and one reviews interface changes [Source: raw/youtube-cNn7L4-tmKs.md]. Slides from the livestream put the CEO's own output at 50 to 60 pull requests a day on average [Source: raw/sunyuzheng-2134418570889351257.md; image 2134418570889351257_0.jpg]. No defect or revert rate is given. The company makes the product, and one of the hosts who presented the case is an investor [Source: raw/sunyuzheng-2134418570889351257.md]. Details are in [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md).
+
+### Grok Bot team (Lauren Tan)
+
+By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull requests in a month, with about 227 contributors in October and about 0.5% of pull requests reverted. Tan says she shipped about 3,000 pull requests herself in the same month, and that about 70% of her tokens go to verification [Source: raw/DunNewtonLiu-2123662682910015582.md]. The team relies on strict architecture rules and lint more than on review, and reaching that level of trust took about six months [Source: raw/DunNewtonLiu-2123662682910015582.md]. A reply points out that "A bad PR can survive without a revert" [Source: raw/DunNewtonLiu-2123662682910015582.md]. The methods are covered in [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md).
+
 ## Products and toolkits
 
 **Warp Factories.** A foreman routes work items from Slack, GitHub, Linear or Jira to workers through blueprint stages (default: research, triage, planning, implementation, security checks, review) with a plan-review gate. Definitions are code under an Open Factory Spec; metrics cover spend, autonomy and adoption, with scorers, benchmarks and self-improvement proposals. Warp advises one factory per set of repositories that ship together [Source: raw/docs-warp-dev-platform-software-factory.md].
@@ -255,6 +268,9 @@ Long Lake buys and runs services businesses, and its Nexus platform turns out ag
 - [raw/jmwind-2133007274528379291.md](../raw/jmwind-2133007274528379291.md): Shopify chart of PR velocity and incidents per 10k PRs (X post)
 - [raw/varunshenoy_-2133673232460845221.md](../raw/varunshenoy_-2133673232460845221.md): Long Lake's Nexus platform for producing agents (company post)
 - [raw/antigravity-2133353958206845109.md](../raw/antigravity-2133353958206845109.md) — Google promoting agent swarms in Antigravity for science, with replies questioning the figures (vendor X post)
+- [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
+- [raw/sunyuzheng-2134418570889351257.md](../raw/sunyuzheng-2134418570889351257.md) — livestream host's summary and critical replies (discloses an investment)
+- [raw/DunNewtonLiu-2123662682910015582.md](../raw/DunNewtonLiu-2123662682910015582.md) — written recap of Lauren Tan's November 2026 talk (not a transcript)
 
 ## Related
 
@@ -269,6 +285,8 @@ Long Lake buys and runs services businesses, and its Nexus platform turns out ag
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — costs and org changes reported by these systems
 - [What Is a Software Factory?](what-is-a-software-factory.md) — definitions these cases fit, including "agent factory" in its second sense
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — the improvement loops that Anthropic, Pyn and ttul run
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — the Grok Bot team's methods
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — Orca's setup in detail
 
 ## Open Questions
 

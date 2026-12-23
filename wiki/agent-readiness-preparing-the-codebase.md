@@ -39,7 +39,9 @@ sources:
   - raw/paradigm-xyz-writing-swarm-scaling-laws.md
   - raw/addyosmani-2134195032739754184.md
   - raw/news-ycombinator-com-item-50967147.md
-source_count: 36
+  - raw/DunNewtonLiu-2123662682910015582.md
+  - raw/github-com-cursor-plugins-pstack-review-skills.md
+source_count: 38
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -93,6 +95,10 @@ A small test points the same way. Giorgio Piatti reports that with a verbose tes
 Two published prompts turn this ranking into an audit an agent can run. Eric Zakariasson's asks an agent to push guidance as high as it can go in an "Inverted Pyramid of Constraints": codebase architecture and APIs, then types, linters and CI, then agent rules and skills, then human review comments, because "mechanical constraints beat repeated review comments" [Source: raw/ericzakariasson-2132605256504955043.md]. Marcin Perlak tried a looser question first and found that the code already handled two of the agent's suggestions. The rewritten prompt demands evidence: "No cost, no recommendation", "Try to prove yourself wrong", at most five items, and an empty list counts as "a good result" [Source: raw/marcinperlak-2133181061953712202.md]. Neither post reports results from running the audit at scale.
 
 Anthropic's guide draws the same line by consequence: "if Claude gets this wrong once, can you take it back?" If not, the rule "should be a deny rule, a hook or a CI check" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. The message matters as well as the block. Galfré's hook stops `--no-verify` and tells the agent what to run instead, because "Command blocked" alone "leaves the agent looking for another way around it" [Source: raw/galfrevn-com-articles-agent-swarm.md].
+
+A written recap of Tan's November 2026 talk adds examples. In Cursor's app, timers used as quick fixes grew to 183, with comments defending them, and later agents copied the pattern. In the newer Grok Bot codebase, features live in one folder each, with strict import bans. `useEffect` is banned in product code. About 99% of comments are banned too. Lint messages tell the agent to fix the root cause [Source: raw/DunNewtonLiu-2123662682910015582.md].
+
+pstack's `correct` skill makes the habit repeatable: "A class counts once it has happened twice." Each class of mistake then goes to the highest level that can stop it, and every new check must fail on a real past mistake before it is trusted. If the bad pattern is already common, the check fails only when a change adds more [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) applies this to review findings.
 
 ## Tests and a runnable app
 
@@ -186,6 +192,8 @@ Large legacy repositories are the hard case. Böckeler doubts retrofitting a har
 - [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md) — relay and swarm experiments, over $75,000 of runs (Paradigm)
 - [raw/addyosmani-2134195032739754184.md](../raw/addyosmani-2134195032739754184.md) — a skill that teaches Claude Code how to build and launch the app; some replies promote products (X post)
 - [raw/news-ycombinator-com-item-50967147.md](../raw/news-ycombinator-com-item-50967147.md) — HN thread on Google's SpannerCG code graph, a vendor release; includes a Sourcegraph employee
+- [raw/DunNewtonLiu-2123662682910015582.md](../raw/DunNewtonLiu-2123662682910015582.md) — written recap of Lauren Tan's November 2026 talk (not a transcript)
+- [raw/github-com-cursor-plugins-pstack-review-skills.md](../raw/github-com-cursor-plugins-pstack-review-skills.md) — pstack skills for review, evidence, corrections and landing (MIT)
 
 ## Related
 
@@ -196,6 +204,7 @@ Large legacy repositories are the hard case. Böckeler doubts retrofitting a har
 - [Factory Reference Architecture](factory-reference-architecture.md) — where the codebase, tests and preview environments plug into the line
 - [What Is a Software Factory?](what-is-a-software-factory.md) — "factories are just automations" and the codebase-as-factory view
 - [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — read-then-write races and shared state that readiness rules guard against
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — turning repeated review findings into checks
 
 ## Open Questions
 

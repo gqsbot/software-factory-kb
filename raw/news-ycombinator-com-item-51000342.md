@@ -5,11 +5,14 @@ author: nreece
 date: 2026-12-22
 fetched: 2026-12-22
 type: forum-thread
-status: raw
+status: compiled
 source_method: hn_algolia_api
 points: 61
 linked_url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches
 comments_fetched: 13
+compiled_to:
+  - wiki/ai-code-review-bot-and-slop.md
+compiled_date: 2026-12-22
 ---
 
 # With models later than Claude 5.5, structured outputs might never match schema

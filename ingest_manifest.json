@@ -867,5 +867,232 @@
     "source_method": "hn_algolia_api",
     "comments": 13,
     "fetched_at": "2026-12-22T17:00:52.666Z"
+  },
+  "https://x.com/DunNewtonLiu/status/2123662682910015582?s=20": {
+    "status": "fetched",
+    "file": "raw/DunNewtonLiu-2123662682910015582.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2123655871880200192"
+    ],
+    "fetched_at": "2026-12-23T01:18:12.241Z",
+    "replies_fetched": 5
+  },
+  "https://x.com/cyiao11/status/2134271103052698104?s=20": {
+    "status": "fetched",
+    "file": "raw/cyiao11-2134271103052698104.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://mobbin.com",
+      "https://www.youtube.com/watch?v=cNn7L4-tmKs"
+    ],
+    "fetched_at": "2026-12-23T01:18:13.632Z",
+    "replies_fetched": 19
+  },
+  "https://github.com/stablyai/orca": {
+    "status": "fetched",
+    "file": "raw/stablyai-orca.md",
+    "type": "github",
+    "branch": "main",
+    "fetched_at": "2026-12-23T01:18:14.365Z"
+  },
+  "https://borischerny.com/ai/2026/12/21/software-singularity.html": {
+    "status": "fetched",
+    "file": "raw/borischerny-com-ai-2026-12-21-software-singularity-html.md",
+    "type": "article",
+    "fetched_at": "2026-12-23T01:18:15.134Z"
+  },
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches": {
+    "status": "fetched",
+    "file": "raw/platform-claude-com-docs-en-build-with-claude-structured-outputs-output-that-nev.md",
+    "type": "article",
+    "fetched_at": "2026-12-23T01:18:16.200Z"
+  },
+  "https://x.com/poteto/status/2131281895103385616?s=20": {
+    "status": "fetched",
+    "file": "raw/poteto-2131281895103385616.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [],
+    "fetched_at": "2026-12-23T01:19:50.657Z",
+    "replies_fetched": 111
+  },
+  "https://x.com/poteto/status/2129382835240710394?s=20": {
+    "status": "fetched",
+    "file": "raw/poteto-2129382835240710394.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://twitter.com/poteto/status/2121673563489140863"
+    ],
+    "fetched_at": "2026-12-23T01:19:55.066Z",
+    "replies_fetched": 109
+  },
+  "https://x.com/sunyuzheng/status/2134418570889351257?s=20": {
+    "status": "fetched",
+    "file": "raw/sunyuzheng-2134418570889351257.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://www.superlinear.academy/c/recording/orca-jinjing-live-20261218"
+    ],
+    "fetched_at": "2026-12-23T01:19:56.735Z",
+    "replies_fetched": 61
+  },
+  "https://github.com/karpathy/llm-council": {
+    "status": "fetched",
+    "file": "raw/karpathy-llm-council.md",
+    "type": "github",
+    "branch": "master",
+    "fetched_at": "2026-12-23T01:23:29.741Z"
+  },
+  "https://orca.dev/docs/activity": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-activity.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.620Z"
+  },
+  "https://orca.dev/docs/agents/codex-hot-swap": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-agents-codex-hot-swap.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.632Z"
+  },
+  "https://orca.dev/docs/agents/hooks-memory": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-agents-hooks-memory.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.636Z"
+  },
+  "https://orca.dev/docs/agents/usage-tracking": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-agents-usage-tracking.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.639Z"
+  },
+  "https://orca.dev/docs/bots/connectors": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-bots-connectors.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.642Z"
+  },
+  "https://orca.dev/docs/bots/security": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-bots-security.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.645Z"
+  },
+  "https://orca.dev/docs/bots/use-cases": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-bots-use-cases.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.648Z"
+  },
+  "https://orca.dev/docs/bots": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-bots.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.651Z"
+  },
+  "https://orca.dev/docs/cli/automations": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-cli-automations.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.656Z"
+  },
+  "https://orca.dev/docs/cli/orchestration": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-cli-orchestration.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.659Z"
+  },
+  "https://orca.dev/docs/model/worktrees": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-model-worktrees.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.697Z"
+  },
+  "https://orca.dev/docs/recipes/parallel-agents": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-recipes-parallel-agents.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.702Z"
+  },
+  "https://orca.dev/docs/remote-servers": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-remote-servers.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.705Z"
+  },
+  "https://orca.dev/docs/review/attribution": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-review-attribution.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.729Z"
+  },
+  "https://orca.dev/docs/ssh": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-ssh.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.788Z"
+  },
+  "https://orca.dev/docs/ways-to-run": {
+    "status": "fetched",
+    "file": "raw/orca-dev-docs-ways-to-run.md",
+    "type": "article",
+    "source_method": "orca_docs_raw_markdown",
+    "fetched_at": "2026-12-23T01:24:46.794Z"
+  },
+  "https://github.com/cursor/plugins/tree/main/pstack": {
+    "status": "fetched",
+    "file": "raw/github-com-cursor-plugins-pstack.md",
+    "type": "github",
+    "source_method": "git_clone",
+    "fetched_at": "2026-12-23T01:24:46.800Z"
+  },
+  "https://github.com/cursor/plugins/tree/main/pstack/skills": {
+    "status": "fetched",
+    "file": "raw/github-com-cursor-plugins-pstack-review-skills.md",
+    "type": "github",
+    "source_method": "git_clone",
+    "fetched_at": "2026-12-23T01:24:46.814Z"
+  },
+  "https://github.com/cursor/plugins/tree/main/thermos": {
+    "status": "fetched",
+    "file": "raw/github-com-cursor-plugins-thermos.md",
+    "type": "github",
+    "source_method": "git_clone",
+    "fetched_at": "2026-12-23T01:24:46.823Z"
+  },
+  "https://yage.ai/share/ade-orca-verification-before-concurrency-20261216.html": {
+    "status": "fetched",
+    "file": "raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md",
+    "type": "article",
+    "source_method": "site_markdown",
+    "fetched_at": "2026-12-23T01:24:46.830Z"
+  },
+  "https://www.youtube.com/watch?v=cNn7L4-tmKs": {
+    "status": "fetched",
+    "file": "raw/youtube-cNn7L4-tmKs.md",
+    "type": "article",
+    "source_method": "notes_from_written_recap",
+    "fetched_at": "2026-12-23T01:29:21.103Z"
   }
 }

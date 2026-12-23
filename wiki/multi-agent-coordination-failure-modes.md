@@ -24,7 +24,10 @@ sources:
   - raw/addyosmani-2134195032739754184.md
   - raw/omarsar0-2133944381535387959.md
   - raw/omarsar0-2135028777868730520.md
-source_count: 21
+  - raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md
+  - raw/orca-dev-docs-cli-orchestration.md
+  - raw/singularityhack-2135062453369127254.md
+source_count: 24
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -47,6 +50,8 @@ Other sources report the same class of collision at different layers:
 
 Whether this isolation has a cost is open. The 1,070-run author says the collisions were fixed by a set of rules together: every agent got its own checkout, run folder and data folder, could write or delete only things it had made itself, by absolute path, and left leftovers to the coordinator [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. A Salesforce AI Research paper reports that on coding benchmarks "sharing a workspace can improve scores by up to 2×" [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. The part of the paper held here does not say what the agents shared or how it handled collisions, so the two may not conflict and this is not evidence against separate checkouts. The paper is covered under [Swarms with no coordinator](#swarms-with-no-coordinator).
 
+Agents can also break each other's work without touching the same lines. An article on Orca (labelled as fully AI generated) reports a recorded case in which one agent deleted a teammate's new helper function while all 39 unit tests stayed green. It also cites the SWE-Shift benchmark, which changes the repository or the requirements in the middle of a task: GPT-6 Astra completed 67.35% of tasks normally and 24.79% after such a change [Source: raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md]. The benchmark paper is not in this knowledge base.
+
 ## Handoffs: telephone, drifting briefs, invented words
 
 In an r/AI_Agents thread on whether multi-agent setups are worth it, the original poster split research, planning and execution into three agents and ripped it out after two weeks because they "pass weird context to each other or get stuck in a loop burning tokens" [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md]. Replies converge on the cause:
@@ -62,6 +67,8 @@ Brief drift is the same failure inside one coordinator. In the 1,070-run project
 - **False completion.** Agents report "done too early, and sounding very sure about it": a "Verified" line for a test that never ran. Every report is now a claim checked against the commit, output and screenshot, and "Not verified" is acceptable; a commenter adds timestamped screenshots of real test output [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md].
 - **Zero execution.** A household agent fleet logged a task as dispatched though nothing was created, and it sat ten hours "because 'sent' was treated as 'moving'". Rule: a dispatch is not real until work is seen moving, checked within thirty minutes. Idempotence prevents double execution; liveness checks catch non-execution, "the common one" [Source: raw/reddit-com-r-ai-agents-comments-1yl157o-has-your-agent-ever-coordinated.md].
 - **Siblings.** Agents building similar things side by side can each pass their brief while producing near-identical outputs, so outputs must be compared with each other [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md].
+
+Orca's orchestration rules (vendor documentation) write several of these lessons into a protocol. A worker reports completion exactly once, with the IDs of both the task and the attempt, so a late report cannot close the wrong job. "Failed" means that the worker could not finish, not that it found problems. A coordinator may not treat a quiet worker as a dead one: "Silence, a timeout, or `unverifiable` liveness supplies no proof of exit" [Source: raw/orca-dev-docs-cli-orchestration.md].
 
 ## Loops, retries and budgets
 
@@ -113,6 +120,10 @@ Replies to the post add detail and questions [Source: raw/omarsar0-2135028777868
 - **Racing for work.** RORO writes that without the ownership and stopping rules, "a third of claims on TB2.1 were workers racing for the same work", one in eight on NL2RepoBench, and every run hit the time limit. TB2.1 and NL2RepoBench are two of the benchmarks. The first page does not show these figures.
 - **Making review someone's job.** Several people would give one agent the sole job of reviewing. One asked whether that would move the 9% figure, and another whether the paper tested a manager agent. No answer was recorded.
 - **Checks that are not agents.** Rohat Kahraman relies on "a dumb ci step" that fails the pull request when translation files do not match, because agents "don't check each other unless something forces it".
+
+### Groups repeat what everyone knows
+
+A second preprint, "More Agents, More Echo" from Zhejiang University, names a failure that grows with the team. When key facts are split across agents, the group follows the facts that all of them share. By an X post's account, 17 Gemma agents in the default setup scored 10.2%, and stayed above 91% once each agent passed on only what some recipient lacked. With Qwen3.6-Plus, the change lifted accuracy from 20.7% to 96.6% [Source: raw/singularityhack-2135062453369127254.md]. The study assumes that agents are truthful and tests only decision tasks in English. A reply asks what happens when the fact that one agent holds is wrong [Source: raw/singularityhack-2135062453369127254.md].
 
 ## One agent or a fleet?
 
@@ -202,6 +213,9 @@ Builders put their own numbers on the trade. Galfré, who merged over 200 pull r
 - [raw/omarsar0-2133944381535387959.md](../raw/omarsar0-2133944381535387959.md) — Cambridge and Google paper comparing single-agent and multi-agent systems at equal compute, with replies (X post and image of the paper's first page)
 - [raw/addyosmani-2134195032739754184.md](../raw/addyosmani-2134195032739754184.md) — a reply on worktrees sharing a port and a database, from a developer mentioning their own tool (X post)
 - [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper on swarms of up to eight coding agents without a central controller, with replies; one reply promotes ClickHouse Loom (X post and image of the paper's first page)
+- [raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md](../raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md) — argument for verification before concurrency (labelled AI generated)
+- [raw/orca-dev-docs-cli-orchestration.md](../raw/orca-dev-docs-cli-orchestration.md) — worker and dispatch rules (vendor docs)
+- [raw/singularityhack-2135062453369127254.md](../raw/singularityhack-2135062453369127254.md) — X post on the "More Agents, More Echo" preprint
 
 ## Related
 
@@ -217,6 +231,7 @@ Builders put their own numbers on the trade. Galfré, who merged over 200 pull r
 - [Case Studies and Implementations](case-studies-and-implementations.md) — the 1,070-run project and other systems these failures come from
 - [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — codebase rules that prevent some of these collisions and races
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — why coordination advice that helps a weaker model may do little for a stronger one
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — how one product handles handoffs and silent workers
 
 ## Open Questions
 

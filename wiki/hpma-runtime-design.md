@@ -24,7 +24,13 @@ sources:
   - raw/anthropic-com-institute-scaling-agents.md
   - raw/paradigm-xyz-writing-swarm-scaling-laws.md
   - raw/omarsar0-2135028777868730520.md
-source_count: 21
+  - raw/singularityhack-2135062453369127254.md
+  - raw/orca-dev-docs-bots.md
+  - raw/orca-dev-docs-bots-security.md
+  - raw/orca-dev-docs-cli-orchestration.md
+  - raw/youtube-cNn7L4-tmKs.md
+  - raw/orca-dev-docs-cli-automations.md
+source_count: 27
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -77,6 +83,8 @@ lispm's shared blackboard is the runtime-level version of the structured option 
 
 A Salesforce AI Research preprint tests part of this on coding benchmarks. Swarms of up to eight agents on frontier models lost less than 3% of their average score when they could communicate only through pull requests. The authors also report that sharing a workspace can improve scores "by up to 2×" [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. These swarms had no central controller, so the result says little about how a coordinator should brief its workers. The 2× figure is a maximum. The paper's first page, the only part held here, gives no average gain and does not say what the agents shared or how they avoided collisions, so it is not yet evidence against the per-agent checkouts in Requirement 4. See [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md).
 
+When agents do talk, what they send matters. "More Agents, More Echo", a December 2026 preprint from Zhejiang University, finds that agents in a group spend their messages on facts that the others already hold, so a fact that only one agent knows gets lost. The authors add a back-channel in which agents broadcast short fingerprints of their facts and pass on only what some recipient lacks. With Gemma, accuracy rose from 30.0% to 93.8%, with fewer tokens [Source: raw/singularityhack-2135062453369127254.md]. The tests cover decision tasks in English and assume that agents report truthfully, and this knowledge base holds an X post about the paper, not the paper. For a runtime, the lesson is to make a handoff state what is new.
+
 ## Requirement 6: verified landing
 
 Agents in a persistent swarm must not merge unverified work into shared state. lispm's second phase adds a "verified workspace merge queue", and every lispm phase itself landed only with "100% green CI" [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. The Reddit org's Production VP "didn't write the code, so it has no reason to defend it", and kept rejecting a fix (once with all 227 tests green) until a later version passed; the author still warns to believe a fix only when the person who reported the bug confirms it [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md]. See [verification-and-review.md](verification-and-review.md).
@@ -107,6 +115,22 @@ cos-kit generates systemd units for an always-on Linux VM (web UI, wake loop, lo
 | Verified landing | not described; optional PR watcher wakes workers on PR changes [Source: raw/elsehow-cos-kit.md] | verified merge queue [Source: raw/github-com-lispmachinelab-lispm-issue-221.md] | not described | Production VP reviewer [Source: raw/reddit-com-r-ai-agents-comments-1yktjca-a-teammate-reported-a-bug-at-71.md] |
 | Budgets and stalls | zero-token watchers [Source: raw/elsehow-cos-kit.md] | budget quotas, loop/stall monitor [Source: raw/github-com-lispmachinelab-lispm-issue-221.md] | not described | Loom stuck flag [Source: raw/github-com-clickhouse-loom-issue-3498.md] |
 | Human decisions | inbox UI, decision messages [Source: raw/elsehow-cos-kit.md] | calibrated escalation [Source: raw/github-com-lispmachinelab-lispm-issue-221.md] | web UI over tmux [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md] | Loom questions with precedents [Source: raw/github-com-clickhouse-loom-issue-3498.md] |
+
+### Orca's bots against the same requirements
+
+Orca is a shipping product, so it shows which of these requirements a small team meets today. All rows describe vendor documentation or the CEO's own account.
+
+| Requirement | What Orca does | Gap |
+|---|---|---|
+| 1. Persistent coordinator | A bot with a mission and memory; code goes to workers in new worktrees [Source: raw/orca-dev-docs-bots.md] | A bot stays on one computer |
+| 2. Durable memory | Plain files in the bot's folder, tidied at night by a run that has no tools [Source: raw/orca-dev-docs-bots-security.md] | Files, not an event log |
+| 3. Tasks and claims | Runs, tasks and dispatches; a result must carry both task and dispatch IDs [Source: raw/orca-dev-docs-cli-orchestration.md] | Marked experimental |
+| 5. Communication | Items reassigned between bots with links and comments [Source: raw/orca-dev-docs-bots.md] | Bots also talk directly [Source: raw/youtube-cNn7L4-tmKs.md] |
+| 6. Verified landing | Left to each team [Source: raw/youtube-cNn7L4-tmKs.md] | No built-in verification |
+| 7. Budgets and stalls | A precheck skips scheduled runs unless a command succeeds [Source: raw/orca-dev-docs-cli-automations.md]; a circuit breaker can fail a task whose workers exit without reporting [Source: raw/orca-dev-docs-cli-orchestration.md] | No spending cap found in the pages held here |
+| 8. Human inbox | "Needs you" and "Waiting" [Source: raw/orca-dev-docs-bots.md] | Can still overflow |
+
+[Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) covers the product in detail.
 
 ## Safety boundary
 
@@ -141,6 +165,12 @@ The letter warns that keeping agent swarms from going rogue is hard and gives re
 - [raw/anthropic-com-institute-scaling-agents.md](../raw/anthropic-com-institute-scaling-agents.md) — Anthropic's internal data on agent teams (vendor, about itself)
 - [raw/paradigm-xyz-writing-swarm-scaling-laws.md](../raw/paradigm-xyz-writing-swarm-scaling-laws.md) — relay and swarm experiments, over $75,000 of runs (Paradigm)
 - [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper: pull-request-only communication and shared workspaces in coding swarms (X post and image of the paper's first page)
+- [raw/singularityhack-2135062453369127254.md](../raw/singularityhack-2135062453369127254.md) — X post on the "More Agents, More Echo" preprint
+- [raw/orca-dev-docs-bots.md](../raw/orca-dev-docs-bots.md) — what an Orca bot is (vendor docs)
+- [raw/orca-dev-docs-bots-security.md](../raw/orca-dev-docs-bots-security.md) — bot permissions and enforced limits (vendor docs)
+- [raw/orca-dev-docs-cli-orchestration.md](../raw/orca-dev-docs-cli-orchestration.md) — worker and dispatch rules (vendor docs)
+- [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
+- [raw/orca-dev-docs-cli-automations.md](../raw/orca-dev-docs-cli-automations.md) — schedules and prechecks (vendor docs)
 
 ## Related
 
@@ -152,6 +182,7 @@ The letter warns that keeping agent swarms from going rogue is hard and gives re
 - [Factory Security and Governance](factory-security-and-governance.md) — least privilege and rogue-swarm controls
 - [Case Studies and Implementations](case-studies-and-implementations.md) — GRIMM, cos-kit, lispm as cases
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — fleet skepticism and the one-agent-versus-swarm debate
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — a product that meets part of these requirements
 
 ## Open Questions
 

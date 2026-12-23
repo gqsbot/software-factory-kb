@@ -36,7 +36,9 @@ sources:
   - raw/HowToPrompt__-2135020908515307987.md
   - raw/donnfelker-2134319178139984258.md
   - raw/omarsar0-2135028777868730520.md
-source_count: 33
+  - raw/youtube-cNn7L4-tmKs.md
+  - raw/poteto-2129382835240710394.md
+source_count: 35
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -90,6 +92,8 @@ Tuning can even become a handicap. In a benchmark from a Google paper, a harness
 Donn Felker applies the argument to the factory itself. Felker says their own background-agent and agent-team systems "got wiped out the very next month by something from the frontier models", and predicts that models will get so good "that you won’t need a software factory". In replies Felker narrows this: "I’m not saying it’s useless", only that attention will move elsewhere, and factory products that work across vendors' models are "coming very soon" [Source: raw/donnfelker-2134319178139984258.md]. The other replies are covered in [Criticisms and Open Debates](criticisms-and-open-debates.md).
 
 Some teams now plan around churn. Boris Cherny describes colleagues "deferring work to the future, when newer models will be able to do the work more easily", and calls it "Tech Credit" [Source: raw/bcherny-2133385146942529738.md]. One reply draws the line that this KB's other sources suggest: deferring brittle prompt hacks makes sense, but evals, guardrails and permissions built today gain value with each better model [Source: raw/bcherny-2133385146942529738.md].
+
+Two more builders report the same decay. Orca's CEO cut from about 400 agents to about 100 between September and December, because one run of a newer model now matches many rounds of a multi-model council. Her company also spent one to two years on AI testing before the next model did it better [Source: raw/youtube-cNn7L4-tmKs.md]. Lauren Tan calls her own skill pack "a disappearing plugin", "a temporary patch until the models naturally do these things" [Source: raw/poteto-2129382835240710394.md].
 
 ## Harness-independent project state
 
@@ -145,6 +149,8 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 - [raw/HowToPrompt__-2135020908515307987.md](../raw/HowToPrompt__-2135020908515307987.md) — a harness tuned for one model scoring below an untuned one on another (X post on a Google paper)
 - [raw/donnfelker-2134319178139984258.md](../raw/donnfelker-2134319178139984258.md) — prediction that models will absorb software factories (X post)
 - [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — communication guidance that helped a weaker swarm far more than stronger ones (X post and image of the paper's first page)
+- [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
+- [raw/poteto-2129382835240710394.md](../raw/poteto-2129382835240710394.md) — Lauren Tan on centralized factories and pstack
 
 ## Related
 
@@ -159,6 +165,8 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 - [Factory Security and Governance](factory-security-and-governance.md) — the boundary rules that stay when other scaffolding goes
 - [Case Studies and Implementations](case-studies-and-implementations.md) — factories that were rebuilt or abandoned
 - [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — coordination advice that helps weaker models more than stronger ones
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — skills expected to fade, checks expected to last
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — why the council shrank
 
 ## Open Questions
 

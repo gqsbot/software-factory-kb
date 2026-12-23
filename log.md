@@ -151,3 +151,43 @@ Append-only log of all operations.
 - **2026-12-22T17:00:39.397Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/zachlloydtweets/status/2134695330205810864 → raw/zachlloydtweets-2134695330205810864.md (58 replies)
 - **2026-12-22T17:00:52.666Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=51000342 → raw/news-ycombinator-com-item-51000342.md
 - **2026-12-22T17:00:52.669Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-23T01:18:12.241Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/DunNewtonLiu/status/2123662682910015582?s=20 → raw/DunNewtonLiu-2123662682910015582.md (5 replies)
+- **2026-12-23T01:18:12.247Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-23T01:18:13.633Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/cyiao11/status/2134271103052698104?s=20 → raw/cyiao11-2134271103052698104.md (19 replies)
+- **2026-12-23T01:18:13.636Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-23T01:18:14.365Z** — Ingested GitHub: https://github.com/stablyai/orca → raw/stablyai-orca.md
+- **2026-12-23T01:18:14.369Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-23T01:18:15.135Z** — Ingested web article: https://borischerny.com/ai/2026/12/21/software-singularity.html → raw/borischerny-com-ai-2026-12-21-software-singularity-html.md
+- **2026-12-23T01:18:15.139Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-23T01:18:16.201Z** — Ingested web article: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches → raw/platform-claude-com-docs-en-build-with-claude-structured-outputs-output-that-nev.md
+- **2026-12-23T01:18:16.205Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-23T01:19:50.658Z** — Ingested tweet via x_api_v2_text: https://x.com/poteto/status/2131281895103385616?s=20 → raw/poteto-2131281895103385616.md (111 replies)
+- **2026-12-23T01:19:50.661Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-23T01:19:55.067Z** — Ingested tweet via x_api_v2_text: https://x.com/poteto/status/2129382835240710394?s=20 → raw/poteto-2129382835240710394.md (109 replies)
+- **2026-12-23T01:19:55.074Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-23T01:19:56.735Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/sunyuzheng/status/2134418570889351257?s=20 → raw/sunyuzheng-2134418570889351257.md (61 replies)
+- **2026-12-23T01:19:56.739Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-23T01:23:29.741Z** — Ingested GitHub: https://github.com/karpathy/llm-council → raw/karpathy-llm-council.md
+- **2026-12-23T01:23:29.744Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs- **2026-12-23T01:24:46.622Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/activity → raw/orca-dev-docs-activity.md
+- **2026-12-23T01:24:46.633Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/agents/codex-hot-swap → raw/orca-dev-docs-agents-codex-hot-swap.md
+- **2026-12-23T01:24:46.636Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/agents/hooks-memory → raw/orca-dev-docs-agents-hooks-memory.md
+- **2026-12-23T01:24:46.639Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/agents/usage-tracking → raw/orca-dev-docs-agents-usage-tracking.md
+- **2026-12-23T01:24:46.642Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/bots/connectors → raw/orca-dev-docs-bots-connectors.md
+- **2026-12-23T01:24:46.645Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/bots/security → raw/orca-dev-docs-bots-security.md
+- **2026-12-23T01:24:46.648Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/bots/use-cases → raw/orca-dev-docs-bots-use-cases.md
+- **2026-12-23T01:24:46.651Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/bots → raw/orca-dev-docs-bots.md
+- **2026-12-23T01:24:46.656Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/cli/automations → raw/orca-dev-docs-cli-automations.md
+- **2026-12-23T01:24:46.659Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/cli/orchestration → raw/orca-dev-docs-cli-orchestration.md
+- **2026-12-23T01:24:46.697Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/model/worktrees → raw/orca-dev-docs-model-worktrees.md
+- **2026-12-23T01:24:46.702Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/recipes/parallel-agents → raw/orca-dev-docs-recipes-parallel-agents.md
+- **2026-12-23T01:24:46.705Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/remote-servers → raw/orca-dev-docs-remote-servers.md
+- **2026-12-23T01:24:46.729Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/review/attribution → raw/orca-dev-docs-review-attribution.md
+- **2026-12-23T01:24:46.788Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/ssh → raw/orca-dev-docs-ssh.md
+- **2026-12-23T01:24:46.794Z** — Ingested article via orca_docs_raw_markdown: https://orca.dev/docs/ways-to-run → raw/orca-dev-docs-ways-to-run.md
+- **2026-12-23T01:24:46.800Z** — Ingested github via git_clone: https://github.com/cursor/plugins/tree/main/pstack → raw/github-com-cursor-plugins-pstack.md
+- **2026-12-23T01:24:46.814Z** — Ingested github via git_clone: https://github.com/cursor/plugins/tree/main/pstack/skills → raw/github-com-cursor-plugins-pstack-review-skills.md
+- **2026-12-23T01:24:46.823Z** — Ingested github via git_clone: https://github.com/cursor/plugins/tree/main/thermos → raw/github-com-cursor-plugins-thermos.md
+- **2026-12-23T01:24:46.830Z** — Ingested article via site_markdown: https://yage.ai/share/ade-orca-verification-before-concurrency-20261216.html → raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md
+- **2026-12-23T01:29:21.103Z** — Added raw/youtube-cNn7L4-tmKs.md (notes from a written recap, no transcript available) and raw/poteto-2131281895103385616-parody-diagram.md (satire, decoded from the QR code in the post).
+
+- **2026-12-23T01:37:28Z** — Compiled 36 sources into 16 articles: 2 new (ai-code-review-bot-and-slop, persistent-bot-workspaces-orca), 14 updated, plus README.md and outputs/build-brief-code-review-bot-and-bot-workspace.md. Health: 0 errors, 3 citation-density warnings, 11 info.

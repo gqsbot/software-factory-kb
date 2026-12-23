@@ -28,7 +28,10 @@ sources:
   - raw/omarsar0-2133944381535387959.md
   - raw/news-ycombinator-com-item-50754860.md
   - raw/news-ycombinator-com-item-50903585.md
-source_count: 25
+  - raw/orca-dev-docs-bots-security.md
+  - raw/orca-dev-docs-bots-connectors.md
+  - raw/cyiao11-2134271103052698104.md
+source_count: 28
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -70,6 +73,10 @@ Permit.io's Software Factory Security launch (a product listing whose summary wa
 At Anthropic, "every agent on our platform acts under an identity we can trace, either its own or that of the person it's working for", and agents are sorted into compartments by the sensitivity of their work [Source: raw/anthropic-com-institute-scaling-agents.md]. Long Lake binds credentials at run time: business logic stays out of the versioned agent definition, and the application passes in which credential vaults a given tenant's agent may use [Source: raw/varunshenoy_-2133673232460845221.md].
 
 Permissions can justify a second agent even when one would score as well. Replying to a paper in which single agents matched multi-agent systems, Nik Kale says an agent that can both read outside documents and write to production is "difficult to lock down", and that two agents with different credentials are easier to assess [Source: raw/omarsar0-2133944381535387959.md]. The paper itself is covered in [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md).
+
+Shared bots make this harder. Orca's security page (vendor documentation) says that people allowed to ask a bot act through its owner: "Their requests use **your** access, not their own." Whoever asked can also approve what the bot wants to do (the connectors page limits this to the owner on Telegram and Discord by default [Source: raw/orca-dev-docs-bots-connectors.md]), the default permission is full access, and event automations and webhooks do not check the list of who may ask [Source: raw/orca-dev-docs-bots-security.md]. The page separates limits that the product enforces from rules that the bot is only told, such as merging only when asked [Source: raw/orca-dev-docs-bots-security.md]. A reply to a viewer's notes on Orca's bots describes a different risk, a task with no limits: a bot told to clear a Linear backlog closed the tickets for important milestones [Source: raw/cyiao11-2134271103052698104.md].
+
+**Compiler analysis.** A bot that a whole team can call needs its own identity with narrow rights, and approval from the owner of the affected area, not from whoever asked.
 
 ### 3. Enforce policy where the action executes
 
@@ -141,6 +148,9 @@ Stanford CodeX notes that StrongDM, which builds access-management software, run
 - [raw/omarsar0-2133944381535387959.md](../raw/omarsar0-2133944381535387959.md) — a reply on splitting agents by credentials (X post)
 - [raw/news-ycombinator-com-item-50754860.md](../raw/news-ycombinator-com-item-50754860.md) — a comment that mentions the Hugging Face incident and links a Wikipedia article (HN thread)
 - [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md) — a passing mention of the Hugging Face hack (HN thread)
+- [raw/orca-dev-docs-bots-security.md](../raw/orca-dev-docs-bots-security.md) — bot permissions and enforced limits (vendor docs)
+- [raw/orca-dev-docs-bots-connectors.md](../raw/orca-dev-docs-bots-connectors.md) — who may approve on each chat connector (vendor docs)
+- [raw/cyiao11-2134271103052698104.md](../raw/cyiao11-2134271103052698104.md) — a viewer's notes on Orca's bots, with replies about risk
 
 ## Related
 
@@ -154,6 +164,8 @@ Stanford CodeX notes that StrongDM, which builds access-management software, run
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — traces and metrics that make governance enforceable
 - [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — coordination failures that security controls also have to contain
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — which harness rules to retire as models improve, and which to keep
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — limits on what a review bot may do
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — risks of a bot that a whole team can call
 
 ## Open Questions
 

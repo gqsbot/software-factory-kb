@@ -1,16 +1,17 @@
 ---
 title: "Knowledge Base Index"
 type: index
-generated: 2026-12-22
+generated: 2026-12-23
 ---
 
 # Knowledge Base Index
 
-**15 articles** | Last generated: 2026-12-22
+**17 articles** | Last generated: 2026-12-23
 
 ## Articles
 
 - **[Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md)** — Before a factory can run unattended, the repository has to be something agents can safely extend. Several sources treat the codebase as both the agent...
+- **[Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)** — A review bot has two jobs: find changes that break something, and notice mistakes that keep coming back so that the codebase can rule them out. The se...
 - **[Case Studies and Implementations](case-studies-and-implementations.md)** — **Compiler analysis.** This catalog covers many, but not all, of the software factories and HPMA (highly persistent multi-agent) systems named in the
 - **[Criticisms and Open Debates](criticisms-and-open-debates.md)** — The software factory idea draws criticism on five fronts: practitioners who built one and found the handoff back to the human broken; skeptics who say...
 - **[Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md)** — Factory economics in the sources look like this: inference spend per engineer is high and climbing (from hundreds of dollars per task to seven figures...
@@ -22,14 +23,21 @@ generated: 2026-12-22
 - **[HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md)** — HPMA (highly persistent multi-agent models) is a term coined in Situational Awareness LP's Letter 5 (24 November 2026), an investor letter from Leopol...
 - **[Human Attention and Approval Gates](human-attention-and-approval-gates.md)** — Every published factory reports the same shift: agents produce changes faster than people can review, approve and understand them, so human attention,...
 - **[Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md)** — When coding agents work side by side, the failures practitioners report are rarely about reasoning quality. They happen at the seams: shared files and...
+- **[Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)** — Orca is an open-source (MIT) desktop app for running many coding agents, made by Stably AI. About a month before a December 18 livestream it added bot...
 - **[The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md)** — The inner loop ships software; the outer loop improves the factory that ships it (Warp's phrasing, as recorded in the research dump [Source: raw/last3...
 - **[Verification and Review](verification-and-review.md)** — Once agents write most of the code, the limit on a software factory is how fast and how honestly its output can be verified, not how fast it can be ge...
 - **[What Is a Software Factory?](what-is-a-software-factory.md)** — "Software factory" has no agreed definition. Across the sources it names some mix of four things: a queue of work items, coding agents running in isol...
 
 ## By Tag
 
+### activity-center
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)
+
 ### adoption
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md)
+
+### adversarial-review
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)
 
 ### agent-as-judge
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md)
@@ -45,6 +53,9 @@ generated: 2026-12-22
 
 ### agents-md
 - [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md)
+
+### ai-slop
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)
 
 ### approval
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md)
@@ -62,6 +73,9 @@ generated: 2026-12-22
 ### bitter-lesson
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md)
 
+### bot-workspace
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)
+
 ### bottleneck
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md)
 
@@ -77,6 +91,7 @@ generated: 2026-12-22
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md)
 
 ### code-review
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md)
 - [Verification and Review](verification-and-review.md)
 
@@ -194,6 +209,13 @@ generated: 2026-12-22
 ### least-privilege
 - [Factory Security and Governance](factory-security-and-governance.md)
 
+### lint
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)
+
+### llm-council
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)
+
 ### maintenance
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md)
 
@@ -228,18 +250,28 @@ generated: 2026-12-22
 - [HPMA Runtime Design](hpma-runtime-design.md)
 - [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md)
 
+### multi-machine
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)
+
 ### observability
 - [Factory Reference Architecture](factory-reference-architecture.md)
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md)
 
+### orca
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)
+
 ### orchestration
 - [Factory Reference Architecture](factory-reference-architecture.md)
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)
 
 ### org-design
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md)
 
 ### outer-loop
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md)
+
+### persistent-bots
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)
 
 ### playbook
 - [Getting Started Playbook: Building Your First Software Factory](getting-started-playbook.md)
@@ -249,6 +281,12 @@ generated: 2026-12-22
 
 ### prompt-injection
 - [Factory Security and Governance](factory-security-and-governance.md)
+
+### pstack
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)
+
+### review-bot
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)
 
 ### rogue-swarms
 - [Factory Security and Governance](factory-security-and-governance.md)
@@ -298,6 +336,9 @@ generated: 2026-12-22
 ### task-dag
 - [HPMA Runtime Design](hpma-runtime-design.md)
 
+### team-chat
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md)
+
 ### testing
 - [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md)
 - [Verification and Review](verification-and-review.md)
@@ -306,6 +347,7 @@ generated: 2026-12-22
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md)
 
 ### verification
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)
 - [Verification and Review](verification-and-review.md)
 
 ### wip-limits

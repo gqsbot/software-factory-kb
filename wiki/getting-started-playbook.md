@@ -38,7 +38,10 @@ sources:
   - raw/omarsar0-2135028777868730520.md
   - raw/zachlloydtweets-2133970569779638723.md
   - raw/github-com-svg153-canvas-software-factory-issue-470.md
-source_count: 35
+  - raw/orca-dev-docs-bots.md
+  - raw/orca-dev-docs-bots-security.md
+  - raw/youtube-cNn7L4-tmKs.md
+source_count: 38
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -78,6 +81,8 @@ Build a single agent loop for the chosen work type and put verification outside 
 Make the gate mechanical where you can. With Claude Code, a stop hook that exits with code 2 sends the agent back to work; any other non-zero code lets it finish, a detail that replies to the guide's announcement also stress [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md] [Source: raw/ClaudeDevs-2133677663692947473.md]. The script must also write the failure to stderr, the error output stream, because that is what the agent reads when it is sent back [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md] [Source: raw/addyosmani-2134453729986560380.md; image 2134453729986560380_0.jpg]. Addy Osmani advises quick checks that finish in under a minute, are skipped when no code changed and run at most three times in a row. Osmani also suggests asking Claude to break a test on purpose and show that the hook sends it back to fix it [Source: raw/addyosmani-2134453729986560380.md]. A cap also means that the agent can stop with checks still failing. The Claude Code team's own hook gives up after three tries, and its guide says to run the checks once more before you merge [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Have a person approve the acceptance tests, then block the agent from editing them [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Neither the hook nor the block applies everywhere. In Claude Code Projects, a coordinator session starts a thread for each task, and threads that run in the cloud do not load the repository's hooks or deny rules. Run the same checks in CI (continuous integration) on every pull request to cover them [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
 Claude Code hooks run outside its sandbox, the feature that limits which files and hosts a command can reach. On your own machine, the tests that a hook starts are therefore not held back by it. For this reason, the longer example hooks in Anthropic's guide run their checks only in cloud sessions. The guide's short first example has no such guard [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+
+A code review bot fits this step well, because it adds a gate without giving an agent write access. Start with a reviewer that only reads, reports privately, and has been tested on bugs you already fixed. [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) gives the design, and the [build brief](../outputs/build-brief-code-review-bot-and-bot-workspace.md) turns it into milestones.
 
 ## Step 3: Add a queue, a coordinator and a WIP limit
 
@@ -127,6 +132,8 @@ Persistent, always-on coordinators make sense once work spans days and many agen
 - **Signal:** agents resume after restarts without re-deriving state, and costs stay inside budget.
 - **Details:** [hpma-highly-persistent-multi-agent-models.md](hpma-highly-persistent-multi-agent-models.md), [hpma-runtime-design.md](hpma-runtime-design.md).
 
+Orca's bots are a current example of this step in a product: a folder with a mission and memory, a schedule, and workers in separate worktrees [Source: raw/orca-dev-docs-bots.md] [Source: raw/orca-dev-docs-bots-security.md]. Its CEO was already running about 400 agents at once in September, about two months before the bots launched, and the team is still moving to them [Source: raw/youtube-cNn7L4-tmKs.md]. [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) lists what is worth copying first.
+
 ## Step 8: Plan for rot and rebuilds
 
 Steve Yegge reports that his factories turn into "garbage mountain every single time" and that he had to "burn the whole thing to the ground a couple times" [Source: raw/youtube-SRhXgeNluIk.md]. Addy Osmani warns of comprehension debt, "the widening gap between how much code exists and how much any human still understands" [Source: raw/addyosmani-com-blog-software-factories.md]. Keep scaffolding thin, keep project state in plain files outside any one model or harness, and schedule pruning.
@@ -149,6 +156,8 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 | Treating the factory as permanent | Models outgrow scaffolding and code rots | 8 |
 | Building a factory with no baseline | A plain session may be cheaper and as good | 0 |
 | Judging by PR count or rates per PR | Smaller PRs raise the count and lower the rate with no real change | 5 |
+| Building factories that build factories | More layers and scores while the product waits; see the [parody diagram](criticisms-and-open-debates.md) | 0, 8 |
+| A review bot that comments on everything | People stop reading it, so real findings are missed | 2 |
 
 ## Sources
 
@@ -187,6 +196,9 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/omarsar0-2133944381535387959.md](../raw/omarsar0-2133944381535387959.md) — Cambridge and Google paper: tune one agent before adding more (X post and image of the paper's first page)
 - [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — Salesforce AI Research paper: ownership and stopping rules save tokens (X post and image of the paper's first page)
 - [raw/zachlloydtweets-2133970569779638723.md](../raw/zachlloydtweets-2133970569779638723.md) — replies on keeping evals out of the factory's reach, under a forecast by the CEO of Warp, a factory vendor (X post)
+- [raw/orca-dev-docs-bots.md](../raw/orca-dev-docs-bots.md) — what an Orca bot is (vendor docs)
+- [raw/orca-dev-docs-bots-security.md](../raw/orca-dev-docs-bots-security.md) — bot permissions and enforced limits (vendor docs)
+- [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
 
 ## Related
 
@@ -204,6 +216,8 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — the rot and rebuilds behind Step 8
 - [Case Studies and Implementations](case-studies-and-implementations.md) — the systems these steps are drawn from
 - [Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md) — what a factory costs and how roles change
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — the first gate to build in Step 2
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — what to copy when Step 7 comes
 
 ## Open Questions
 

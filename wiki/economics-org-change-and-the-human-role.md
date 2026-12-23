@@ -33,7 +33,10 @@ sources:
   - raw/build-2132587857533690062.md
   - raw/bcherny-2133385146942529738.md
   - raw/omarsar0-2133944381535387959.md
-source_count: 30
+  - raw/youtube-cNn7L4-tmKs.md
+  - raw/borischerny-com-ai-2026-12-21-software-singularity-html.md
+  - raw/bcherny-2135160262756123032.md
+source_count: 33
 status: draft
 last_compiled: 2026-12-22
 ---
@@ -64,6 +67,8 @@ Yegge's summary: "every problem is a fuel problem". Smarter agents, more agents 
 Cost control is mostly about routing and planning. Paul Iusztin found that with a weak plan "Sonnet on high reasoning out-cost Opus on the same task", because "total cost is tokens × price, not model tier" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. JetBrains CEO Kirill Skrygan expects "token pressure" for years because factories and 24/7 meta-agents grow consumption faster than hardware efficiency; he argues labs whose main revenue is cloud compute care about customers' token efficiency only because open models and cost-conscious buyers force them to (otherwise it would be "turkeys vote for Thanksgiving") [Source: raw/youtube-hk0wDHSJ8nA.md]. Buetow expects hard guardrails to persist partly because they let cheaper open-weight models do the work [Source: raw/youtube-tnokpn0xs8c.md]. An X post claims a factory gives "full transparency of where the AI tokens are going" (research dump only) [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md].
 
 Measured data now backs the routing advice. Uber scored 19 models on 1,075 tasks taken from its own merged pull requests and concluded that "List price doesn't tell you what a task costs": one model lists at twice the price of another and costs less per task because it reads about half as many tokens. On the Go repository, the only one where effort levels were compared (363 of the 1,075 tasks), Opus 5.5 at medium effort scored within the margin of error of its best setting "at a seventh of the cost". The judge is itself a Claude model, and results are as of 7 November 2026 [Source: raw/UberEng-2133247173173408237.md]. Galfré starts every task on the model that uses the least of their subscription quota and moves it up a ladder only after failure. A ledger values the usage at list prices and stops new runs at 25 dollars per repository, so the cap is not an actual bill [Source: raw/galfrevn-com-articles-agent-swarm.md]. The number of agents matters too. In a Cambridge and Google benchmark paper, a single tuned agent on the newest models tested, Sonnet 5 and Gemini 3.8 Flash, matched or beat the benchmark scores of every multi-agent system given the same compute, usually for less money and at best for a third of the cost. A multi-agent system outscored the best single agent only on older or weaker models, Sonnet 4.6 and Qwen3-235B [Source: raw/omarsar0-2133944381535387959.md; image 2133944381535387959_0.jpg]. See [multi-agent-coordination-failure-modes.md](multi-agent-coordination-failure-modes.md).
+
+Running many agents all day costs real money even for a tiny team. Orca's CEO says that her usage would come to at least tens of thousands of dollars a month at API prices; she runs it on subscriptions and did not say how many [Source: raw/youtube-cNn7L4-tmKs.md].
 
 ## More code, not proportionally more delivery
 
@@ -111,6 +116,8 @@ Matan Grinberg (Factory) says "over the next 6 to 12 months, every piece of soft
 
 - **Deferring work to the next model.** Boris Cherny of Claude Code sees colleagues punting features a month or two until a better model can build them, and calls it "Tech Credit", "kind of the opposite of tech debt". Cherny's own "less generous interpretation is that we (engineers) are becoming lazier" [Source: raw/bcherny-2133385146942529738.md].
 
+- **From coding to stating what to build.** In a December 2026 essay, Boris Cherny of Anthropic (a vendor) writes that Claude now writes nearly 100% of the code merged there, and that "most of the work it takes to build software is no longer the coding; rather, it is articulating what should be built" [Source: raw/borischerny-com-ai-2026-12-21-software-singularity-html.md]. The figures are the company's own. One reply to the announcement asks for a different chart: "the percentage of that code anyone on the team still understands" [Source: raw/bcherny-2135160262756123032.md].
+
 ## Mental load
 
 Stryker built a 300,000-line product alone in five months: "The agents did not make the hard part easier. They made it the only part," and it was "exhausting" [Source: raw/drawsolve-com-blog-building-with-ai.md]. The HN thread on his post is full of agreement: "an absolute onslaught of tough calls and trade-offs" (fathermarz); "my brain is fried by 2pm" (Jasonsf737); a day that is "one huge ring buffer of context switching" (soniczentropy); switching across about four projects making only hard decisions (jjav); decision fatigue like moving into management (x3haloed) [Source: raw/news-ycombinator-com-item-50754860.md]. patio11, quoted in the letter, says GRIMM "barely feels like software engineering but I end the day intellectually spent" [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. An Ask HN on impostor syndrome describes an engineer who no longer knows "how the code base truly works" [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md], and Kumar says his factory removed "the dopamine" of watching a feature work [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md].
@@ -147,6 +154,9 @@ Stryker built a 300,000-line product alone in five months: "The agents did not m
 - [raw/build-2132587857533690062.md](../raw/build-2132587857533690062.md): Grok Build's post on redesigning the SDLC (vendor)
 - [raw/bcherny-2133385146942529738.md](../raw/bcherny-2133385146942529738.md): "Tech Credit": deferring work to future models (X post)
 - [raw/omarsar0-2133944381535387959.md](../raw/omarsar0-2133944381535387959.md) — cost of single-agent against multi-agent systems on benchmarks (X post and image of the paper's first page)
+- [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
+- [raw/borischerny-com-ai-2026-12-21-software-singularity-html.md](../raw/borischerny-com-ai-2026-12-21-software-singularity-html.md) — Boris Cherny's essay on AI-written software (vendor employee)
+- [raw/bcherny-2135160262756123032.md](../raw/bcherny-2135160262756123032.md) — the X post announcing the essay, with replies
 
 ## Related
 
@@ -156,6 +166,7 @@ Stryker built a 300,000-line product alone in five months: "The agents did not m
 - [HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md) — the letter's usage claims with caveats
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — token transparency and cost metrics as factory-improvement signals
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — hype versus measured results
+- [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — what a five-person team with 100 agents looks like
 
 ## Open Questions
 
