@@ -129,3 +129,8 @@ https://github.com/cursor/plugins/tree/main/pstack
 https://github.com/cursor/plugins/tree/main/pstack/skills
 https://github.com/cursor/plugins/tree/main/thermos
 https://yage.ai/share/ade-orca-verification-before-concurrency-20261216.html
+https://news.ycombinator.com/item?id=51019266
+https://news.ycombinator.com/item?id=50992330
+https://x.com/ClaudeDevs/status/2135437432845750523
+https://x.com/warpdotdev/status/2135441975000314037
+https://x.com/maxvonhippel/status/2135157152654508084
