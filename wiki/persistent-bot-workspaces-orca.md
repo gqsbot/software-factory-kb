@@ -27,9 +27,12 @@ sources:
   - raw/karpathy-llm-council.md
   - raw/github-com-cursor-plugins-pstack-review-skills.md
   - raw/docs-warp-dev-platform-software-factory.md
-source_count: 24
+  - raw/anthropic-com-research-redesigning-source-control.md
+  - raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
+  - raw/bcherny-2135821781680509089.md
+source_count: 27
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Persistent Bot Workspaces: Orca and What to Copy
@@ -61,6 +64,14 @@ A viewer's notes and summary cards, together with notes on the livestream, show 
 The triage bot was bad at first. It ranked an unused feature above urgent work, and the team corrected it item by item until it understood the business [Source: raw/youtube-cNn7L4-tmKs.md]. Plan for that training period.
 
 The UX bot's soul file shows what good standing instructions look like. It must show three or four options side by side including the current state, get approval on a mock-up before a worker starts, stop after two to four review rounds and escalate, and "report the exact error, never fall back to Opus silently" when the model it was told to use is unavailable [Source: raw/cyiao11-2134271103052698104.md].
+
+### The same idea at Anthropic: one bot per component
+
+Anthropic's source control team gives each part of its system a "superfan": a Claude in its own Slack channel, told to be "obsessively focused on the health of a single component". It can read telemetry and logs, and the team says it notices "subtle and novel issues" that normal alerts miss. The alerts stay on [Source: raw/anthropic-com-research-redesigning-source-control.md]. One engineer ran a long session for months that watched a single CI service and spoke up when its backlog passed 50,000 jobs. It kept the history of earlier fixes, and often argued for the redesign that the team finally did [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md]. Both posts describe a tool that the company sells, and neither counts false alarms.
+
+Boris Cherny's weekly jobs suggest a first list for a maintenance bot: delete dead code, look for crashes with random input, inline shipped experiments, fix flaky tests, speed up CI, shrink bundles and keep docs current [Source: raw/bcherny-2135821781680509089.md]. A commenter adds a check to run first: look for an open fix, or weekly jobs may open overlapping pull requests for the same failure [Source: raw/bcherny-2135821781680509089.md].
+
+**Compiler analysis.** A narrow job and a data source to read are what these bots share. The CI session also had a clear threshold for speaking up, which is worth copying. That is a safer first bot than one that looks for any work it can find.
 
 ## Two ways to make decisions cheaper
 
@@ -218,6 +229,9 @@ Orca's license allows reuse of its code [Source: raw/stablyai-orca.md]. The `llm
 - [raw/karpathy-llm-council.md](../raw/karpathy-llm-council.md): the three-stage council
 - [raw/github-com-cursor-plugins-pstack-review-skills.md](../raw/github-com-cursor-plugins-pstack-review-skills.md): `arena`, a council for code
 - [raw/docs-warp-dev-platform-software-factory.md](../raw/docs-warp-dev-platform-software-factory.md): a commercial product with a Teams integration (vendor docs)
+- [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md): "superfan" bots that each watch one component (vendor)
+- [raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md](../raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md): a long-running session that watched one service (vendor)
+- [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md): Boris Cherny's weekly maintenance jobs, with a reply on overlapping fixes
 
 ## Related
 

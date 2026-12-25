@@ -207,3 +207,14 @@ Append-only log of all operations.
 - **2026-12-24T17:01:01.685Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=51032133 → raw/news-ycombinator-com-item-51032133.md
 - **2026-12-24T17:01:02.984Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/noahevans/status/2135839857742139567 → raw/noahevans-2135839857742139567.md (15 replies)
 - **2026-12-24T17:01:02.987Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-25T04:51:31.666Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/bcherny/status/2135821781680509089 → raw/bcherny-2135821781680509089.md (149 replies)
+- **2026-12-25T04:51:32.303Z** — Ingested web article: https://claude.dev/blog/solving-code-review-at-anthropic/ → raw/claude-dev-blog-solving-code-review-at-anthropic.md
+- **2026-12-25T04:51:33.052Z** — Ingested web article: https://www.anthropic.com/research/redesigning-source-control → raw/anthropic-com-research-redesigning-source-control.md
+- **2026-12-25T04:51:33.632Z** — Ingested web article: https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/ → raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md
+- **2026-12-25T04:51:34.182Z** — Ingested web article: https://claude.dev/blog/the-work-after-you-open-a-pr/ → raw/claude-dev-blog-the-work-after-you-open-a-pr.md
+- **2026-12-25T04:51:35.167Z** — Ingested web article: https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic → raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
+- **2026-12-25T04:51:35.714Z** — Ingested web article: https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/ → raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md
+- **2026-12-25T04:51:36.276Z** — Ingested web article: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/ → raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md
+- **2026-12-25T04:51:36.283Z** — Batch ingest complete: 8 fetched, 0 skipped, 0 failed from 8 URLs
+- **2026-12-25T05:08:21.431Z** — PR #11 (bcherny thread and seven Anthropic articles) merged by hand at the owner's request, because the daily job does not take web pages. Corrected publish dates, authors and formatting in the seven web files (clean Markdown from the site for five, a new HTML conversion for two).
+- **2026-12-25T05:08:21.431Z** — Compiled 8 sources into 13 articles. 0 new articles, 13 updated; build brief and kickoff task updated. Independent review found 29 problems, all fixed. 14 health issues (0 errors), same as before. 10 sources from PRs #9 and #10 stay for the weekly job.

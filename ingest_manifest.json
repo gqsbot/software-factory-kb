@@ -1188,5 +1188,56 @@
     "links_found": [],
     "fetched_at": "2026-12-24T17:01:02.984Z",
     "replies_fetched": 15
+  },
+  "https://x.com/bcherny/status/2135821781680509089": {
+    "status": "fetched",
+    "file": "raw/bcherny-2135821781680509089.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-25T04:51:31.666Z",
+    "replies_fetched": 149
+  },
+  "https://claude.dev/blog/solving-code-review-at-anthropic/": {
+    "status": "fetched",
+    "file": "raw/claude-dev-blog-solving-code-review-at-anthropic.md",
+    "type": "article",
+    "fetched_at": "2026-12-25T04:51:32.303Z"
+  },
+  "https://www.anthropic.com/research/redesigning-source-control": {
+    "status": "fetched",
+    "file": "raw/anthropic-com-research-redesigning-source-control.md",
+    "type": "article",
+    "fetched_at": "2026-12-25T04:51:33.052Z"
+  },
+  "https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/": {
+    "status": "fetched",
+    "file": "raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md",
+    "type": "article",
+    "fetched_at": "2026-12-25T04:51:33.632Z"
+  },
+  "https://claude.dev/blog/the-work-after-you-open-a-pr/": {
+    "status": "fetched",
+    "file": "raw/claude-dev-blog-the-work-after-you-open-a-pr.md",
+    "type": "article",
+    "fetched_at": "2026-12-25T04:51:34.182Z"
+  },
+  "https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic": {
+    "status": "fetched",
+    "file": "raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md",
+    "type": "article",
+    "fetched_at": "2026-12-25T04:51:35.167Z"
+  },
+  "https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/": {
+    "status": "fetched",
+    "file": "raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md",
+    "type": "article",
+    "fetched_at": "2026-12-25T04:51:35.714Z"
+  },
+  "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/": {
+    "status": "fetched",
+    "file": "raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md",
+    "type": "article",
+    "fetched_at": "2026-12-25T04:51:36.275Z"
   }
 }

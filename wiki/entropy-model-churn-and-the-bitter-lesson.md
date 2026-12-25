@@ -38,9 +38,11 @@ sources:
   - raw/omarsar0-2135028777868730520.md
   - raw/youtube-cNn7L4-tmKs.md
   - raw/poteto-2129382835240710394.md
-source_count: 35
+  - raw/bcherny-2135821781680509089.md
+  - raw/claude-dev-blog-solving-code-review-at-anthropic.md
+source_count: 37
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Entropy, Model Churn and the Bitter Lesson
@@ -94,6 +96,8 @@ Donn Felker applies the argument to the factory itself. Felker says their own ba
 Some teams now plan around churn. Boris Cherny describes colleagues "deferring work to the future, when newer models will be able to do the work more easily", and calls it "Tech Credit" [Source: raw/bcherny-2133385146942529738.md]. One reply draws the line that this KB's other sources suggest: deferring brittle prompt hacks makes sense, but evals, guardrails and permissions built today gain value with each better model [Source: raw/bcherny-2133385146942529738.md].
 
 Two more builders report the same decay. Orca's CEO cut from about 400 agents to about 100 between September and December, because one run of a newer model now matches many rounds of a multi-model council. Her company also spent one to two years on AI testing before the next model did it better [Source: raw/youtube-cNn7L4-tmKs.md]. Lauren Tan calls her own skill pack "a disappearing plugin", "a temporary patch until the models naturally do these things" [Source: raw/poteto-2129382835240710394.md].
+
+Boris Cherny gives the bluntest version. In a reply to one user, Cherny writes: "Start by deleting your CLAUDE.md’s and other scaffolding", see how the latest model does, and add things back only where it repeats a mistake [Source: raw/bcherny-2135821781680509089.md]. Cherny also says "I don’t use separate agents anymore. Let Claude figure it out" [Source: raw/bcherny-2135821781680509089.md]. That does not mean a single agent. In the same thread, Cherny says of Projects, their main tool, that "Claude then orchestrates subagents to do the work" [Source: raw/bcherny-2135821781680509089.md], and Anthropic's review product runs several agents by itself [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. What Cherny dropped is setting up the agents by hand. What Cherny keeps is a way for the agent to test its work, a few files of product, design and security principles, and scheduled cleanup [Source: raw/bcherny-2135821781680509089.md]. The advice comes from the creator of the tool.
 
 ## Harness-independent project state
 
@@ -151,6 +155,8 @@ When models rotate quickly, state tied to one harness becomes a liability. A hig
 - [raw/omarsar0-2135028777868730520.md](../raw/omarsar0-2135028777868730520.md) — communication guidance that helped a weaker swarm far more than stronger ones (X post and image of the paper's first page)
 - [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
 - [raw/poteto-2129382835240710394.md](../raw/poteto-2129382835240710394.md) — Lauren Tan on centralized factories and pstack
+- [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md) — Boris Cherny on deleting scaffolding (vendor employee)
+- [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — several agents inside Anthropic's review product (vendor)
 
 ## Related
 

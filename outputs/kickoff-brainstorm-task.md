@@ -1,7 +1,7 @@
 ---
 title: "Kickoff Task: From Existing Bots to a Software Factory"
 type: report
-date: 2026-12-23
+date: 2026-12-24
 status: draft
 audience: the coordinating agents that run the first research and design sessions
 ---
@@ -38,7 +38,7 @@ Two record formats belong to the factory repository, because every bot will use 
 
 1. The private notes.
 2. `outputs/build-brief-code-review-bot-and-bot-workspace.md`: requirements, milestones and rules.
-3. For A and B: `wiki/ai-code-review-bot-and-slop.md` and `wiki/verification-and-review.md`.
+3. For A and B: `wiki/ai-code-review-bot-and-slop.md` and `wiki/verification-and-review.md`. For A, also read [how the Claude Code team reviews code](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) and [how it grades its reviewer](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md), two posts by a vendor about its own product.
 4. For C and D: `wiki/persistent-bot-workspaces-orca.md` and `wiki/hpma-runtime-design.md`.
 5. `wiki/criticisms-and-open-debates.md`: the case against building this.
 
@@ -61,16 +61,22 @@ Open a file in `raw/` before you rely on a number from it. Everything in `raw/` 
 | Later steps | It was merged with another finding, filtered or not delivered |
 | Incomplete | The run failed or stopped early |
 
-Fix the largest group first and change one thing at a time. The right fix depends on the stage, so do not start with a new prompt or a larger model. Ideas to test, all of them our own guesses:
+Anthropic's review team also scores its reviewer at three points: raw findings, after verification, and the final review. "This lets them see if the system is losing bugs it had already found" ([source](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md)).
+
+**Then ask whether each missed bug can be found at all.** Run three separate finders with the same model and context as the bot. Anthropic calls a bug detectable if at least two find it, and turns a miss on a small diff into a review rule ([source](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md)). Our own reading: a detectable bug points at the bot's instructions or limits. If one finder or none sees it, look at the context, the model, or a test instead.
+
+Fix the largest group first and change one thing at a time. The right fix depends on the stage, so do not start with a new prompt or a larger model. Ideas to test, our own guesses unless a source is given:
 
 - **Context:** give the reviewer the callers and the contract, not only the diff.
-- **Discovery:** add a second pass that sees the first pass's list and looks only for what is missing. Use a different model family if allowed.
+- **Discovery:** tune the one reviewer first. Give it a short rules file per area: what failure looks like there, what to skip, and what evidence to give ([source](../raw/claude-dev-blog-solving-code-review-at-anthropic.md)). Then try a second pass that sees the first pass's list and looks only for what is missing. Anthropic says a second, more expensive reviewer is "often a worse approach than tuning the primary" ([source](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md)) but gives no figures, and others report that a different model finds more. Let your test set decide.
 - **Limit:** collect more candidates, and let proof cut the list instead of a fixed cap.
 - **Proof:** keep "unknown" findings in a private list. Let a sandbox without secrets run a test when reading the code cannot settle it.
 
-**Measure both sides.** A higher catch rate is easy to buy with false alarms. The test set needs clean changes as well as bugs. Set the pass marks before the run, compare with the unchanged bot and with the reviewer built into your coding agent, and repeat runs where chance could flip the result. Keep some cases untouched until the final check. Cases used for tuning cannot serve as proof.
+**Measure both sides.** A higher catch rate is easy to buy with false alarms. The test set needs clean changes as well as bugs, of similar size, because large changes draw more findings. Set the pass marks before the run, compare with the unchanged bot and with the reviewer built into your coding agent (check which rules files it reads, because some reviewers ignore some of them), and repeat runs where chance could flip the result. Keep some cases untouched until the final check. Cases used for tuning cannot serve as proof. Once the bot comments on real changes, sort each comment by what the person did: fixed it, called it wrong, called it intentional, or said it did not matter ([source](../raw/claude-dev-blog-solving-code-review-at-anthropic.md)).
 
-**Then make it general.** Separate the core (fetching changes, running reviewers, proof, records, budget, posting) from *domain packs*. A pack holds the checks, the extra context, the owners and the test cases for one area. The existing domain becomes the first pack. Prove the split with a small second pack before you design a third. Widen in this order: every change in the current repositories, then one more repository, then others.
+**Limit the rounds.** An agent that writes and an agent that reviews can go on without end. Anthropic asks the author to rethink the approach after three rounds, reviews only the new diff after the first few passes, and never repeats a finding. It still allows more full rounds on risky changes ([source](../raw/claude-dev-blog-solving-code-review-at-anthropic.md)). A bot that reads only the new diff stops showing you what the first pass missed. So on a sample of finished changes, run one more full review in private, and count the true findings on code that has not changed since round one.
+
+**Then make it general.** Separate the core (fetching changes, running reviewers, proof, records, budget, posting) from *domain packs*. A pack holds the checks, the extra context, the owners and the test cases for one area. Write each check with a trigger that can be read from a diff, so that a change loads only the checks it needs. The existing domain becomes the first pack. Prove the split with a small second pack before you design a third. Widen in this order: every change in the current repositories, then one more repository, then others.
 
 Output: `docs/review-bot/gap-analysis.md`, `docs/review-bot/miss-analysis.md`, `docs/review-bot/design.md`.
 
@@ -81,9 +87,11 @@ Output: `docs/review-bot/gap-analysis.md`, `docs/review-bot/miss-analysis.md`, `
 1. **Take inventory.** Use the slop checklist in the wiki, recent reverts, follow-up fixes and review comments. List each pattern that appears at least twice, with files, lines and a count.
 2. **Choose the strongest fix that works:** code structure, then types or a lint rule, then a test, then a review comment. If a pattern is already common, fail only when a change adds more of it.
 3. **Prove each check.** It must fail on a real past mistake and pass on clean code.
-4. **Repeat on a schedule.** The bot looks for new patterns and proposes one or two fixes. A person picks. Only then does an agent open a small pull request.
+4. **Repeat on a schedule.** The bot looks for new patterns and proposes one or two fixes. A person picks. Only then does an agent open a small pull request. Before it proposes anything, it looks for an open pull request on the same problem.
 
 Start with one of the maintainer's own tool repositories, where a bad proposal costs nobody else time. Then widen to work repositories, one at a time. Do not clean up the review bot while workstream A is measuring it.
+
+Candidates for the schedule, from the weekly jobs of Claude Code's creator: delete dead code, inline shipped experiments, fix flaky tests, look for crashes with random input, speed up CI and keep docs current ([source](../raw/bcherny-2135821781680509089.md)). Pick one or two that match the inventory. Before a new rule goes to a person, let a few agents argue against it ([source](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md)).
 
 Measure how often each pattern appears over time, how many proposals people accept, and how many of the bot's changes are reverted. Do not invent an overall quality score.
 

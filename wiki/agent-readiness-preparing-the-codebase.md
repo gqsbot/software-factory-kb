@@ -41,9 +41,14 @@ sources:
   - raw/news-ycombinator-com-item-50967147.md
   - raw/DunNewtonLiu-2123662682910015582.md
   - raw/github-com-cursor-plugins-pstack-review-skills.md
-source_count: 38
+  - raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md
+  - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
+  - raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
+  - raw/bcherny-2135821781680509089.md
+  - raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md
+source_count: 43
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Agent Readiness: Preparing the Codebase
@@ -106,7 +111,9 @@ App Vitals calls test readiness the first big step: an agent researches the code
 
 Agents also need to run the product. Paul Iusztin's QA agent needs "one command that starts the whole stack reproducibly", feedback loops at several cost levels (lint, unit, integration, end-to-end), and he finds that "When the loop keeps failing, the root cause is almost always missing plumbing, not the agents" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. App Vitals added per-branch preview environments so a change can be checked before merge [Source: raw/youtube-LJawI1UspTw.md]. Claude Code comes with a skill that teaches its run and verify skills how to build and launch a project [Source: raw/addyosmani-2134195032739754184.md; image 2134195032739754184_0.jpg]. One commenter says most failures in agent-run end-to-end tests come from the agent guessing how to start the app: "wrong port, missing env, stale build" [Source: raw/addyosmani-2134195032739754184.md]. [Verification and Review](verification-and-review.md) covers what such a run should check.
 
-Osmani's version for agents: unwritten knowledge does not count, since "a rule that only exists in someone's head is basically non-existent", so each thing you would have checked by hand should become a test case [Source: raw/addyosmani-2133821323004760171.md]. Build time is part of readiness too. Pyn cut its CI from ten minutes to ninety seconds over a few weeks, about a third of it by having the agent list the checks it already ran in a git trailer; main still runs them all [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. A Hacker News commenter at the other end waits an hour for end-to-end tests and finds that pull requests take "forever" to merge [Source: raw/news-ycombinator-com-item-50903585.md].
+Anthropic gives those steps the most weight. Its skills post says verification skills "have had the most measurable impact on Claude’s output quality internally" and that it can be worth an engineer's week to make them excellent. It gives no figures [Source: raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md]. The recipe is a skill called `verify`, stored as close to the code as you can [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md], that starts the app, waits until it is healthy, exercises the changed flow and reports what it saw [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md]. Fix anything flaky in it first: "People ignore verification they don't trust" [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md]. A commenter on Boris Cherny's thread adds a condition: the step must read the real object, "not the agent's summary of it", after a sub-agent reported a draft as updated while the file was unchanged [Source: raw/bcherny-2135821781680509089.md].
+
+Osmani's version for agents: unwritten knowledge does not count, since "a rule that only exists in someone's head is basically non-existent", so each thing you would have checked by hand should become a test case [Source: raw/addyosmani-2133821323004760171.md]. Build time is part of readiness too. Pyn cut its CI from ten minutes to ninety seconds over a few weeks, about a third of it by having the agent list the checks it already ran in a git trailer; main still runs them all [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. A Hacker News commenter at the other end waits an hour for end-to-end tests and finds that pull requests take "forever" to merge [Source: raw/news-ycombinator-com-item-50903585.md]. Anthropic runs only the tests that matter for each change, chosen by fixed rules from past results and package relevance. Its reason goes beyond cost: people can tell which failures do not apply to them, while agents need a specific set of valid tests [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md].
 
 ## Context files: short maps, glossaries and decision logs
 
@@ -118,7 +125,9 @@ Where plans should live is not settled. A ClickHouse Loom issue read 139 Hacker 
 
 Context files are shrinking. Anthropic's December guide says CLAUDE.md "should really only include the things that Claude cannot see from your code", and tells readers to drop folder descriptions, all-capitals IMPORTANT and MUST ("Claude applies those too widely") and fixes for old mistakes. For each rule that stays, say why. Its `/doctor prompt-audit` command checks the file against the current model and is worth rerunning "whenever you move to a new model" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. A third-party skill pack built on the guide applies the same cuts to other harnesses [Source: raw/daniel_mac8-2133698894164791514.md].
 
-> CONTRADICTION: Vendors and practitioners here recommend skills and instruction files, but two tests found no gain. In the part of Paul Iusztin's 90-trial benchmark that compared setups (one app built from a spec, three trials per combination), "Adding skills, MCP servers, and docs brought no measurable gain", with a few exceptions [Source: raw/pauliusztin_-2133497938533884308.md], and in Paradigm's controlled runs a skill of research heuristics "had no impact on the performance of the agent" [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Iusztin adds that researchers at ETH Zurich and LogicStar.ai found the same for AGENTS.md-style files; that study is not in this KB. Both tests covered one narrow kind of task, and neither tested project-specific facts that the agent could not find in the code.
+What is left is intent that the code cannot show. Boris Cherny is experimenting with three files in each repository, `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/SECURITY.md`, and finds threat models "especially useful": without them, "Claude can assume the worst and be overly conservative" [Source: raw/bcherny-2135821781680509089.md]. Inside a skill, Anthropic calls the list of known traps ("gotchas") the "highest-signal content". The description should say when to use the skill, because the agent picks skills by reading descriptions [Source: raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md].
+
+> CONTRADICTION: Vendors and practitioners here recommend skills and instruction files, but two tests found no gain. In the part of Paul Iusztin's 90-trial benchmark that compared setups (one app built from a spec, three trials per combination), "Adding skills, MCP servers, and docs brought no measurable gain", with a few exceptions [Source: raw/pauliusztin_-2133497938533884308.md], and in Paradigm's controlled runs a skill of research heuristics "had no impact on the performance of the agent" [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Iusztin adds that researchers at ETH Zurich and LogicStar.ai found the same for AGENTS.md-style files; that study is not in this KB. Both tests covered one narrow kind of task, and neither tested project-specific facts that the agent could not find in the code. Anthropic says verification skills helped it most [Source: raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md], but publishes no numbers. The claims may both be true, since those skills hold project-specific steps.
 
 **Compiler analysis.** Most of Iusztin's 90 trials did not test skills or docs. Four setups on two stacks with three trials each make 24. Ten feature and bug tasks on two stacks with three trials each make 60, all on the bare setup. That leaves 6, which would fit the software factory runs, but the article does not say so [Source: raw/pauliusztin_-2133497938533884308.md].
 
@@ -194,6 +203,11 @@ Large legacy repositories are the hard case. Böckeler doubts retrofitting a har
 - [raw/news-ycombinator-com-item-50967147.md](../raw/news-ycombinator-com-item-50967147.md) — HN thread on Google's SpannerCG code graph, a vendor release; includes a Sourcegraph employee
 - [raw/DunNewtonLiu-2123662682910015582.md](../raw/DunNewtonLiu-2123662682910015582.md) — written recap of Lauren Tan's November 2026 talk (not a transcript)
 - [raw/github-com-cursor-plugins-pstack-review-skills.md](../raw/github-com-cursor-plugins-pstack-review-skills.md) — pstack skills for review, evidence, corrections and landing (MIT)
+- [raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md](../raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md) — lessons from hundreds of internal skills (vendor)
+- [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — an example verify skill (vendor)
+- [raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md](../raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md) — why Anthropic selects tests per change (vendor)
+- [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md) — Boris Cherny's principle documents, and a reply on checking the real object
+- [raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md) — where to keep a verify skill (vendor)
 
 ## Related
 

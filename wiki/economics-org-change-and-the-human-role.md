@@ -36,9 +36,11 @@ sources:
   - raw/youtube-cNn7L4-tmKs.md
   - raw/borischerny-com-ai-2026-12-21-software-singularity-html.md
   - raw/bcherny-2135160262756123032.md
-source_count: 33
+  - raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
+  - raw/anthropic-com-research-redesigning-source-control.md
+source_count: 35
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Economics, Org Change and the Human Role
@@ -83,6 +85,7 @@ Addy Osmani's framing explains the gap: generation is nearly free, and "there is
 
 - Anthropic merged 3,099 changes in the week of 1 June and 38,876 in the week of 9 November across its apps and Claude Code [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Its sister report warns that such volume "almost certainly overstates how much more productive agents are" [Source: raw/anthropic-com-institute-scaling-agents.md].
 - Shopify's Jean-Michel Lemieux posted a chart of rising pull requests against falling incidents per 10,000 of them [Source: raw/jmwind-2133007274528379291.md]. Lauren Tan defends such counts as "a useful informational proxy metric" for starting conversations, not a goal [Source: raw/poteto-2133398629218210138.md]. See [criticisms-and-open-debates.md](criticisms-and-open-debates.md) for the objection to the ratio.
+- The cost moves downstream. Anthropic says its engineers ship "8x as much code per quarter as they did from 2021-2025", and its CI jobs rose 25-fold in six months [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md]. It had to rebuild both its CI test selection service [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md] and its source control system [Source: raw/anthropic-com-research-redesigning-source-control.md]. It also says its token spending for internal use is beyond what other businesses would want [Source: raw/anthropic-com-research-redesigning-source-control.md], so its results say little about what the same process costs elsewhere.
 
 ## Adoption
 
@@ -157,6 +160,8 @@ Stryker built a 300,000-line product alone in five months: "The agents did not m
 - [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
 - [raw/borischerny-com-ai-2026-12-21-software-singularity-html.md](../raw/borischerny-com-ai-2026-12-21-software-singularity-html.md) — Boris Cherny's essay on AI-written software (vendor employee)
 - [raw/bcherny-2135160262756123032.md](../raw/bcherny-2135160262756123032.md) — the X post announcing the essay, with replies
+- [raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md](../raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md) — code and CI growth at Anthropic (vendor)
+- [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md) — rebuilding source control, and the company's own caveat about its spending (vendor)
 
 ## Related
 

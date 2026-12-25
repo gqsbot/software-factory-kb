@@ -38,9 +38,13 @@ sources:
   - raw/youtube-cNn7L4-tmKs.md
   - raw/cyiao11-2134271103052698104.md
   - raw/sunyuzheng-2134418570889351257.md
-source_count: 35
+  - raw/claude-dev-blog-solving-code-review-at-anthropic.md
+  - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
+  - raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md
+  - raw/bcherny-2135821781680509089.md
+source_count: 39
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Human Attention and Approval Gates
@@ -85,6 +89,17 @@ Anthropic reports the approach working at scale in its own engineering (a vendor
 
 **Trust came later than the tool.** With zero-approval merges switched on, "we still saw people requesting code reviews, and blocking their own changes until someone had reviewed them" [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The companion guide suggests starting "in observe mode", so a team can see what the system would approve before it approves anything [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
+**Who sets the tier.** The Claude Code team's own post adds the rules around its tiers [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. A classifier reads the change and picks the tier. A second classifier asks whether this change needs another person anyway. Only authors on a trusted list get the lighter paths. An agent's approval "never counts as a person's". An approval covers one commit, and has to be given again when new commits arrive that the system cannot vouch for. In October the team also named a gap: it had no "circuit breakers that tighten approval" when reverts or incidents rise [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. The December post mentions a monitor that goes off when its target metrics do [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md].
+
+**How to read observe mode.** After a week or two, compare what the policy would have done with what reviewers did. Anthropic's guide gives four cases [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md]:
+
+| The policy said | Reviewers | What to do |
+|---|---|---|
+| Would approve | Approved with nothing to add | Keep the rule |
+| Would approve | Asked for changes | Add a rule that needs a person, or fix the review instructions. Do this before relaxing any rule |
+| Needs two people | Approved at a glance every time | Consider narrowing the rule |
+| Needs two people | Had real questions | Keep the rule |
+
 **Grade the description before trusting it.** At Pyn, the company behind the "Principles of Loop Engineering" article, an agent that has not seen the pull request description describes the change from the diff, and a judge grades how well the two agree. A poor grade blocks automerge. Grades of C or worse fell from 33% in September to 8% in November; holding the mix of change sizes constant, from 28% to 10% [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. This checks honesty about the change, not its correctness.
 
 ## Dim factories: checks that stop the line
@@ -100,6 +115,8 @@ Other ways to shrink a decision: review a plan before code exists, so a long cod
 > CONTRADICTION: Osmani wants human judgment moved upstream to plans and architecture [Source: raw/addyosmani-com-blog-software-factories.md], and Paul Iusztin puts the human at brainstorming, planning and the final check [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]; but an HN commenter (brap) on the Mastra Factory launch finds "reviewing tested code to be much easier than reviewing plans/designs, which are often full of ungrounded assumptions" [Source: raw/news-ycombinator-com-item-50548660.md].
 
 Orca's team (a vendor describing itself) attacks the cost of a decision from two sides. Scheduled patrols mean that nobody has to remember whom to chase, and bots pass problems straight to the bot that owns them, so a person only gives the final approval [Source: raw/youtube-cNn7L4-tmKs.md]. The CEO also refuses proposals with a single option. Each must show several, name the choice and give the reason, and her design bot has to put three or four options side by side, including the current state [Source: raw/youtube-cNn7L4-tmKs.md] [Source: raw/cyiao11-2134271103052698104.md]. The limits show too: 134 items were waiting for her during the stream [Source: raw/youtube-cNn7L4-tmKs.md], and a user of the product finds two or three agents comfortable and says that with too many open, the results become impossible to keep up with [Source: raw/sunyuzheng-2134418570889351257.md].
+
+The form of the evidence matters too. Thariq Shihipar of the Claude Code team says "I tend to not actually read more than a 100-line Markdown file" and asks for an HTML page instead, for example the diff with margin notes colored by severity [Source: raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md]. Boris Cherny often attaches interactive explainers to code reviews [Source: raw/bcherny-2135821781680509089.md]. These are personal preferences, not test results. A commenter on Cherny's thread describes the problem that they address: too much AI output to read, "so I end up rubber-stamping it" [Source: raw/bcherny-2135821781680509089.md].
 
 ## Chief-of-staff approver agents
 
@@ -118,6 +135,8 @@ Kumar's factory shows what unmanaged work in progress (WIP) looks like: 1,149 ti
 ## Measuring attention
 
 Qodo proposes measuring "human attention per change, not PRs merged", using review rounds, human comments and override rate from Git data, with the target of falling comments overall and "zero rubber stamps on high blast radius changes" [Source: raw/qodo-ai-blog-software-factory-checklist.md]. Kiro watches "how often it needs one of us, and whether it was for the right reason"; at the time of writing 14% of its open items waited on a decision the factory flagged and more than twice as many on a required review [Source: raw/kiro-dev-blog-software-factory-human-attention.md].
+
+The Claude Code team tracks three numbers for human time: human approvals per pull request (median and 95th percentile), human comments, and how long a change waits for a person. Revert and incident rates are the guardrail: "if they rise, we haven't saved human time, we've only moved it" [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
 
 The automerge rate sets how far a fixed review capacity stretches. The "Principles of Loop Engineering" author merged 100 changes in a day: 23 by automerge and 77 by hand. At a 60% automerge rate, the same 77 reviews would carry about 190 [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. A Hacker News commenter doubts the input: "this guy thinks he can merge 77 meaningful prs in a day by hand" [Source: raw/news-ycombinator-com-item-50903585.md]. The author's own goal is 10 detailed reviews a day [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. The same article's other lever is to slow the supply: "Stop making PRs when the queue is full" [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
 
@@ -160,6 +179,10 @@ A Harvard study of 655 firms, as cited by Anthropic, found that coding agents ra
 - [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
 - [raw/cyiao11-2134271103052698104.md](../raw/cyiao11-2134271103052698104.md) — a viewer's notes on Orca's bots, with replies about risk
 - [raw/sunyuzheng-2134418570889351257.md](../raw/sunyuzheng-2134418570889351257.md) — livestream host's summary and critical replies (discloses an investment)
+- [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — risk tiers, trusted authors and how the Claude Code team measures human time (vendor)
+- [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — comparing an observe-mode policy with what reviewers did (vendor)
+- [raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md](../raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md) — one Anthropic engineer on HTML pages for reviews and specs (opinion)
+- [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md) — Boris Cherny's thread on daily use, with replies (vendor employee)
 
 ## Related
 

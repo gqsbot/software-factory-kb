@@ -45,9 +45,13 @@ sources:
   - raw/youtube-cNn7L4-tmKs.md
   - raw/sunyuzheng-2134418570889351257.md
   - raw/DunNewtonLiu-2123662682910015582.md
-source_count: 42
+  - raw/claude-dev-blog-solving-code-review-at-anthropic.md
+  - raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md
+  - raw/anthropic-com-research-redesigning-source-control.md
+  - raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
+source_count: 46
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Case Studies and Implementations
@@ -177,6 +181,10 @@ The Kiro agent team turns task-board items into released changes through schedul
 
 Anthropic describes its own line in three pieces from December 2026. Merged changes a week across Claude Code and its apps rose from 3,099 in early June to 38,876 in November [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. A review agent, a policy engine with classifiers and a merge helper now handle most of the path, and about a third of changes land with no human review, where policy allows [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The company also reports about 43,000 agents running at once [Source: raw/anthropic-com-institute-scaling-agents.md], and its Claude Code team published the setup it recommends to others [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. All three are the vendor's own account, and two of them promote products it sells. Details: [human-attention-and-approval-gates.md](human-attention-and-approval-gates.md) for the review policy and [hpma-highly-persistent-multi-agent-models.md](hpma-highly-persistent-multi-agent-models.md) for the agent teams.
 
+Earlier posts fill in the parts, again in the company's own words. About 90% of Claude Code's code is written by Claude [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md], against 80% across Anthropic [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md]. A typical change to Claude Code goes through verification, AI review, security review, CI, approval by risk and a merge queue [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. From June to September, merged changes to "Claude Code's codebase" more than doubled while the share reverted fell by more than 40% [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. The December post counts the apps as well and shows a larger rise and a larger fall for the same months [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The posts do not reconcile the two. The separate monorepo merged more than 30,000 changes a day in September, and has its own source control system [Source: raw/anthropic-com-research-redesigning-source-control.md]. The service that picks which tests CI runs had to be redesigned after a 25-fold rise in jobs [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md]. The company calls itself unusual: its "ability to spend tokens for internal use far exceeds what any other business would realistically want to spend" [Source: raw/anthropic-com-research-redesigning-source-control.md]. Details: [the review bot article](ai-code-review-bot-and-slop.md) and [the architecture article](factory-reference-architecture.md).
+
+**Compiler analysis.** Do not mix the two volumes. The 38,876 a week covers Claude Code and its apps [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md], and the 30,000 a day covers the monorepo [Source: raw/anthropic-com-research-redesigning-source-control.md].
+
 ### Uber
 
 Uber attributes more than 70% of its pull requests to local or cloud coding agents and chooses models with its own benchmark: 1,075 tasks replayed from merged changes in three monorepos, 19 models, four vendors. In results dated 7 November, seven models tied for first on its Go code while cost per task varied more than fivefold. A reply says Uber's blog has since moved to eleven tied models, with results dated 15 December [Source: raw/UberEng-2133247173173408237.md]. The post says that engineers review the results of its managed agents, and that pull requests without a human review comment were left out of the benchmark. It gives little detail on routine review and no production failure rate [Source: raw/UberEng-2133247173173408237.md].
@@ -271,6 +279,10 @@ By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull reque
 - [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
 - [raw/sunyuzheng-2134418570889351257.md](../raw/sunyuzheng-2134418570889351257.md) — livestream host's summary and critical replies (discloses an investment)
 - [raw/DunNewtonLiu-2123662682910015582.md](../raw/DunNewtonLiu-2123662682910015582.md) — written recap of Lauren Tan's November 2026 talk (not a transcript)
+- [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — the Claude Code team's review layers and results (vendor)
+- [raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md) — how the Claude Code team verifies changes (vendor)
+- [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md) — Anthropic's monorepo volume and its own source control system (vendor)
+- [raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md](../raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md) — redesigning test selection after a 25-fold rise in CI jobs (vendor)
 
 ## Related
 

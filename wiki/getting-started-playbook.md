@@ -41,9 +41,12 @@ sources:
   - raw/orca-dev-docs-bots.md
   - raw/orca-dev-docs-bots-security.md
   - raw/youtube-cNn7L4-tmKs.md
-source_count: 38
+  - raw/claude-dev-blog-solving-code-review-at-anthropic.md
+  - raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md
+  - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
+source_count: 41
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Getting Started Playbook: Building Your First Software Factory
@@ -82,7 +85,9 @@ Make the gate mechanical where you can. With Claude Code, a stop hook that exits
 
 Claude Code hooks run outside its sandbox, the feature that limits which files and hosts a command can reach. On your own machine, the tests that a hook starts are therefore not held back by it. For this reason, the longer example hooks in Anthropic's guide run their checks only in cloud sessions. The guide's short first example has no such guard [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
-A code review bot fits this step well, because it adds a gate without giving an agent write access. Start with a reviewer that only reads, reports privately, and has been tested on bugs you already fixed. [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) gives the design, and the [build brief](../outputs/build-brief-code-review-bot-and-bot-workspace.md) turns it into milestones.
+A code review bot fits this step well, because it adds a gate without giving an agent write access. Start with a reviewer that only reads, reports privately, and has been tested on bugs you already fixed. [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) gives the design, and the [build brief](../outputs/build-brief-code-review-bot-and-bot-workspace.md) turns it into milestones. Cap the review rounds from the start. After three, Anthropic's reviewer asks the author to rethink the approach, and after the first few passes it looks only at the new diff. Extra full rounds can still be worth it on a risky change [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
+
+If you do only one thing in this step, give the agent a way to run the product. The Claude Code team's rule is "Running the app end to end matters more than tests" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md], and it stores the steps in a `verify` skill [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md].
 
 ## Step 3: Add a queue, a coordinator and a WIP limit
 
@@ -106,7 +111,7 @@ The Kiro team found its agents "got faster at writing code than we got at review
 - **Signal:** human queue time falls without a rise in reverts or incidents.
 - **Details:** [human-attention-and-approval-gates.md](human-attention-and-approval-gates.md).
 
-Anthropic's policy is a usable starting template: no human for small changes with green checks, one for ordinary changes, two for the riskiest, with the tier set by rules and not by the author [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Start by logging what the policy would approve, and compare it with what people decide, before letting it approve anything. Avoid the ritual version: Karthik Hariharan kept manual approval and ended up approving production changes without reading them [Source: raw/hkarthik-2133617899084685604.md].
+Anthropic's policy is a usable starting template: no human for small changes with green checks, one for ordinary changes, two for the riskiest, with the tier set by rules and not by the author [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Start by logging what the policy would approve, and compare it with what people decide, before letting it approve anything. [Human Attention and Approval Gates](human-attention-and-approval-gates.md) has a table for that comparison. Avoid the ritual version: Karthik Hariharan kept manual approval and ended up approving production changes without reading them [Source: raw/hkarthik-2133617899084685604.md].
 
 ## Step 5: Turn on the outer loop
 
@@ -199,6 +204,9 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/orca-dev-docs-bots.md](../raw/orca-dev-docs-bots.md) — what an Orca bot is (vendor docs)
 - [raw/orca-dev-docs-bots-security.md](../raw/orca-dev-docs-bots-security.md) — bot permissions and enforced limits (vendor docs)
 - [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
+- [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — capping review rounds (vendor)
+- [raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md) — running the product as the main check (vendor)
+- [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — an example verify skill (vendor)
 
 ## Related
 

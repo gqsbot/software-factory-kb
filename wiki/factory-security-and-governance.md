@@ -31,9 +31,10 @@ sources:
   - raw/orca-dev-docs-bots-security.md
   - raw/orca-dev-docs-bots-connectors.md
   - raw/cyiao11-2134271103052698104.md
-source_count: 28
+  - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
+source_count: 29
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Factory Security and Governance
@@ -93,6 +94,14 @@ Florian Buetow (Xebia) makes human review a deterministic node in a workflow gra
 
 Text-matching rules have gaps. Claude Code checks deny rules before its model-based classifier, but "A Bash rule only looks at the text of the command", so a rule against `git checkout -- *` misses `git checkout .` [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. The same guide suggests putting the controls themselves (CI workflows, agent settings, check scripts, acceptance tests) under required owner review, so that an agent cannot loosen them in an ordinary change [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
+An agent that looks after open pull requests shows how many small limits this takes. By default, Anthropic's `/ship` watch reads comments only from the author, people with write access and its own GitHub app. It leaves rule files out of its own commits, is blocked from merging or force-pushing directly while unattended, and stops after three pushes for one issue [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md]. The guide is open about what remains. The watch merges the base branch and runs its tests under your sign-in, so anyone who can change that branch can run commands on your machine [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md].
+
+Claude Approvals, the separate product that can approve changes, has risks of its own [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md]:
+
+- "text in a pull request can sway Claude's review", which matters once a passing review lowers what a change needs.
+- The bot's approval counts as a real approval on GitHub. If a rule asks for one approval, the bot's can be enough by itself.
+- With automatic merging on, and a policy that only the author has to satisfy, a change can go in without anyone doing anything.
+
 ### 4. Bound totals, not just calls
 
 Per-call approval "is blind to accumulation". Fixes from the Aegis thread: per-payee and per-day totals "read and reserved under one lock"; a separate agent wallet with no auto top-up so the worst case is bounded by its balance; and running totals computed from the execution record, not the approval record, because the gap between approved and executed is itself a signal [Source: raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md]. For tokens, agentrail enforces per-run token and dollar caps plus daily admission budgets [Source: raw/agentrail-co-software-factory.md], and the lispm runtime merged persistent budget quotas with a loop/stall monitor [Source: raw/github-com-lispmachinelab-lispm-issue-221.md].
@@ -151,6 +160,7 @@ Stanford CodeX notes that StrongDM, which builds access-management software, run
 - [raw/orca-dev-docs-bots-security.md](../raw/orca-dev-docs-bots-security.md) — bot permissions and enforced limits (vendor docs)
 - [raw/orca-dev-docs-bots-connectors.md](../raw/orca-dev-docs-bots-connectors.md) — who may approve on each chat connector (vendor docs)
 - [raw/cyiao11-2134271103052698104.md](../raw/cyiao11-2134271103052698104.md) — a viewer's notes on Orca's bots, with replies about risk
+- [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — limits and remaining risks of Anthropic's pull request tools (vendor)
 
 ## Related
 

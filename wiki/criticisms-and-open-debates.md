@@ -48,9 +48,11 @@ sources:
   - raw/youtube-cNn7L4-tmKs.md
   - raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md
   - raw/sunyuzheng-2134418570889351257.md
-source_count: 45
+  - raw/anthropic-com-research-redesigning-source-control.md
+  - raw/claude-dev-blog-solving-code-review-at-anthropic.md
+source_count: 47
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Criticisms and Open Debates
@@ -116,6 +118,8 @@ StrongDM's charter says "Code must not be written by humans" and "Code must not 
 Who answers for unreviewed code is open. Stanford finds current liability, disclosure and contract practice unprepared [Source: raw/law-stanford-edu-2026-02-08-built-by-agents-tested-by-agents-trusted-by-whom.md], and an HN commenter puts it plainly: "Selling a tool is one thing. Owning the outcome is another" [Source: raw/news-ycombinator-com-item-50859956.md]. See [verification-and-review.md](verification-and-review.md) and [factory-security-and-governance.md](factory-security-and-governance.md).
 
 The debate now has more data on both sides. Anthropic says about a third of its changes merge with no human review, with reverts per 1,000 changes down by two thirds since June [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]; this is a vendor's figure, and it leaves out bugs repaired by a follow-up fix. From the other direction, Karthik Hariharan admits that keeping a human approval step did not keep a human in the loop: "I never look at any of the code before approving it" [Source: raw/hkarthik-2133617899084685604.md]. A nominal reviewer is weaker than either position assumes.
+
+Automated review has costs of its own, and Anthropic's engineers describe two. Adversarial review, where an agent looks for ways to attack the work, is "incredibly effective in many ways" but "can also be myopic": one such review distrusted another internal service, and Claude answered with "excessive validation and complexity" [Source: raw/anthropic-com-research-redesigning-source-control.md]. And an agent author and an agent reviewer can go on without end; one change went through more than fifty rounds overnight [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. In the source control team, people still review every change, for its intent and not line by line, and often have to tell Claude "no" [Source: raw/anthropic-com-research-redesigning-source-control.md].
 
 ## One factory or a fleet?
 
@@ -207,6 +211,8 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
 - [raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md](../raw/yage-ai-share-ade-orca-verification-before-concurrency-20261216.md) — argument for verification before concurrency (labelled AI generated)
 - [raw/sunyuzheng-2134418570889351257.md](../raw/sunyuzheng-2134418570889351257.md) — livestream host's summary and critical replies (discloses an investment)
+- [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md) — where adversarial review went wrong at Anthropic (vendor)
+- [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — a review loop that ran more than fifty rounds (vendor)
 
 ## Related
 
@@ -222,6 +228,7 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — how to test a harness change before trusting it
 - [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — the evidence on one agent against a fleet
 - [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — the evidence behind the 100-agent argument
+- [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — how to keep an automated reviewer from running without end
 
 ## Open Questions
 

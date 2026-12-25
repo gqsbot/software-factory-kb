@@ -40,9 +40,13 @@ sources:
   - raw/paradigm-xyz-writing-swarm-scaling-laws.md
   - raw/github-com-cursor-plugins-pstack-review-skills.md
   - raw/omarsar0-2135383615899128261.md
-source_count: 37
+  - raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md
+  - raw/claude-dev-blog-solving-code-review-at-anthropic.md
+  - raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md
+  - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
+source_count: 41
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # The Outer Loop: Improving the Factory
@@ -100,9 +104,15 @@ A simple routine for small teams comes from Anthropic's guide: every few weeks, 
 
 pstack's `correct` skill is a ready-made version of this step. It reads recent commits, reverts and review comments, groups the mistakes, and acts on any class that "has happened twice". The fix goes to architecture first, then types or lint, then a test, and to documentation last, because "Nothing fails when an agent skips them." An exception needs a reason, an expiry date and a person's approval, and a rule is dropped once its mistake can no longer happen [Source: raw/github-com-cursor-plugins-pstack-review-skills.md].
 
+The Claude Code team turns misses into rules in two ways [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. The first starts from human review comments and reverts. A pattern must appear in at least two pull requests and be visible in a diff, three agents try to disprove it, and a person approves the rule. The second starts from an incident. Three bug finders review the change that caused it, and if at least two find the bug, it counts as detectable. A miss on a small diff becomes a rule in `REVIEW.md`. The team also prunes on a schedule, because test suites, verification steps and instruction files "only grow if you let them" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md].
+
+Where a lesson goes depends on who reads it. In Claude Code, a convention for the code goes in `CLAUDE.md`, a rule about reviewing in `REVIEW.md`, the steps to start and exercise the app in a `verify` skill, and the care of open pull requests in a `steward` skill [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md].
+
 ## Step 4: share the fix with everyone
 
 Centralization is what makes one fix count many times. Buetow: you gain "the ability to tweak one skill" and improve the workflow for everybody, with central control over skills, agent prompts, MCP access and agent identities [Source: raw/youtube-tnokpn0xs8c.md]. Kiro turns one person's successful experiment into a factory skill "so everyone gets it" [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. Warp declares workers, skills and MCP servers in definition files, and changes hosted on GitHub "go through pull request review like any other code"; teams start from the shared `warp/core@^1` component and tune it with parameters or overlays [Source: raw/docs-warp-dev-platform-software-factory.md]. Firecrawl recommends installing pinned skill versions fleet-wide so agents do not carry drifting local copies [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. At Grimm, a factory-wide policy change can be one English sentence to the manager, such as telling quick-fix agents to batch small PRs every few hours [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md].
+
+Anthropic has no central team that picks skills. A new skill goes into a sandbox folder, its author tells people about it, and once it has users the author opens a pull request to move it into the company marketplace. A hook logs each use, which shows skills that are popular or that fire less often than expected [Source: raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md]. That counts use, not benefit.
 
 Böckeler expects shared "harness templates" of guides and sensors, but predicts the same forking and synchronization problems service templates have [Source: raw/martinfowler-com-articles-exploring-gen-ai-harness-engineering-memo-html.md]. Loom's HN survey found 100 people asking to "learn from repeated mistakes, and keep bad lessons out", which implies a review queue for lessons, not automatic adoption [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Warp's self-improvement feature likewise proposes "changes for review" rather than applying them [Source: raw/docs-warp-dev-platform-software-factory.md].
 
@@ -112,7 +122,7 @@ A factory that logs everything can rerun old work under a new workflow. Buetow: 
 
 The same discipline applies to the factory's own instructions. Budi's audit prompt ends in "a blinded context ablation": pre-register a prune rule, export clean snapshots that differ only in the instruction text (full, pruned, minimal), "Run 3 fresh isolated replicates per condition", grade with automated checks plus "a separate-family blinded judge", delete whatever fails the rule, and "turn recurring failure modes into tests or lints, never new prose" [Source: raw/budivoogt-2131128360344473939.md].
 
-Rules can be tested by removing them. When a new model ships, Xudong turns harness rules off one at a time and reruns the same tasks: "If results don't get worse, the rule goes" [Source: raw/hexudong08-2133446344727462307.md]. Larger tests exist too: Anthropic tuned and tested its approval classifiers on past changes, with a set held out, before letting them approve anything [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md], and Uber reruns 1,075 past tasks to compare models, now in under 2 hours per model instead of about 3 days [Source: raw/UberEng-2133247173173408237.md]. Small tests can mislead. Iusztin ran each setup three times, and Xudong labels a comparison of prompt packs "3 tasks, one run each" and says to read the direction, not the decimals [Source: raw/hexudong08-2132838435173843139.md].
+Rules can be tested by removing them. When a new model ships, Xudong turns harness rules off one at a time and reruns the same tasks: "If results don't get worse, the rule goes" [Source: raw/hexudong08-2133446344727462307.md]. Larger tests exist too: Anthropic tuned and tested its approval classifiers on past changes, with a set held out, before letting them approve anything [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md], and Uber reruns 1,075 past tasks to compare models, now in under 2 hours per model instead of about 3 days [Source: raw/UberEng-2133247173173408237.md]. Anthropic's review agent runs daily against past incidents, and a change to it is kept only if the score went up [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. The cases used for tuning are kept apart from a fixed test set, and tuning stops where the next gain "would be overfitting to the eval rather than actually catching bugs" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. Small tests can mislead. Iusztin ran each setup three times, and Xudong labels a comparison of prompt packs "3 tasks, one run each" and says to read the direction, not the decimals [Source: raw/hexudong08-2132838435173843139.md].
 
 ## When an optimizer runs the loop
 
@@ -186,6 +196,8 @@ Sources converge on measuring human attention and stopped failures rather than o
 | Reverts per 1,000 merged changes; share of past incidents the reviewer catches | Anthropic (vendor) [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md] |
 | Agreement between the PR description and a blind reading of the diff | Pyn [Source: raw/jonathannen-com-principles-of-loop-engineering.md] |
 | Incidents per 10,000 merged PRs | Shopify [Source: raw/jmwind-2133007274528379291.md] |
+| Review rounds until a change passes, tracked beside recall | Anthropic (vendor) [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md] |
+| Human approvals per PR, human comments and time waiting for a person | Anthropic (vendor) [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md] |
 
 Snowflake's framing applies: "using tokens is not the goal" [Source: raw/youtube-dx9WXeDSg7I.md]. Patio11 warns adopters to "resist the temptation to root your local grader or Goodhart yourself" [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md].
 
@@ -240,6 +252,10 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md) — setup comparison in which skills, MCP servers and docs brought no measurable gain (X article)
 - [raw/github-com-cursor-plugins-pstack-review-skills.md](../raw/github-com-cursor-plugins-pstack-review-skills.md) — pstack skills for review, evidence, corrections and landing (MIT)
 - [raw/omarsar0-2135383615899128261.md](../raw/omarsar0-2135383615899128261.md) — X post on NVIDIA's Skill2Env paper
+- [raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md) — two ways to turn misses into rules, and how the reviewer is graded (vendor)
+- [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — daily scoring of the review agent against past incidents (vendor)
+- [raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md](../raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md) — how Anthropic shares and tracks internal skills (vendor)
+- [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — which file holds which kind of lesson (vendor)
 
 ## Related
 
@@ -260,6 +276,6 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 
 - Recurva and SIM test automated harness edits on benchmarks, but no source reports a controlled before/after measurement of an outer-loop change (for example, a skill edit) in a working factory. The closest are three results without a control group. Firecrawl, a vendor, reports second-hand that agent success rose at Microsoft after an instruction file and firewall configuration were added, so the effect of the file alone is unknown [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. At Pyn, an agent that has not seen a pull request's description writes its own from the code change, and a judge grades how well the two agree. The share graded C or worse fell from 33% in September to 8% in November. Pull requests also got smaller in those months; with the mix of sizes held constant, the fall is from 28% to 10% [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. Anthropic, a vendor describing its own process, reports that reverts per 1,000 merged changes fell from 4.9 in June to 1.6 in October, and credits its daily outer loop with keeping quality steady. It also changed its reviewer and approval rules in that period, and fix-forwards are not counted as reverts [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Two controlled tests outside a working factory found no measurable gain from adding skills, with a few exceptions in the second [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md] [Source: raw/pauliusztin_-2133497938533884308.md]; see [Agent Readiness](agent-readiness-preparing-the-codebase.md).
 - How many runs are enough to judge a skill? Buetow raises the question but gives no threshold.
-- Who reviews auto-proposed skill changes, and how are bad lessons removed? Kiro, Warp and AgentRail propose; none describes rejection or rollback rates. SIM keeps failed edits on record for the next optimizer, but the material here does not say how many there were [Source: raw/HowToPrompt__-2135020908515307987.md]. Replies to Zach Lloyd's forecast ask the same question and suggest a held-out task set or a human gate, again with no rates; no answer from Lloyd is recorded [Source: raw/zachlloydtweets-2133970569779638723.md].
+- Who reviews auto-proposed skill changes, and how are bad lessons removed? Kiro, Warp and AgentRail propose; none describes rejection or rollback rates. The Claude Code team has three agents argue against each proposed rule before a person approves it [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md], and gives no rates either. SIM keeps failed edits on record for the next optimizer, but the material here does not say how many there were [Source: raw/HowToPrompt__-2135020908515307987.md]. Replies to Zach Lloyd's forecast ask the same question and suggest a held-out task set or a human gate, again with no rates; no answer from Lloyd is recorded [Source: raw/zachlloydtweets-2133970569779638723.md].
 - The Warp inner/outer loop quote comes from the research dump's search notes; the fetched Warp page does not contain it verbatim.
 - Do deterministic checks also accumulate into over-fencing, or is that limited to prose rules?

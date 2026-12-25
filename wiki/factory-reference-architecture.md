@@ -39,9 +39,13 @@ sources:
   - raw/youtube-cNn7L4-tmKs.md
   - raw/orca-dev-docs-ways-to-run.md
   - raw/orca-dev-docs-remote-servers.md
-source_count: 36
+  - raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
+  - raw/anthropic-com-research-redesigning-source-control.md
+  - raw/claude-dev-blog-solving-code-review-at-anthropic.md
+  - raw/bcherny-2135821781680509089.md
+source_count: 40
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-24
 ---
 
 # Factory Reference Architecture
@@ -158,6 +162,17 @@ Retries are bounded everywhere. Stripe caps agents at two CI runs before handing
 
 Anthropic's published pipeline separates three jobs that many factories merge into one [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]: a review agent finds problems; a rules engine, helped by classifiers, decides who must approve; and PR Steward, which "is designed not to approve or merge anything itself", fixes conflicts and failed tests until the change can land. Teams override the central policy with nested policy files [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Median time waiting for approval fell from 5 hours to 2, and from first push to production from 21 hours to 8, for its web app [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md].
 
+### When CI and source control become the limit
+
+Two Anthropic posts describe what broke as the number of changes grew. Both are the company's own account of an unusually large workload.
+
+- **CI.** Jobs rose 25-fold in six months while the number of tests grew 10-fold. The service that picks which tests to run for each change needed three quick fixes, which lasted 70 days, 29 days and less than a day. The redesign took one engineer three weeks: workers that hold no state, and a journal in an in-memory data store that a small process turns into test history [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md]. The author's advice is to assume 25 times the load within two quarters and to "Keep state out of the process from the start" [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md].
+- **Source control.** The monorepo went from about 2,500 merged changes a day in May 2026 to more than 30,000 in September. A team of seven replaced git with an in-house system in five months [Source: raw/anthropic-com-research-redesigning-source-control.md]. The authors say it is "by no means a suitable replacement for git for general use" [Source: raw/anthropic-com-research-redesigning-source-control.md].
+
+> CONTRADICTION: The Claude Code team relies on a merge queue that re-runs every check against main with the change applied [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. Anthropic's source control team says "A proper merge queue, for example, doesn't make much sense at agent scale", because hundreds or thousands of changes can merge while tests run. It tests after the merge and before the deploy instead. What it gave up on is the global lock, because the same post still mentions a merge queue of its own [Source: raw/anthropic-com-research-redesigning-source-control.md]. The two posts describe different repositories: as of October, Claude Code lived in its own, separate from the monorepo [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
+
+**Compiler analysis.** Most teams are far below both. An ordinary merge queue is the right default, and no source here says at what rate it stops working. Copying the monorepo's design early would add work without solving a problem you have. One idea does carry over at any size: run only the tests that a change can affect, and keep that choice in code, not in a model.
+
 ## Observability
 
 Observability is where homegrown factories hurt most. Yegge: "Observability is always really hard" [Source: raw/youtube-SRhXgeNluIk.md]. Among the needs Loom did not yet cover, the most requested in its read of 139 HN threads was "one view of every active agent" (97 people), with a stuck flag and a waiting-on-a-person state [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Buetow's minimum stack is an OpenTelemetry service, trace logging of all inputs and outputs, a metrics tool, an orchestration layer and one object store reused for agents, skills, policies and traces [Source: raw/youtube-tnokpn0xs8c.md]. Warp tracks spend, efficiency, PR productivity, autonomy and adoption [Source: raw/docs-warp-dev-platform-software-factory.md]. Iusztin's "buy line" is the moment engineers you do not personally supervise run agents, when "observability, tracing, cost tracking" become someone's full-time job [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. How this data improves the factory is covered in [outer-loop-improving-the-factory.md](outer-loop-improving-the-factory.md).
@@ -169,6 +184,8 @@ Orca shows one answer for a small team: an inbox that collects finished turns, w
 > CONTRADICTION: Buetow argues factories belong in the cloud for central control and agents "that can die and get auto respawned" [Source: raw/youtube-tnokpn0xs8c.md]. Iusztin, after his overbuilt first version became undebuggable, runs only local agents in worktrees and has "never felt the need for 24/7 remote agents" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md]. Most products support both: AgentRail scales from SQLite on a laptop to a Tailscale team to self-hosted Postgres [Source: raw/agentrail-co-software-factory.md], Mastra runs local or platform sandboxes [Source: raw/mastra-ai-template-factory.md], and Warp's Factory MCP lets a local agent send work to a factory, take it over and hand it back [Source: raw/docs-warp-dev-platform-software-factory.md].
 
 Iusztin's design rule cuts across the debate: keep granular commands (plan, implement one task, review one step) and an end-to-end command that chains them, so a person can "step in, halt it, redirect it" [Source: raw/stackoverflow-blog-2026-11-20-dispatches-from-o-reilly-inside-a-software-factor.md].
+
+Boris Cherny, who created Claude Code, moved nearly all work to the cloud about six months ago. The reasons were practical: a laptop that had to stay open, old worktrees to clean up, and crashes from too many type checks at once [Source: raw/bcherny-2135821781680509089.md]. Anthropic sells the cloud service, and Cherny notes that many colleagues still prefer the command line [Source: raw/bcherny-2135821781680509089.md].
 
 Orca offers four choices for where work runs: the desktop, a host over SSH, an always-on server, or a fresh cloud machine per workspace [Source: raw/orca-dev-docs-ways-to-run.md]. Its CEO links several machines and has a bot send work to the least busy one [Source: raw/youtube-cNn7L4-tmKs.md]. The Orca pages held here describe naming a machine or matching one that has the project ready, not placement by free memory. They also warn that without a memory cap "one runaway job can push the whole server into the kernel's out-of-memory killer" [Source: raw/orca-dev-docs-remote-servers.md]. See [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md).
 
@@ -235,6 +252,10 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
 - [raw/orca-dev-docs-ways-to-run.md](../raw/orca-dev-docs-ways-to-run.md) — the four run modes (vendor docs)
 - [raw/orca-dev-docs-remote-servers.md](../raw/orca-dev-docs-remote-servers.md) — servers and memory caps (vendor docs)
+- [raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md](../raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md) — test selection under a 25-fold rise in CI jobs (vendor)
+- [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md) — Anthropic's in-house source control and its view of merge queues (vendor)
+- [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — the Claude Code team's merge queue and staged release (vendor)
+- [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md) — Boris Cherny's reasons for working in the cloud (vendor employee)
 
 ## Related
 
@@ -256,4 +277,4 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - No source gives a measured comparison of WIP limits (1, 3, 4, unlimited) on throughput or rework; the evidence is anecdote and vendor practice.
 - Is the coordinator best as an agent (Warp foreman, chief of staff) or as deterministic code (a DAG executor like Canvas, a Python orchestrator)? Sources do both and none compares them.
 - How should the append-only log be pruned or summarized so it does not become Yegge's "garbage dump" while still allowing replay?
-- Merge-queue behavior under agent-scale throughput is asserted to degrade but no source quantifies it.
+- At what merge rate does a merge queue stop working? Anthropic's source control team could not reproduce a queue with a global lock at its volume, more than 30,000 merges a day [Source: raw/anthropic-com-research-redesigning-source-control.md]. It gives no threshold, and Firecrawl's warning has no numbers.
