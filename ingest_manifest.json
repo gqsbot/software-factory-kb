@@ -1324,5 +1324,55 @@
     ],
     "fetched_at": "2026-12-26T17:01:02.160Z",
     "replies_fetched": 2
+  },
+  "https://x.com/trq212/status/2136923689232855137": {
+    "status": "fetched",
+    "file": "raw/trq212-2136923689232855137.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [],
+    "fetched_at": "2026-12-27T17:00:32.494Z",
+    "replies_fetched": 103
+  },
+  "https://x.com/bcherny/status/2136639215517786301": {
+    "status": "fetched",
+    "file": "raw/bcherny-2136639215517786301.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-27T17:00:33.295Z",
+    "replies_fetched": 62
+  },
+  "https://x.com/addyosmani/status/2137071457217786299": {
+    "status": "fetched",
+    "file": "raw/addyosmani-2137071457217786299.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/poteto/status/2134680206749352047"
+    ],
+    "fetched_at": "2026-12-27T17:00:34.112Z",
+    "replies_fetched": 101
+  },
+  "https://x.com/omarsar0/status/2136867140527657015": {
+    "status": "fetched",
+    "file": "raw/omarsar0-2136867140527657015.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://arxiv.org/abs/2612.41450",
+      "https://academy.dair.ai/papers/rsibench-can-ai-agents-improve-their-own-harnesses-2612.41450"
+    ],
+    "fetched_at": "2026-12-27T17:00:35.002Z",
+    "replies_fetched": 84
+  },
+  "https://x.com/hboon/status/2136446863888801935": {
+    "status": "fetched",
+    "file": "raw/hboon-2136446863888801935.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-27T17:00:35.784Z",
+    "replies_fetched": 42
   }
 }
