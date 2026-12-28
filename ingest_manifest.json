@@ -1374,5 +1374,56 @@
     "links_found": [],
     "fetched_at": "2026-12-27T17:00:35.784Z",
     "replies_fetched": 42
+  },
+  "https://x.com/KausthubhOS/status/2137257815341154416": {
+    "status": "fetched",
+    "file": "raw/KausthubhOS-2137257815341154416.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-28T17:00:38.471Z",
+    "replies_fetched": 1
+  },
+  "https://x.com/JakeMRuth/status/2137226501023998063": {
+    "status": "fetched",
+    "file": "raw/JakeMRuth-2137226501023998063.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-28T17:00:39.364Z",
+    "replies_fetched": 71
+  },
+  "https://x.com/8eightballz8/status/2137230564193341839": {
+    "status": "fetched",
+    "file": "raw/8eightballz8-2137230564193341839.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/i/status/2135111347767812515"
+    ],
+    "fetched_at": "2026-12-28T17:00:40.305Z",
+    "replies_fetched": 2
+  },
+  "https://x.com/decocereus/status/2137203799962091774": {
+    "status": "fetched",
+    "file": "raw/decocereus-2137203799962091774.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/i/status/2136193752117252340"
+    ],
+    "fetched_at": "2026-12-28T17:00:41.129Z",
+    "replies_fetched": 7
+  },
+  "https://x.com/NatashaTheRobot/status/2136858651327676747": {
+    "status": "fetched",
+    "file": "raw/NatashaTheRobot-2136858651327676747.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://www.natashatherobot.com/p/formal-verification-ios-apps-tla-plus"
+    ],
+    "fetched_at": "2026-12-28T17:00:41.878Z",
+    "replies_fetched": 5
   }
 }
