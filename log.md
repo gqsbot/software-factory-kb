@@ -242,3 +242,9 @@ Append-only log of all operations.
 - **2026-12-28T17:00:41.129Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/decocereus/status/2137203799962091774 → raw/decocereus-2137203799962091774.md (7 replies)
 - **2026-12-28T17:00:41.878Z** — Ingested tweet via x_api_v2_text: https://x.com/NatashaTheRobot/status/2136858651327676747 → raw/NatashaTheRobot-2136858651327676747.md (5 replies)
 - **2026-12-28T17:00:41.879Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-29T17:00:36.806Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/poteto/status/2137749795133354178 → raw/poteto-2137749795133354178.md (104 replies)
+- **2026-12-29T17:00:37.999Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/andyasprou/status/2137651080490029127 → raw/andyasprou-2137651080490029127.md (7 replies)
+- **2026-12-29T17:00:38.765Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/vela_gao/status/2137288928940236959 → raw/vela_gao-2137288928940236959.md (7 replies)
+- **2026-12-29T17:00:39.569Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/kuanyu/status/2137904469585400292 → raw/kuanyu-2137904469585400292.md (10 replies)
+- **2026-12-29T17:00:52.229Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=51080911 → raw/news-ycombinator-com-item-51080911.md
+- **2026-12-29T17:00:52.231Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
