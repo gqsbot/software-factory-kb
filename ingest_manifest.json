@@ -1475,5 +1475,58 @@
     "source_method": "hn_algolia_api",
     "comments": 75,
     "fetched_at": "2026-12-29T17:00:52.229Z"
+  },
+  "https://x.com/BHolmesDev/status/2138010573598032078": {
+    "status": "fetched",
+    "file": "raw/BHolmesDev-2138010573598032078.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2138005409021763584"
+    ],
+    "fetched_at": "2026-12-30T17:00:32.210Z",
+    "replies_fetched": 102
+  },
+  "https://x.com/nginitycloud/status/2137740950126403889": {
+    "status": "fetched",
+    "file": "raw/nginitycloud-2137740950126403889.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2137736368541577217"
+    ],
+    "fetched_at": "2026-12-30T17:00:32.954Z",
+    "replies_fetched": 2
+  },
+  "https://x.com/hexudong08/status/2138072647628144883": {
+    "status": "fetched",
+    "file": "raw/hexudong08-2138072647628144883.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-30T17:00:33.729Z",
+    "replies_fetched": 38
+  },
+  "https://x.com/marekknc/status/2137866596022431882": {
+    "status": "fetched",
+    "file": "raw/marekknc-2137866596022431882.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/i/status/2078784709253841039"
+    ],
+    "fetched_at": "2026-12-30T17:00:34.652Z",
+    "replies_fetched": 4
+  },
+  "https://x.com/jvcktebvy/status/2137942917784191117": {
+    "status": "fetched",
+    "file": "raw/jvcktebvy-2137942917784191117.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2137938404948008960"
+    ],
+    "fetched_at": "2026-12-30T17:00:35.381Z",
+    "replies_fetched": 1
   }
 }

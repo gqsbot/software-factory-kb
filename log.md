@@ -249,3 +249,10 @@ Append-only log of all operations.
 - **2026-12-29T17:00:52.229Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=51080911 → raw/news-ycombinator-com-item-51080911.md
 - **2026-12-29T17:00:52.231Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
 - **2026-12-30T01:25:14.327Z** — Weekly compile: 24 sources. 0 new articles, 16 updated. 15 health issues (0 errors).
+
+- **2026-12-30T17:00:32.210Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/BHolmesDev/status/2138010573598032078 → raw/BHolmesDev-2138010573598032078.md (102 replies)
+- **2026-12-30T17:00:32.954Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/nginitycloud/status/2137740950126403889 → raw/nginitycloud-2137740950126403889.md (2 replies)
+- **2026-12-30T17:00:33.729Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/hexudong08/status/2138072647628144883 → raw/hexudong08-2138072647628144883.md (38 replies)
+- **2026-12-30T17:00:34.653Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/marekknc/status/2137866596022431882 → raw/marekknc-2137866596022431882.md (4 replies)
+- **2026-12-30T17:00:35.381Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/jvcktebvy/status/2137942917784191117 → raw/jvcktebvy-2137942917784191117.md (1 replies)
+- **2026-12-30T17:00:35.384Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
