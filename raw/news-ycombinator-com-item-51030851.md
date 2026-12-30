@@ -5,7 +5,9 @@ author: gmays
 date: 2026-12-23
 fetched: 2026-12-24
 type: forum-thread
-status: raw
+status: compiled
+compiled_to: [wiki/ai-code-review-bot-and-slop.md, wiki/economics-org-change-and-the-human-role.md]
+compiled_date: 2026-12-30
 source_method: hn_algolia_api
 points: 463
 linked_url: https://devin.ai/blog/neon-vs-opus

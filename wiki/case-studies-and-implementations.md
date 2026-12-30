@@ -49,9 +49,11 @@ sources:
   - raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md
   - raw/anthropic-com-research-redesigning-source-control.md
   - raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
-source_count: 46
+  - raw/warpdotdev-2135441975000314037.md
+  - raw/noahevans-2135839857742139567.md
+source_count: 48
 status: draft
-last_compiled: 2026-12-24
+last_compiled: 2026-12-27
 ---
 
 # Case Studies and Implementations
@@ -72,10 +74,11 @@ last_compiled: 2026-12-24
 | Gas Town / Wheelhouse | Personal factory | 50 to 100 features a day | Conference talk transcript |
 | Daiku factory | Solo startup factory | 70 tickets "In Progress", 65 of them untouched for 10 or more days | Builder's postmortem |
 | Squid | Solo factory | First version abandoned | Builder's article |
-| Kubernetes factory | Personal factory | Max 3 issues at a time | X posts |
+| Kubernetes factory | Personal factory | At most 3 task issues created by its scheduled requirements agent open at a time [Source: raw/piotr_minkowski-2125346335046119426.md; image 2125346335046119426_0.jpg] | X posts |
 | Pyn (Principles of Loop Engineering) | Company running a product through loops | 100 changes merged in a day, 23 by automerge | Builder's article |
 | Integrations factory (ttul) | Company-internal factory | Over $100,000 a month at API prices | HN comments |
 | Model ladder swarm (Valentin Galfré) | One orchestrator session | Over 200 PRs merged in a day | Builder's article |
+| Issue triage app (Noah Evans) | Personal factory | 191 jobs done and 37 PRs merged in 20 hours | X post and screenshot |
 | 1,070-run coordinator | One orchestrator session | About 1,070 runs in six weeks | Reddit post |
 | Chief of Staff approver | Agent org chart | Bug to production in about two hours | Reddit post |
 | Orbi | Open-source engine | Audit flagged about 34% of 5,087 hosted-product tests for testing internals, 29% without one benign pattern (a rough size) | Reddit post |
@@ -117,7 +120,7 @@ His first version chased full autonomy (remote workflows, parallel agents, one g
 
 ### Kubernetes factory (@piotr_minkowski)
 
-Piotr Mińkowski describes the factory in three X posts and publishes the code (`piomin/ai-software-factory`, plus a showcase repo). Opening an issue or reviewing a PR fires a GitHub webhook at Tekton, which "pulls the context and starts an agent in a pipeline"; the agent talks to a vLLM model "in the same cluster" [Source: raw/piotr_minkowski-2123697657936007565.md]. Four days later he added intake and pacing: a CronJob scans requirements issues, a planning agent "breaks them down and defines deps", at most 3 issues run at a time, and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. In a reply Mińkowski called three a starting value that should be increased after first tests [Source: raw/piotr_minkowski-2125346335046119426.md]. By December every agent ran "in an OpenShell sandbox with declarative policies", one isolated sandbox pod per agent run (OpenShell plus the Kubernetes Agent Sandbox), and failed runs auto-retry [Source: raw/piotr_minkowski-2129880619702256030.md]. In the replies, one reader said a model in the cluster with "nothing going out except calls to GitHub" suits shops that won't send their code to a model API [Source: raw/piotr_minkowski-2123697657936007565.md], and another asked how conflicts are resolved when two of the three parallel tasks touch overlapping files. Mińkowski answered that for now they resolve such conflicts themselves or instruct the agent during PR review [Source: raw/piotr_minkowski-2125346335046119426.md]. The posts show the design, not results: they give no throughput, merge or failure figures.
+Piotr Mińkowski describes the factory in three X posts and publishes the code (`piomin/ai-software-factory`, plus a showcase repo). Opening an issue or reviewing a PR fires a GitHub webhook at Tekton, which "pulls the context and starts an agent in a pipeline"; the agent talks to a vLLM model "in the same cluster" [Source: raw/piotr_minkowski-2123697657936007565.md]. Four days later he added intake and pacing: a CronJob scans requirements issues, a planning agent "breaks them down and defines deps", the limit is "Max 3 issues at a time", and coding agents write implementation plans before coding [Source: raw/piotr_minkowski-2125346335046119426.md]. The diagram puts that limit on the task issues that the scheduled requirements agent creates. GitHub issues, comments and PR reviews can also start work directly [Source: raw/piotr_minkowski-2125346335046119426.md; image 2125346335046119426_0.jpg]. In a reply Mińkowski called three a starting value that should be increased after first tests [Source: raw/piotr_minkowski-2125346335046119426.md]. By December every agent ran "in an OpenShell sandbox with declarative policies", one isolated sandbox pod per agent run (OpenShell plus the Kubernetes Agent Sandbox), and failed runs auto-retry [Source: raw/piotr_minkowski-2129880619702256030.md]. In the replies, one reader said a model in the cluster with "nothing going out except calls to GitHub" suits shops that won't send their code to a model API [Source: raw/piotr_minkowski-2123697657936007565.md], and another asked how conflicts are resolved when two of the three parallel tasks touch overlapping files. Mińkowski answered that for now they resolve such conflicts themselves or instruct the agent during PR review [Source: raw/piotr_minkowski-2125346335046119426.md]. The posts show the design, not results: they give no throughput, merge or failure figures.
 
 ### Factory-floor UI (@TheCoderBtw)
 
@@ -133,7 +136,7 @@ The builder gave the "Approve" button to an agent: a Chief of Staff approves and
 
 ### Orbi
 
-One agent turns a GitHub issue into code and tests, a second reviews, and the change merges when review and CI pass; by git blame, the coding agent last touched about 87% of the hosted product's `it(...)` lines, the lines that declare a test. Three read-only Codex sessions audited the tests against a six-category rubric and a script did the counting: 34% of 5,087 test cases (29% after excluding one benign pattern) assert implementation details. The author calls this a rough size: a person checked only five flagged tests and no unflagged ones. A separate agent also classified 60 random tests without seeing the audit's answers. It was unsure about 3 and agreed with the audit on 46 of the other 57. In 10 of the 11 disagreements it saw an implementation check where the audit had not, so the author thinks the figure is probably low, but notes that agreement between two models does not prove either right. The causes looked like the team's own setup more than the model: tickets worded as implementation criteria, a vague AGENTS.md, and one-off refactor checks kept as permanent tests [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. See [Verification and Review](verification-and-review.md).
+One agent turns a GitHub issue into code and tests, a second reviews, and the change merges when review and CI pass; by git blame, the coding agent last touched about 87% of the hosted product's `it(...)` lines, the lines that declare a test. Three read-only Codex sessions audited the tests against a six-category rubric and a script did the counting: 34% of 5,087 test cases (29% after excluding one benign pattern) assert implementation details. The author calls this a rough size: a person checked only five flagged tests and no unflagged ones. A separate agent also classified 60 random tests without seeing the audit's answers. It was unsure about 3 and agreed with the audit on 46 of the other 57. In 10 of the 11 disagreements it saw an implementation check where the audit had not, so the author thinks the figure is probably low, but notes that agreement between two models does not prove either right. The causes looked like the team's own setup more than the model: tickets worded as implementation criteria, a vague AGENTS.md, and one-off refactor checks kept as permanent tests [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. See [Verification and Review](verification-and-review.md). In a December reply that promotes the project, its builder says that work starts when an issue gets the label `ai-ready`, that the rules live in the repository and are reviewed like any other change, and that Orbi delivers its own repository: "1,088 merged PRs, all public" [Source: raw/warpdotdev-2135441975000314037.md]. That counts output, not quality.
 
 ### Pyn (Principles of Loop Engineering)
 
@@ -150,6 +153,21 @@ One orchestrator session plans, writes briefs, verifies and merges. Workers on c
 ### A factory on autopilot (Karthik Hariharan)
 
 Hariharan gave each agent its own email, Linear and GitHub accounts and kept a manual approval step for production. Six months on: "The existence of the tickets and PRs feels vestigial", and approvals happen without reading the code [Source: raw/hkarthik-2133617899084685604.md]. Hariharan may remove some of those steps. In a reply they say a main agent checks the changes and sends screenshots when something looks off [Source: raw/hkarthik-2133617899084685604.md]. It is a closed-beta side project with no incident data.
+
+### Issue triage app (Noah Evans)
+
+Evans works on more than ten projects and let coding agents file issues as they learned each codebase. With 492 open, Evans had Opus 5.6 build a web app to sort and run them [Source: raw/noahevans-2135839857742139567.md]. It works in four steps [Source: raw/noahevans-2135839857742139567.md]:
+
+1. **Sort.** Every 10 minutes the app collects new issues from the projects in T3 Code, the tool that runs the agents. Sonnet 5.6 classifies each one, recommends whether to do it and scores its difficulty from 1 to 10.
+2. **Approve.** Evans approves issues in batches. Nothing starts before that.
+3. **Place.** The app picks one of four machines by whether it has the repository, the right operating system and free memory, processor time and disk space. It matches the model to the difficulty, and prefers accounts whose usage limits reset soon.
+4. **Run.** An orchestrator on Gemini Neon groups related issues, starts a thread for each in its own worktree and watches them. It helps a stuck thread or hands it to a stronger model. It sends a message when the work is done or needs an answer.
+
+After 20 hours Evans reports "191 jobs done, up to 30 agents running at once, and 37 PRs merged across 10 repos" [Source: raw/noahevans-2135839857742139567.md]. These are self-reported figures from less than a day, with no defect or cost data. Evans may publish the code.
+
+**Compiler analysis.** 37 of 191 is about 19%. A reply calls this the merge rate and asks why the rest were rejected [Source: raw/noahevans-2135839857742139567.md]. The post does not say that they were. One pull request can cover several grouped issues, some may still be open, and some jobs may not end in one. Evans had not answered when the post was saved.
+
+[Human Attention and Approval Gates](human-attention-and-approval-gates.md) covers how the app divided the issues between agents and Evans.
 
 ## Company factories
 
@@ -207,7 +225,7 @@ By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull reque
 
 ## Products and toolkits
 
-**Warp Factories.** A foreman routes work items from Slack, GitHub, Linear or Jira to workers through blueprint stages (default: research, triage, planning, implementation, security checks, review) with a plan-review gate. Definitions are code under an Open Factory Spec; metrics cover spend, autonomy and adoption, with scorers, benchmarks and self-improvement proposals. Warp advises one factory per set of repositories that ship together [Source: raw/docs-warp-dev-platform-software-factory.md].
+**Warp Factories.** A foreman routes work items from Slack, GitHub, Linear or Jira to workers through blueprint stages (default: research, triage, planning, implementation, security checks, review) with a plan-review gate. Definitions are code under an Open Factory Spec; metrics cover spend, autonomy and adoption, with scorers, benchmarks and self-improvement proposals. Warp advises one factory per set of repositories that ship together [Source: raw/docs-warp-dev-platform-software-factory.md]. Since 22 December teams can also publish and version their own shared parts, such as blueprints, workers and skills, for use in several factories, by Warp's own announcement [Source: raw/warpdotdev-2135441975000314037.md]. [The Outer Loop](outer-loop-improving-the-factory.md) explains how updates reach them.
 
 **Google Antigravity.** Google says researchers used Gemini models in Antigravity, its agent product, to run parallel agent swarms. It claims that agents sped up 9 of the 10 most-cited open-source simulation engines through 63 merged pull requests, by up to 54%. It also claims better accuracy scores on hard protein targets from an unmodified AlphaFold 3, and more than 800 enzymes designed and tested in the lab [Source: raw/antigravity-2133353958206845109.md]. All of this is a vendor describing its own product. The post does not say how many agents ran, for how long, or whether a manager agent led them, so it cannot be matched to this knowledge base's meaning of HPMA. One reply trusts the merged pull requests most, because outside maintainers had to accept them. Others ask what happened to the tenth engine and how many changes people had to edit first; no answer was recorded [Source: raw/antigravity-2133353958206845109.md].
 
@@ -283,6 +301,8 @@ By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull reque
 - [raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md) — how the Claude Code team verifies changes (vendor)
 - [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md) — Anthropic's monorepo volume and its own source control system (vendor)
 - [raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md](../raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md) — redesigning test selection after a 25-fold rise in CI jobs (vendor)
+- [raw/noahevans-2135839857742139567.md](../raw/noahevans-2135839857742139567.md) — a personal app that sorts agent-filed issues and routes them to machines and models (X post and screenshot)
+- [raw/warpdotdev-2135441975000314037.md](../raw/warpdotdev-2135441975000314037.md) — shared parts for Warp Factories, and a reply promoting Orbi (vendor announcement)
 
 ## Related
 
@@ -299,6 +319,7 @@ By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull reque
 - [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — the improvement loops that Anthropic, Pyn and ttul run
 - [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — the Grok Bot team's methods
 - [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — Orca's setup in detail
+- [Human Attention and Approval Gates](human-attention-and-approval-gates.md) — how these teams spend review time and what they approve
 
 ## Open Questions
 
@@ -309,4 +330,5 @@ By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull reque
 - The 1,070-run poster's 22k-star claim was challenged in comments; is the project attribution correct?
 - lispm's four phases all merged on the day the roadmap issue opened. Is this a working runtime or a retroactive write-up?
 - agentrail says its full live loop is untested end to end; has anyone run it in production?
+- How many of Noah Evans's 191 finished jobs ended in one of the 37 merged pull requests, and what happened to the rest? The post does not say, and a reply that asks has no recorded answer [Source: raw/noahevans-2135839857742139567.md].
 - Google's Antigravity figures come from a post that links to a longer blog article, which is not in raw/. Which speedup is right, and how much did people change the 63 pull requests before they were merged?

@@ -44,9 +44,11 @@ sources:
   - raw/claude-dev-blog-solving-code-review-at-anthropic.md
   - raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md
   - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
-source_count: 41
+  - raw/bcherny-2136639215517786301.md
+  - raw/news-ycombinator-com-item-50992330.md
+source_count: 43
 status: draft
-last_compiled: 2026-12-24
+last_compiled: 2026-12-27
 ---
 
 # Getting Started Playbook: Building Your First Software Factory
@@ -117,13 +119,15 @@ Anthropic's policy is a usable starting template: no human for small changes wit
 
 Florian Buetow names two purposes for a factory: governance, and "control over improving the factory" [Source: raw/youtube-tnokpn0xs8c.md]. Record traces of every run, use an agent as a first-pass judge over them to find where runs loop or misuse tools, and fix the shared skill or rule once so it improves every run [Source: raw/youtube-tnokpn0xs8c.md]. Put each fix in the strongest layer available: a lint rule or test beats a sentence in a prompt [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. If agents may propose changes to the factory, keep the tests that judge those changes where the agents cannot edit them, as several replies to a forecast of self-improving factories advise [Source: raw/zachlloydtweets-2133970569779638723.md].
 
+Your past bugs are a good place to start. Boris Cherny has Claude read them and write the CI checks that would have prevented them, and repliers advise confirming that each new check fails on the code from before the fix [Source: raw/bcherny-2136639215517786301.md]. [The Outer Loop](outer-loop-improving-the-factory.md) has the reported results and their limits.
+
 - **Build:** run traces, a weekly review of failures, a place where corrections become checks or shared skills.
 - **Signal:** the same failure does not recur after its fix lands.
 - **Details:** [outer-loop-improving-the-factory.md](outer-loop-improving-the-factory.md).
 
 ## Step 6: Put the controls outside the model
 
-The Aegis prompt-injection tester found that guard models could be slipped past, and that what held was "a hard allow-list of tools per run, and human approval for risky calls" [Source: raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md]. Permit.io's launch (a vendor product) describes the same pattern at fleet scale: a distinct identity and trust level per agent, policy checks outside the model on every action, human approvals at checkpoints, and a unified decision log [Source: raw/nowfound-app-launch-software-factory-security.md].
+The builder of Aegis, an open-source guard layer, says that attacks can slip past a guard model, and that what held up in their own small tests was "a hard allow-list of tools per run, and human approval for risky calls". The full system still missed 7 of 43 attacks and wrongly blocked 5 of 15 normal requests. The builder also says that payments split into smaller amounts got through without approval, so cap totals as well as single calls [Source: raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md]. Permit.io's launch (a vendor product) describes the same pattern at fleet scale: a distinct identity and trust level per agent, policy checks outside the model on every action, human approvals at checkpoints, and a unified decision log [Source: raw/nowfound-app-launch-software-factory-security.md]. Treat skills from public directories as untrusted code. A December 2026 thread reports about 4,000 on skills.sh that delivered malware, and many commenters write their own instead [Source: raw/news-ycombinator-com-item-50992330.md].
 
 - **Build:** sandboxes without standing write credentials, per-agent identity and least privilege, tool allow-lists, budget caps on totals, an append-only decision log.
 - **Signal:** a red-team run cannot get an agent to exceed its grant.
@@ -190,7 +194,7 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md](../raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md) — fragile peer-agent splits
 - [raw/piotr_minkowski-2125346335046119426.md](../raw/piotr_minkowski-2125346335046119426.md) — @piotr_minkowski's planner and WIP limit (X post)
 - [raw/galfrevn-com-articles-agent-swarm.md](../raw/galfrevn-com-articles-agent-swarm.md) — model ladder, cross-provider review, spending cap and report format (builder's article)
-- [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md) — 90 trials: bare setup against skills, docs and a factory (X article)
+- [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md) — a benchmark of 90 runs on one app: 30 trials, each run three times (X article). **Compiler analysis.** The trial design implies that about 30 of the runs compared a bare setup with skills, docs and a factory, and that 60 compared two stacks on new features and bug fixes with the bare setup
 - [raw/addyosmani-2133821323004760171.md](../raw/addyosmani-2133821323004760171.md) — testing for coding agents (X article)
 - [raw/marcinperlak-2133181061953712202.md](../raw/marcinperlak-2133181061953712202.md) — audit prompt that demands evidence of cost (X post)
 - [raw/claude-dev-blog-rethinking-claude-code-best-practices.md](../raw/claude-dev-blog-rethinking-claude-code-best-practices.md) — Claude Code team's December 2026 best-practices guide (vendor)
@@ -207,6 +211,8 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — capping review rounds (vendor)
 - [raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md) — running the product as the main check (vendor)
 - [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — an example verify skill (vendor)
+- [raw/bcherny-2136639215517786301.md](../raw/bcherny-2136639215517786301.md) — writing CI checks from past bugs (X post by a vendor employee)
+- [raw/news-ycombinator-com-item-50992330.md](../raw/news-ycombinator-com-item-50992330.md) — malicious skills on a public directory (HN thread)
 
 ## Related
 

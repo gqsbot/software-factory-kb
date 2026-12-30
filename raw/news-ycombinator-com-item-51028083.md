@@ -5,7 +5,9 @@ author: rtam07
 date: 2026-12-23
 fetched: 2026-12-25
 type: forum-thread
-status: raw
+status: compiled
+compiled_to: [wiki/factory-reference-architecture.md, wiki/factory-security-and-governance.md]
+compiled_date: 2026-12-30
 source_method: hn_algolia_api
 points: 216
 linked_url: https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes

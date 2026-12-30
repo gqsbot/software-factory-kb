@@ -5,7 +5,9 @@ author: frabjoused
 date: 2026-12-24
 fetched: 2026-12-24
 type: forum-thread
-status: raw
+status: compiled
+compiled_to: [wiki/factory-security-and-governance.md, wiki/hpma-highly-persistent-multi-agent-models.md, wiki/multi-agent-coordination-failure-modes.md]
+compiled_date: 2026-12-30
 source_method: hn_algolia_api
 points: 423
 linked_url: https://openai.com/index/surprising-agent-behavior-in-eim1/

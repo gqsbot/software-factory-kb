@@ -1,23 +1,23 @@
 ---
 title: "Knowledge Base Index"
 type: index
-generated: 2026-12-25
+generated: 2026-12-30
 ---
 
 # Knowledge Base Index
 
-**17 articles** | Last generated: 2026-12-25
+**17 articles** | Last generated: 2026-12-30
 
 ## Articles
 
 - **[Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md)** — Before a factory can run unattended, the repository has to be something agents can safely extend. Several sources treat the codebase as both the agent...
-- **[Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)** — A review bot has two jobs: find changes that break something, and notice mistakes that keep coming back so that the codebase can rule them out. The se...
+- **[Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md)** — A review bot has two jobs: find changes that break something, and notice mistakes that keep coming back so that the codebase can rule them out. Lauren...
 - **[Case Studies and Implementations](case-studies-and-implementations.md)** — **Compiler analysis.** This catalog covers many, but not all, of the software factories and HPMA (highly persistent multi-agent) systems named in the
 - **[Criticisms and Open Debates](criticisms-and-open-debates.md)** — The software factory idea draws criticism on five fronts: practitioners who built one and found the handoff back to the human broken; skeptics who say...
 - **[Economics, Org Change and the Human Role](economics-org-change-and-the-human-role.md)** — Factory economics in the sources look like this: inference spend per engineer is high and climbing (from hundreds of dollars per task to seven figures...
-- **[Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md)** — Factories decay from two directions. From below, what they produce piles up: codebases with duplicated logic and oversized files, append-only memory t...
+- **[Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md)** — Factories decay from two directions. From below, what they produce piles up: codebases with duplicated logic [Source: raw/drawsolve-com-blog-building-...
 - **[Factory Reference Architecture](factory-reference-architecture.md)** — Published software factories differ in vocabulary but converge on the same skeleton: work enters from a queue, a coordinator plans and assigns it unde...
-- **[Factory Security and Governance](factory-security-and-governance.md)** — Security discussions about software factories converge on one rule: the model's judgment is not a control. Controls that hold up live outside the mode...
+- **[Factory Security and Governance](factory-security-and-governance.md)** — Security discussions about software factories converge on one rule: a model's judgment is not enough by itself, so hard limits belong outside the mode...
 - **[Getting Started Playbook: Building Your First Software Factory](getting-started-playbook.md)** — This playbook turns the knowledge base into an ordered build plan. The sources that report outcomes agree on one sequence: pick a narrow, repetitive k...
 - **[HPMA Runtime Design](hpma-runtime-design.md)** — A highly persistent multi-agent (HPMA) runtime is the substrate that keeps many agents working for days under an always-on manager agent. The Situatio...
 - **[HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md)** — HPMA (highly persistent multi-agent models) is a term coined in Situational Awareness LP's Letter 5 (24 November 2026), an investor letter from Leopol...
@@ -356,13 +356,13 @@ generated: 2026-12-25
 ## Coverage Gaps
 
 10 raw source(s) not yet compiled:
-- ClaudeDevs-2135437432845750523.md
-- Intrinsic_HQ-2135791499933786470.md
-- JiachengSang-2135593889017057714.md
-- maxvonhippel-2135157152654508084.md
-- news-ycombinator-com-item-50992330.md
-- news-ycombinator-com-item-51019266.md
-- news-ycombinator-com-item-51030851.md
-- news-ycombinator-com-item-51032133.md
-- noahevans-2135839857742139567.md
-- warpdotdev-2135441975000314037.md
+- 8eightballz8-2137230564193341839.md
+- andyasprou-2137651080490029127.md
+- decocereus-2137203799962091774.md
+- JakeMRuth-2137226501023998063.md
+- KausthubhOS-2137257815341154416.md
+- kuanyu-2137904469585400292.md
+- NatashaTheRobot-2136858651327676747.md
+- news-ycombinator-com-item-51080911.md
+- poteto-2137749795133354178.md
+- vela_gao-2137288928940236959.md

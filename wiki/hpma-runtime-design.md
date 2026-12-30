@@ -32,7 +32,7 @@ sources:
   - raw/orca-dev-docs-cli-automations.md
 source_count: 27
 status: draft
-last_compiled: 2026-12-22
+last_compiled: 2026-12-27
 ---
 
 # HPMA Runtime Design
@@ -183,6 +183,7 @@ The letter warns that keeping agent swarms from going rogue is hard and gives re
 - [Case Studies and Implementations](case-studies-and-implementations.md) — GRIMM, cos-kit, lispm as cases
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — fleet skepticism and the one-agent-versus-swarm debate
 - [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — a product that meets part of these requirements
+- [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — how shared memory turns into a garbage dump, and why runtimes get rebuilt
 
 ## Open Questions
 

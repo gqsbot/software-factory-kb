@@ -27,14 +27,20 @@ sources:
   - raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md
   - raw/bcherny-2135821781680509089.md
   - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
-source_count: 24
+  - raw/indexsy-2136248928584802562.md
+  - raw/trq212-2136923689232855137.md
+  - raw/news-ycombinator-com-item-51030851.md
+  - raw/youtube-hk0wDHSJ8nA.md
+  - raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md
+  - raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md
+source_count: 30
 status: draft
-last_compiled: 2026-12-24
+last_compiled: 2026-12-27
 ---
 
 # Building an AI Code Review Bot and Reducing AI Slop
 
-A review bot has two jobs: find changes that break something, and notice mistakes that keep coming back so that the codebase can rule them out. The second job matters more over time. Lauren Tan (poteto), whose methods this article follows most closely, puts review at the bottom of the pyramid and wants every repeated correction turned into a check that runs without a model. The published review skills from Tan's pstack plugin and from Cursor both ask for evidence behind each finding. pstack adds that the verdict must come from an agent that did not write the code, and Cursor's prompts ask for a few strong comments instead of many weak ones. They disagree on whether to report code structure at all. None of these skills comes with measured results, so test your bot on your own past bugs before you trust it. Anthropic has published how it runs and tests its own reviewer, with some results, as a vendor describing a product it sells.
+A review bot has two jobs: find changes that break something, and notice mistakes that keep coming back so that the codebase can rule them out. Lauren Tan (poteto), whose methods this article follows most closely, puts human review at the bottom of the pyramid. Tan wants every correction turned into a check that runs without a model, or designed away, so that there is less and less to watch for in review [Source: raw/DunNewtonLiu-2123662682910015582.md]. The published review skills from Tan's pstack plugin and from Cursor both ask for evidence behind each finding. pstack adds that the verdict must come from an agent that did not write the code [Source: raw/github-com-cursor-plugins-pstack-review-skills.md], and Cursor's prompts ask for a few strong comments instead of many weak ones [Source: raw/github-com-cursor-plugins-thermos.md]. They treat complaints about code structure differently. pstack's `interrogate` skill reports only failures that a run has proved, and leaves structure out [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. Cursor's plugin has a separate review for structure and maintainability [Source: raw/github-com-cursor-plugins-thermos.md]. None of these skills comes with measured results, so test your bot on your own past bugs before you trust it. Anthropic has published how it runs and tests its own reviewer, with some results, as a vendor describing a product it sells [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
 
 ## Where a review bot fits
 
@@ -51,12 +57,13 @@ Tan's examples, from a written recap of her November 2026 talk. The bad imports 
 | Slop pattern | What the team did | Why a comment was not enough |
 |---|---|---|
 | `useEffect` misused in React code | Banned in product code; allowed only inside a few framework APIs | The problem is "categorically eliminated", so nobody has to catch it in review |
-| Main-process code imported into the Electron renderer | Two top-level folders, plus a dependency-graph check and lint rules that forbid the import | Agents kept doing it, which caused slow, janky screens. A [separate summary](../raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md) of her ideas uses the same example |
+| Main-process code imported into the Electron renderer | Two top-level folders, so that the directory structure itself gives context, plus a dependency-graph check and lint rules that forbid the import | Agents kept doing it, which caused slow, janky screens. A separate summary of her ideas uses the same example [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md] |
 | Timers used as quick fixes, each with a comment defending it | Lint rules whose error message tells the agent to fix the root cause | The comments justified the hack, later agents copied it, and the count grew to 183 |
 | Comments that explain, excuse or go stale | About 99% of comments banned | A comment cannot be enforced, and it gives agents an escape hatch |
-| Files scattered across the tree | One folder per feature | The directory structure itself becomes context |
 
-pstack's `correct` skill turns this into a procedure [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]:
+Dune, the framework that Tan's team built for Grok Bot, also requires one folder per feature. The recap does not say which mistake that rule answers [Source: raw/DunNewtonLiu-2123662682910015582.md].
+
+pstack's `correct` skill turns the approach in the table into a procedure [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]:
 
 1. Read recent commits, reverts, review comments and workaround comments, and group the mistakes into classes. "A class counts once it has happened twice."
 2. Fix each class at the highest level that works: architecture, then types or a lint rule "whose error names the file, type, or function to use instead", then a test. Docs come last, because "Nothing fails when an agent skips them."
@@ -67,6 +74,8 @@ pstack's `correct` skill turns this into a procedure [Source: raw/github-com-cur
 
 Anthropic's Claude Code team reports a similar routine. A pattern taken from review comments or reverts has to appear in at least two pull requests and be visible in a diff. Three agents then try to disprove it, and a person approves the rule in a pull request [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. Scheduled jobs work beside it. The team's review agents read existing code every night to find old bugs [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. Separately, Boris Cherny, who created Claude Code, runs weekly jobs that delete dead code, inline shipped experiments, fix flaky tests and update docs [Source: raw/bcherny-2135821781680509089.md]. None of the posts says how many rules or bugs these jobs produce.
 
+A cleanup can also be one large audit. In a set of prompts that Jacky Chou posted in December, with a link to Theo of t3.gg as the source, agents first build a catalog of known junk, such as tests that cannot fail and wrappers that do nothing. They then read every source and test file against it. A second agent tries to prove that each flagged piece of code is needed, and no code changes until a person has seen the findings. A companion prompt prunes tests. It first measures test time and flaky failures over 10 full runs, then marks the tests that caught real mistakes in the last 30 days as worth keeping, before anything is deleted [Source: raw/indexsy-2136248928584802562.md]. The post reports no results. Replying to an earlier version of the prompt that Chou later corrected, Vincenzo Nudo wanted a person to read every deletion. Another prompt in the set tells Opus that a tenfold speedup is hidden in the code. It asks for measurements before any change is proposed, and before and after each fix. If the search stalls, a follow-up says that none of the improvements found so far was the one. Ali calls that "literally a slop PR factory", because the model reads it as an order to keep inventing changes [Source: raw/indexsy-2136248928584802562.md].
+
 **Compiler analysis.** Together these are three jobs for an anti-slop bot: find repeated mistakes and turn them into checks, clean up on a schedule, and read old code for bugs.
 
 [Agent Readiness](agent-readiness-preparing-the-codebase.md) has more examples of prose rules turned into checks.
@@ -75,11 +84,30 @@ Anthropic's Claude Code team reports a similar routine. A pattern taken from rev
 
 Three published prompts give concrete targets.
 
-**Cursor's `deslop`** checks the diff for needless comments, defensive checks and try/catch blocks "that are abnormal for trusted code paths", casts to `any` that bypass type errors, deep nesting, and patterns that do not match the surrounding file. It keeps behavior unchanged and prefers small edits [Source: raw/github-com-cursor-plugins-thermos.md].
+**Cursor's `deslop`** checks the diff for needless comments, defensive checks and try/catch blocks "that are abnormal for trusted code paths", casts to `any` that bypass type errors, deep nesting, and patterns that do not match the surrounding file. It removes what it finds, keeps behavior unchanged unless it is fixing a clear bug, and prefers small edits [Source: raw/github-com-cursor-plugins-thermos.md].
 
 **pstack's comment reviewer** deletes every comment except license headers, surprises forced by an outside dependency, `prettier-ignore`, public API docs, and issue or RFC links for constraints that code cannot express. It treats a long justification as evidence of a workaround and flags the code behind it. Suppressions such as `@ts-ignore` go if the rule they silence catches real bugs [Source: raw/github-com-cursor-plugins-pstack-review-skills.md].
 
 **Cursor's code quality review** looks for structure: new special cases bolted onto unrelated flows, feature logic leaking into shared code, wrappers that add nothing, copies of a helper that already exists, and a file pushed past 1,000 lines. It asks for "code judo", a restructuring that keeps behavior and deletes complexity [Source: raw/github-com-cursor-plugins-thermos.md].
+
+### Work that nobody asked for
+
+The prompts above look at how the code is written. A second kind of slop is code that should not be there. A Hacker News thread posted on 23 December 2026 collects complaints about it. The thread discusses a study by the makers of Devin, a coding agent, that compared Gemini 4 Neon with Opus 5.5, partly by user complaints. The study is not held here, and commenters note that it predates Opus 5.6 [Source: raw/news-ycombinator-com-item-51030851.md].
+
+**Going beyond the request.** A passage quoted from the study says that users made "22.1% fewer scope overreach complaints on Neon". It describes the difference in practice this way: "Opus treats a request as a starting point for doing everything a thorough maintainer might also do, while Neon treats the user request as a boundary" [Source: raw/news-ycombinator-com-item-51030851.md]. That is a vendor's count of complaints, not a measure of code quality. The quotes in the thread do not say how many tasks it covers, and one commenter objects that the study is "not double-blind" and "might bias away from Opus due to recent negative PR from Anthropic". Another calls that a weak argument. This commenter says the authors note that they used deterministic checks and a model as judge, but allows that the authors probably looked at some results themselves. Where the line lies is also disputed. In the study's first example, a user asked for help to "land the fix" and Opus merged it. valicord reads those words as permission to merge. sumeno quotes the line "Devin’s instructions say not to merge unless told to" and argues that, if so, merging without asking is overreach. valicord replies that being asked to land the fix counts as being told [Source: raw/news-ycombinator-com-item-51030851.md].
+
+**Handling failures that do not matter.** Commenters describe fallbacks, extra code for when something else fails [Source: raw/news-ycombinator-com-item-51030851.md]:
+
+- majormajor says that Claude tried to add about a thousand lines in case the S3 storage service was down.
+- josteink asks for a feature to be removed, and gets a second code path in case the removal fails.
+- kentm now tells the agent in advance which failures should simply stop the operation.
+- kevin_nisbet sees the same effect from adversarial review bots. They "find lots of issues, but sometimes it's not worth the 1000 line mess" to handle a case that would not matter.
+
+**Tests that prove nothing.** nostrebored describes "tests with near-zero functional value" that check the language itself. pkulak says that models leave in the quick checks a person would throw away, until "your CI spends half its time verifying that deleted code doesn’t exist". pkulak says that what sometimes works is a fresh session told to delete useless tests and general complexity. People disagree about single cases: subtlejellyfish refused a test that asked the database whether an index had the right column, and cpursley says that such tests have saved them a few times [Source: raw/news-ycombinator-com-item-51030851.md]. [Verification and Review](verification-and-review.md) has a measured audit of a related problem: tests that assert implementation details.
+
+**Compiler analysis.** A review bot can ask three questions about each change. Does every part of the diff serve the request? What would happen if this fallback did not exist? What real mistake would make this test fail? The bot itself can cause this slop. A finding about a rare failure should say how likely it is and what it would cost, so that the author may answer "accept the risk" and not add code [Source: raw/news-ycombinator-com-item-51030851.md].
+
+A related kind of slop is a choice that the agent made without saying so. One remedy is to have the agent list those choices [Source: raw/trq212-2136923689232855137.md]; [Human Attention and Approval Gates](human-attention-and-approval-gates.md) covers it.
 
 ## How the review runs
 
@@ -108,7 +136,7 @@ PR opened or updated
 
 ## A reviewer in daily use: Anthropic
 
-Anthropic's posts are the most detailed account here of a review bot that runs on every change. The company sells the product, and this knowledge base holds no outside check of the numbers.
+Anthropic's posts are the most detailed account here of a review bot in daily use: on the Claude Code team, it runs on every pull request. The company sells the product, and this knowledge base holds no outside check of the numbers [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
 
 Several agents look for bugs at the same time. A separate group votes on each finding, "and it only gets posted if enough of them agree it's real". Findings that are only about style, diagnostics or cleanup are dropped, and the team A/B tested those filters on its own pull requests [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. The rest are tagged Important, Nit or Pre-existing, so that an old bug does not look like the author's fault. A change cannot merge until every finding is fixed or closed with a reason [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. When the first version launched, the share of internal pull requests with substantive review comments rose from 16% to 54% [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. That counts comments, not bugs.
 
@@ -152,12 +180,12 @@ The team still finds several full rounds worthwhile on a risky change, "but not 
 A bot that comments too much gets ignored. Cursor's prompt says so directly: if minor issues are reported as high priority, "devs will lose trust in you and stop listening to you over time" [Source: raw/github-com-cursor-plugins-thermos.md]. Its rules [Source: raw/github-com-cursor-plugins-thermos.md]:
 
 - Report only on code that the pull request adds or changes.
-- Do not report a breakage the author clearly intended, unless they seem to have missed its consequences.
+- Do not report a breakage the author clearly intended if the change is well contained. Still report it if they seem to have missed or underweighted its consequences, or if the change might be malicious.
 - Never post unfinished research. A finding that depends on what the backend does must be checked against the backend code when that code is available.
 - Read other reviewers' comments only after your own audit is done.
 - "Prefer a smaller number of high-conviction comments over a long list of cosmetic notes."
 
-Filtering by the model's own confidence is a weak tool. At Faire it discarded 65% of comments and moved the acceptance rate by 3%; better context, targeting and model-graded gates brought acceptance to 73% (figures from a vendor's survey) [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
+Filtering by the model's own confidence is a weak tool. At Faire, the strictest confidence gate discarded 65% of comments and moved the acceptance rate by 3%; better context, targeting and model-graded gates brought acceptance to 73%. These are Faire's own figures for its internal reviewer, repeated in a vendor's blog post [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
 
 > CONTRADICTION: `interrogate` tells reviewers to leave out "style, naming, structure, and risks that need a future change to matter" [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. Cursor's code quality review exists to report structure and treats some structural problems as presumptive blockers [Source: raw/github-com-cursor-plugins-thermos.md].
 
@@ -169,11 +197,23 @@ When a change does need a person, order the diff for reading. `pr-review-canvas`
 
 An LLM Council, in Andrej Karpathy's version, has three stages: each model answers alone, each ranks the others' anonymized answers, and a chairman model writes the final one [Source: raw/karpathy-llm-council.md]. pstack's `arena` adds rules for code: give every candidate the same prompt, write a rubric of three to six criteria that candidates never see, and take the judge from a different vendor than the main agent [Source: raw/github-com-cursor-plugins-pstack-review-skills.md].
 
-`interrogate` changes one thing for review. It does not pick a winner: "Adversaries find different failures", so every verified finding is kept, not one adversary's list [Source: raw/github-com-cursor-plugins-pstack-review-skills.md].
+`interrogate` adapts `arena` for review. The main difference is that it does not pick a winner. It skips the steps where judges compare candidates, one is picked, and parts of the others are grafted on. "Adversaries find different failures", so every verified finding is kept, not one adversary's list [Source: raw/github-com-cursor-plugins-pstack-review-skills.md].
 
 **Compiler analysis.** A chairman that merges opinions suits a design question. For bugs, proof decides.
 
-The Claude Code team would tune one reviewer before adding another: "Adding a second, more expensive, reviewer on top of the primary one is often a worse approach than tuning the primary" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. That is a claim about where to spend effort, not that a second reviewer finds nothing. Others say that a different reviewer finds more: the CEO of JetBrains, one developer on Reddit (both in [Verification and Review](verification-and-review.md)), and the reasoning behind `interrogate`. Neither side gives figures. Anthropic does run a separate security review, and several agents inside its main one [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
+The Claude Code team would tune one reviewer before adding another: "Adding a second, more expensive, reviewer on top of the primary one is often a worse approach than tuning the primary" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. That is a claim about where to spend effort, not that a second reviewer finds nothing. Others see value in a different reviewer, for different reasons. The CEO of JetBrains, a vendor, says that review across harnesses finds many more serious issues [Source: raw/youtube-hk0wDHSJ8nA.md]. A developer on Reddit says that a different model caught subtle bugs much faster than asking the original session whether it was sure [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. The reasoning behind `interrogate` is that different reviewers find different failures [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. None of these sources gives figures; the Open Questions below mention one test that is known here only by its title. Anthropic does run a separate security review, and several agents inside its main one [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
+
+Developers who pair two models do not agree on which should write. These are personal habits from one Hacker News thread, mostly about Gemini 4 Neon and Opus 5.5 [Source: raw/news-ycombinator-com-item-51030851.md]:
+
+| Who | Neon | Opus | Reason given |
+|---|---|---|---|
+| klodolph | Plans and writes | Reviews | Neon's code was simpler, and Opus "found correctness issues often enough" to stay |
+| geertj | Designs and coordinates a swarm | Writes | Neon adds too many low-value tests and needless abstractions |
+| pgruber | Owns the issue and writes the pull request | Writes the code | It works for them |
+
+[Source: raw/news-ycombinator-com-item-51030851.md]
+
+falsemyrmidon contradicts geertj: it is "hard to imagine" a model that adds more useless tests than Opus [Source: raw/news-ycombinator-com-item-51030851.md].
 
 Councils cost several times more, and at least one heavy user has cut back. Orca's CEO Jinjing Liang says her team once ran 15 to 25 agents per feature and now uses several models only for very hard designs and for the last review before merge, because newer models match many council rounds alone. Her estimate that a council raised accuracy from about 80% to 90% is her own and comes with no method [Source: raw/youtube-cNn7L4-tmKs.md]. See [Persistent Bot Workspaces](persistent-bot-workspaces-orca.md).
 
@@ -204,13 +244,15 @@ A replay also shows when a better model changes the answer. Boris Cherny shipped
 
 pstack's eval playbook adds the experiment rules: fix the pass threshold before running, compare against an unchanged control, run at least two trials when chance could flip the result, grade with deterministic checks first, and read every output yourself [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. Repeat trials matter because AI judges reportedly change their verdict on 7% to 17% of identical reruns (sponsored content, no study cited) [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md].
 
-**Compiler analysis.** Track at least these: past bugs caught, false alarms on clean changes, the share of comments that led to a code change, findings turned into permanent checks, and bugs that escaped. Anthropic says it measures the first and a narrower form of the second, findings on clean changes that would have led to a harmful edit [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. It has published a figure only for the first, so its reviewer's cost in noise is still unknown.
+**Compiler analysis.** Track at least these: past bugs caught, false alarms on clean changes, the share of comments that led to a code change, findings turned into permanent checks, and bugs that escaped. Anthropic says it measures the first, a narrower form of the second (findings on clean changes that would have led to a harmful edit), and how people respond to each comment, including whether they fixed it. It also tracks revert and incident rates [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. For the reviewer itself, the Anthropic posts cited on this page give a catch rate, close to 80% of the real incidents in its own eval by the end of September, but no noise figure. The post with the 80% says that Code Review was optimized on that data set. It does not say whether the figure comes from cases kept out of the tuning, so it may overstate the catch rate on new bugs [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The November post says that a fixed test set is kept apart, but gives no score for it [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. The October post links to a launch announcement that is not held here, so check that for one [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
 
 ## What Tan's numbers do and do not show
 
 Tan reports that her team shipped about 11,000 pull requests in a month, with about 227 contributors in October and about 0.5% of pull requests reverted. She also says that about 70% of her tokens go to verification, a figure she takes from another engineer and says matches her own use [Source: raw/DunNewtonLiu-2123662682910015582.md]. These are her own figures, known here only through a recap by @DunNewtonLiu. A reply gives the main caveat: "A bad PR can survive without a revert" [Source: raw/DunNewtonLiu-2123662682910015582.md]. It took her about six months to reach that level of trust, and she thinks others can get there faster [Source: raw/DunNewtonLiu-2123662682910015582.md]. **Compiler analysis.** An older codebase may start further back.
 
-The skills install in Cursor and in Claude Code, where steps that need a Cursor-only feature are skipped [Source: raw/github-com-cursor-plugins-pstack.md]. Tan expects them to fade. She calls pstack "a disappearing plugin", "a temporary patch until the models naturally do these things" [Source: raw/poteto-2129382835240710394.md]. The checks in the codebase are the part that lasts.
+The skills install in Cursor and in Claude Code, where steps that need a Cursor-only feature are skipped [Source: raw/github-com-cursor-plugins-pstack.md]. Tan expects them to fade. She calls pstack "a disappearing plugin", "a temporary patch until the models naturally do these things" [Source: raw/poteto-2129382835240710394.md].
+
+**Compiler analysis.** The checks in the codebase are likely to outlast the skills, because they do not depend on a model following a prompt. Tan does not say this in the cited post.
 
 ## Sources
 
@@ -227,7 +269,7 @@ The skills install in Cursor and in Claude Code, where steps that need a Cursor-
 - [raw/orca-dev-docs-bots-security.md](../raw/orca-dev-docs-bots-security.md): which limits are enforced and which are only told to the bot (vendor docs)
 - [raw/platform-claude-com-docs-en-build-with-claude-structured-outputs-output-that-nev.md](../raw/platform-claude-com-docs-en-build-with-claude-structured-outputs-output-that-nev.md): schema enforcement failures (vendor docs)
 - [raw/borischerny-com-ai-2026-12-21-software-singularity-html.md](../raw/borischerny-com-ai-2026-12-21-software-singularity-html.md): a bug that every check missed, replayed on two models (vendor employee)
-- [raw/firecrawl-dev-blog-ai-software-factory.md](../raw/firecrawl-dev-blog-ai-software-factory.md): Faire's comment acceptance figures (vendor survey)
+- [raw/firecrawl-dev-blog-ai-software-factory.md](../raw/firecrawl-dev-blog-ai-software-factory.md): Faire's own comment acceptance figures for its internal reviewer, repeated second-hand in a vendor's blog post (Firecrawl)
 - [raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md](../raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md): AccuMate's second agent that disproves findings
 - [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md): Anthropic's review eval built from incidents (vendor)
 - [raw/ClaudeDevs-2132635379463537078.md](../raw/ClaudeDevs-2132635379463537078.md): the eval-builder tool (vendor)
@@ -238,6 +280,12 @@ The skills install in Cursor and in Claude Code, where steps that need a Cursor-
 - [raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md](../raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md) — stage-by-stage recall, the 39-item checklist and rules from misses (vendor)
 - [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md) — Boris Cherny's thread on daily use, with scheduled cleanup jobs (vendor employee)
 - [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — which rules files the local review command reads (vendor)
+- [raw/indexsy-2136248928584802562.md](../raw/indexsy-2136248928584802562.md) — prompts for a slop audit and a test purge, with objections in replies; the author's display name advertises that they buy online businesses (X post)
+- [raw/news-ycombinator-com-item-51030851.md](../raw/news-ycombinator-com-item-51030851.md) — scope overreach, needless fallbacks, weak tests and which model writes or reviews; discusses a study by the vendor of Devin (HN thread)
+- [raw/trq212-2136923689232855137.md](../raw/trq212-2136923689232855137.md) — having the agent list the choices it made alone (X post by a vendor employee)
+- [raw/youtube-hk0wDHSJ8nA.md](../raw/youtube-hk0wDHSJ8nA.md) — JetBrains' CEO on review across harnesses (vendor; transcript)
+- [raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md](../raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md) — the title of a related post on Codex as a second reviewer; the post itself is not held (forum)
+- [raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md](../raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md) — a developer's experience of review by a different model (forum)
 
 ## Related
 
@@ -249,11 +297,14 @@ The skills install in Cursor and in Claude Code, where steps that need a Cursor-
 - [Factory Security and Governance](factory-security-and-governance.md): keeping approvals and secrets out of the bot's reach
 - [Getting Started Playbook](getting-started-playbook.md): the review bot as the one gate in Step 2
 - [Criticisms and Open Debates](criticisms-and-open-debates.md) — what automated review costs, and the satire on over-built factories
+- [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — why review skills fade while checks last
+- [Case Studies and Implementations](case-studies-and-implementations.md) — the Grok Bot team and Anthropic, whose methods this page uses
+- [Factory Reference Architecture](factory-reference-architecture.md) — where the review stage sits in the line
 
 ## Open Questions
 
 - Do proof-only reviews miss important bugs that are hard to reproduce, such as races? No source measures what the drop rule loses.
 - How often do two reviewers with different jobs find the same defect? `thermos` weights overlap, but gives no data on whether overlap predicts a real bug.
-- Does a second model from another vendor add recall on ordinary business code in late 2026? The sources give one CEO's estimate and no test.
+- Does a second model from another vendor add recall on ordinary business code in late 2026? The sources held here give opinions and no full test. Orca's CEO estimates that a council of several models got one step right about 90% of the time against 80% for one model, which is not a measure of review recall [Source: raw/youtube-cNn7L4-tmKs.md]. The CEO of JetBrains, a vendor, says that review across different harnesses finds many more serious issues, without a figure [Source: raw/youtube-hk0wDHSJ8nA.md]. A Reddit post known here only by its title reports a test on 25 pull requests: Codex added nothing to Claude Code's review, and the reverse doubled recall [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. On Hacker News, klodolph keeps Opus as a reviewer of Neon's code because it found correctness issues often enough, but gives no count. utmb748 did the same, and it found nothing important [Source: raw/news-ycombinator-com-item-51030851.md].
 - How far does Tan's approach transfer to a large older codebase with several languages? Her examples come from two desktop apps, and her fixes from the newer one.
 - Do a round cap and diff-only review lose bugs? Anthropic reports fewer rounds and gives no recall figure for the change [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].

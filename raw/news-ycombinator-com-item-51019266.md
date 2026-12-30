@@ -5,7 +5,9 @@ author: myhandleisbest
 date: 2026-12-23
 fetched: 2026-12-23
 type: forum-thread
-status: raw
+status: compiled
+compiled_to: [wiki/factory-security-and-governance.md, wiki/hpma-highly-persistent-multi-agent-models.md, wiki/human-attention-and-approval-gates.md, wiki/multi-agent-coordination-failure-modes.md]
+compiled_date: 2026-12-30
 source_method: hn_algolia_api
 points: 171
 linked_url: https://metr.org/blog/2026-12-22-anthropic-control-assessment/

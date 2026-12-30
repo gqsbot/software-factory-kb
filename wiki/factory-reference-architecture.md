@@ -43,9 +43,11 @@ sources:
   - raw/anthropic-com-research-redesigning-source-control.md
   - raw/claude-dev-blog-solving-code-review-at-anthropic.md
   - raw/bcherny-2135821781680509089.md
-source_count: 40
+  - raw/noahevans-2135839857742139567.md
+  - raw/news-ycombinator-com-item-51028083.md
+source_count: 42
 status: draft
-last_compiled: 2026-12-24
+last_compiled: 2026-12-27
 ---
 
 # Factory Reference Architecture
@@ -148,7 +150,7 @@ Factories assign one role per stage, each with defined inputs and outputs. Bueto
 
 ## Isolation
 
-Firecrawl lays out three rungs: git worktrees (files and branch only, good for 2 to 5 agents), containers (dependencies, network, processes) and cloud sandboxes (full isolation and concurrency), noting that worktrees "start empty" of `.env`, `node_modules` and free ports, which is what breaks "at agent four" [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Stripe boots pre-warmed devboxes in about 10 seconds [Source: raw/firecrawl-dev-blog-ai-software-factory.md]; Grimm "puts 2-100+ Claudes in a devbox" [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md]; piotr runs every agent in an OpenShell sandbox with declarative policies, one isolated sandbox pod per agent run [Source: raw/piotr_minkowski-2129880619702256030.md]; Kiro runs workers in Lambda MicroVMs [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. The 1,070-run author's fix for shared-state collisions was per-agent checkouts, run folders and data folders, absolute paths only, and leftovers as "the coordinator's problem" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. AgentRail goes furthest on credentials: sandboxes hold zero forge tokens or model keys, egress is deny-by-default, and "no single component handles untrusted input, holds write credentials, and mutates external state" [Source: raw/agentrail-co-software-factory.md]. See [factory-security-and-governance.md](factory-security-and-governance.md).
+Firecrawl lays out three rungs: git worktrees (files and branch only, good for 2 to 5 agents), containers (dependencies, network, processes) and cloud sandboxes (full isolation and concurrency), noting that worktrees "start empty" of `.env`, `node_modules` and free ports, which is what breaks "at agent four" [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Stripe boots pre-warmed devboxes in about 10 seconds [Source: raw/firecrawl-dev-blog-ai-software-factory.md]; Grimm "puts 2-100+ Claudes in a devbox" [Source: raw/kalzumeus-com-2026-11-25-multiagent-coding-is-the-future.md]; piotr runs every agent in an OpenShell sandbox with declarative policies, one isolated sandbox pod per agent run [Source: raw/piotr_minkowski-2129880619702256030.md]; Kiro runs workers in Lambda MicroVMs [Source: raw/kiro-dev-blog-software-factory-human-attention.md]. The 1,070-run author's fix for shared-state collisions was a separate checkout, run folder and data folder for each agent, a rule that every write or delete uses an absolute path to something that agent made itself, and leftovers as "the coordinator's problem" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. AgentRail's README, in which a pre-1.0 project describes itself, makes detailed claims on credentials: sandboxes hold zero forge tokens or upstream model keys, egress (outgoing network traffic) is deny-by-default, and "no single component handles untrusted input, holds write credentials, and mutates external state". Its red-team tests fake GitHub and the models, and the full loop has not yet been verified with a real GitHub App [Source: raw/agentrail-co-software-factory.md]. Piotr's diagram also claims no GitHub credentials in the agent sandbox and allow-listed egress [Source: raw/piotr_minkowski-2129880619702256030.md; image 2129880619702256030_0.jpg]. The rungs also differ in strength. By a Hacker News thread, an ordinary container shares the host's kernel, while a microVM (a small virtual machine) has its own [Source: raw/news-ycombinator-com-item-51028083.md]. [Factory Security and Governance](factory-security-and-governance.md) compares the options and says when the difference matters.
 
 ## Durable state
 
@@ -187,7 +189,7 @@ Iusztin's design rule cuts across the debate: keep granular commands (plan, impl
 
 Boris Cherny, who created Claude Code, moved nearly all work to the cloud about six months ago. The reasons were practical: a laptop that had to stay open, old worktrees to clean up, and crashes from too many type checks at once [Source: raw/bcherny-2135821781680509089.md]. Anthropic sells the cloud service, and Cherny notes that many colleagues still prefer the command line [Source: raw/bcherny-2135821781680509089.md].
 
-Orca offers four choices for where work runs: the desktop, a host over SSH, an always-on server, or a fresh cloud machine per workspace [Source: raw/orca-dev-docs-ways-to-run.md]. Its CEO links several machines and has a bot send work to the least busy one [Source: raw/youtube-cNn7L4-tmKs.md]. The Orca pages held here describe naming a machine or matching one that has the project ready, not placement by free memory. They also warn that without a memory cap "one runaway job can push the whole server into the kernel's out-of-memory killer" [Source: raw/orca-dev-docs-remote-servers.md]. See [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md).
+Orca offers four choices for where work runs: the desktop, a host over SSH, an always-on server, or a fresh cloud machine per workspace [Source: raw/orca-dev-docs-ways-to-run.md]. Its CEO links several machines and has a bot send work to the least busy one [Source: raw/youtube-cNn7L4-tmKs.md]. The Orca pages held here describe naming a machine or matching one that has the project ready, not placement by free memory. They also warn that without a memory cap "one runaway job can push the whole server into the kernel's out-of-memory killer" [Source: raw/orca-dev-docs-remote-servers.md]. Noah Evans built that kind of placement for four machines of their own. The app checks which one has the repository, the right operating system and free memory, processor time and disk space, and also which account has usage left [Source: raw/noahevans-2135839857742139567.md]. See [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md).
 
 ## Components mapped to implementations
 
@@ -256,6 +258,8 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md) — Anthropic's in-house source control and its view of merge queues (vendor)
 - [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — the Claude Code team's merge queue and staged release (vendor)
 - [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md) — Boris Cherny's reasons for working in the cloud (vendor employee)
+- [raw/news-ycombinator-com-item-51028083.md](../raw/news-ycombinator-com-item-51028083.md) — how containers and microVMs differ; several commenters promote their own sandbox tools (HN thread)
+- [raw/noahevans-2135839857742139567.md](../raw/noahevans-2135839857742139567.md) — placing agent jobs by free resources and account limits (X post)
 
 ## Related
 
@@ -271,6 +275,7 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — how to prepare the codebase, tests and preview environments the line depends on
 - [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — the review stage in detail
 - [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — the same components in one shipping product
+- [Human Attention and Approval Gates](human-attention-and-approval-gates.md) — what should reach the approval inbox, and how to keep each decision cheap
 
 ## Open Questions
 

@@ -42,9 +42,13 @@ sources:
   - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
   - raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md
   - raw/bcherny-2135821781680509089.md
-source_count: 39
+  - raw/ClaudeDevs-2135437432845750523.md
+  - raw/news-ycombinator-com-item-51019266.md
+  - raw/noahevans-2135839857742139567.md
+  - raw/trq212-2136923689232855137.md
+source_count: 43
 status: draft
-last_compiled: 2026-12-24
+last_compiled: 2026-12-27
 ---
 
 # Human Attention and Approval Gates
@@ -57,6 +61,28 @@ The Kiro team writes that after a year its agents "got faster at writing code th
 
 The data points agree. On dotnet/runtime, agents opened 878 pull requests (PRs) in ten months and two reviewers wrote 36% of all feedback on them; at Faire, PR volume rose while the number of human reviewers stayed flat [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Sonar's sponsored piece cites a National Bureau of Economic Research (NBER) study where lines of code rose 2,450% after agent adoption while releases rose 30%, and Wharton research where people followed AI advice 80% of the time even when it was wrong, so "Human review alone can't be the safety net" [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md]. Steve Yegge, running his Gas Town factory, says "humans are the bottleneck" and "the more agents I deploy, the more humans I need" [Source: raw/youtube-SRhXgeNluIk.md]. Even the Situational Awareness investor letter, forecasting agent swarms in AI research, asks how far Amdahl's law applies once remaining human tasks such as "research taste" become the bottleneck (the fund's framing) [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. In Dan Shapiro's levels, the stage before full delegation is the developer as "full-time code reviewer" [Source: raw/simonwillison-net-2026-jan-28-the-five-levels.md].
 
+Open source maintainers meet the same limit when the findings come from outside. Anthropic (a vendor, about its own free service) says that in two months the maintainers of nearly 600 projects patched over 21,000 issues that its OSS Scanner reported, "including more than 4,000 we rated high or critical" [Source: raw/ClaudeDevs-2135437432845750523.md]. The write-up behind the post is not in this KB, so the next figures come from replies that quote it. Several give 85,077 reports, with 25% patched overall and 36% patched among those rated high or critical. One gives 105,000 reports and about 20% patched. Of the Claude patches that maintainers merged, 17% went in as they were, 49% with light edits, and 34% after a rewrite [Source: raw/ClaudeDevs-2135437432845750523.md]. Reviewing is not the only delay. Rainer Gerhards, who works on rsyslog, says that the project can usually ship a fix within hours, but that the disclosure process "takes commonly 4 to 20 days". After feedback from maintainers, the scanner lets them set a minimum severity for reports [Source: raw/ClaudeDevs-2135437432845750523.md].
+
+Your own agents can fill the queue too. Noah Evans told coding agents to file issues for anything they noticed while learning a codebase, and ended up with 492. "I don't have the bandwidth to review all of them, and without a review, my apps quickly become not mine anymore." Evans had Opus 5.6 build a web app in which a model sorts each issue by who has to act. A screenshot shows the result [Source: raw/noahevans-2135839857742139567.md; image 2135839857742139567_0.jpg]:
+
+| The app's label | Issues |
+|---|---|
+| Agent can finish it | 258 |
+| Agent, then you check | 121 |
+| Needs your answer first | 72 |
+| Only you can do it | 41 |
+
+[Source: raw/noahevans-2135839857742139567.md; image 2135839857742139567_0.jpg]
+
+The app also advises whether to do each issue at all: 126 do, 267 maybe, 99 skip [Source: raw/noahevans-2135839857742139567.md; image 2135839857742139567_0.jpg]. Nothing starts until Evans approves it [Source: raw/noahevans-2135839857742139567.md]. The setup and its results are in [Case Studies](case-studies-and-implementations.md).
+
+**Compiler analysis.** Both sets of labels add up to 492. By the model's own sorting, about 52% need no person after approval, and the other 48% need Evans at some point. The post does not compare the labels with what happened later [Source: raw/noahevans-2135839857742139567.md; image 2135839857742139567_0.jpg].
+
+Replies point to two weak spots [Source: raw/noahevans-2135839857742139567.md]:
+
+- **Easy is not the same as safe to delegate.** The app scores how hard an issue is. Roy asks whether making the Enter key send a message, a tiny change, would land under "Agent can finish it", and would hate to approve that one in a batch. Two Moons Studio says that a missing accessibility label is easy for an agent, but judging whether a screen reader user can follow the flow usually takes a person.
+- **The queue can move.** thisguymartin expects trouble at the merge, when two changes touch the same files: "otherwise you trade a triage queue for a conflict queue". Matt Galea would let agents file only bugs that they can reproduce.
+
 ## Why approval became a queue
 
 Joud Awad's walkthrough (sponsored by Qodo) traces a ticket through tracker, coding agent, CI and review bot in minutes, then a wait for a person to approve and another to merge: "the stage that waits for a person sets the pace" [Source: raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md]. He separates two problems. Small PRs wait, so a one-line fix costs "two context switches and a wait." Large agent work arrives in pieces (a late-fee feature split into five PRs across two repositories), so the reviewer first has to find and order them, "review time that produces no review" [Source: raw/dev-to-thejoud1997-approval-is-still-a-manual-queue-in-the-software-factory-3oi3.md].
@@ -66,6 +92,8 @@ His design for safe auto-approval has six parts: a review signal with severity a
 Approval can also decay into ritual. Karthik Hariharan set up a factory so that every production pull request needed manual approval; six months later, "this feels like LARPing": "I never open Linear to look at their tickets, I never look at any of the code before approving it" [Source: raw/hkarthik-2133617899084685604.md]. The side project is in closed beta and leans on end-to-end tests, usage metrics and a main agent that tests changes by hand. One reply advises: "Let bots approve low-risk changes behind strong checks, keep the merge call human, and actually read diffs touching prod data or auth". Another says what protects production is "the deploy refusing to go live when health checks fail, plus a one-command rollback" [Source: raw/hkarthik-2133617899084685604.md].
 
 Anthropic measured the same effect for command prompts. In a study of 1,053 paid testers, one prompt per session was swapped for a clearly dangerous command: "Only about 14% of people caught it. Auto mode blocked 89% of those same commands". The numbers come from the vendor of auto mode, and the commands were planted, so they do not say how often such commands come up [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
+
+People can also miss what a monitor does show them. METR put 861 realistic agent sessions into Anthropic's production monitoring, each showing an agent that tries to start an unmonitored one. The asynchronous monitoring, which looks at actions after the fact, showed 2% of them to human reviewers, who escalated none and flagged none as particularly suspicious, according to quotes from the report on Hacker News [Source: raw/news-ycombinator-com-item-51019266.md]. [Factory Security and Governance](factory-security-and-governance.md) covers the test and its limits.
 
 ## Spend attention by risk: blast radius and one-way doors
 
@@ -117,6 +145,23 @@ Other ways to shrink a decision: review a plan before code exists, so a long cod
 Orca's team (a vendor describing itself) attacks the cost of a decision from two sides. Scheduled patrols mean that nobody has to remember whom to chase, and bots pass problems straight to the bot that owns them, so a person only gives the final approval [Source: raw/youtube-cNn7L4-tmKs.md]. The CEO also refuses proposals with a single option. Each must show several, name the choice and give the reason, and her design bot has to put three or four options side by side, including the current state [Source: raw/youtube-cNn7L4-tmKs.md] [Source: raw/cyiao11-2134271103052698104.md]. The limits show too: 134 items were waiting for her during the stream [Source: raw/youtube-cNn7L4-tmKs.md], and a user of the product finds two or three agents comfortable and says that with too many open, the results become impossible to keep up with [Source: raw/sunyuzheng-2134418570889351257.md].
 
 The form of the evidence matters too. Thariq Shihipar of the Claude Code team says "I tend to not actually read more than a 100-line Markdown file" and asks for an HTML page instead, for example the diff with margin notes colored by severity [Source: raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md]. Boris Cherny often attaches interactive explainers to code reviews [Source: raw/bcherny-2135821781680509089.md]. These are personal preferences, not test results. A commenter on Cherny's thread describes the problem that they address: too much AI output to read, "so I end up rubber-stamping it" [Source: raw/bcherny-2135821781680509089.md].
+
+### Ask for the decisions you did not make
+
+A request never covers everything, and an agent fills the gaps without saying so. Thariq Shihipar, whose employer makes Claude Code, asks the agent to keep a list while it works. The list holds the taste and design choices that the request did not cover, each with the options the agent considered, and it arrives at the end [Source: raw/trq212-2136923689232855137.md]. The post was widely shared but reports no results.
+
+Replies show what such a list can catch. One person asked for blogs to be added to a feed reader, and the agent capped each blog at 12 posts: "i didn’t even know we were picking a number". Another found only by testing three times that the agent had chosen "new note wins" for conflicts during an import [Source: raw/trq212-2136923689232855137.md].
+
+The replies also say when to ask, and what to do with the answers. All are opinions or the commenters' own practice [Source: raw/trq212-2136923689232855137.md]:
+
+- **Ask first when undoing is expensive.** Ben would have the agent raise choices such as the data model before it builds, and leave small ones, such as a font, for the final list. Chris Duff's nightly planning agent goes with its own pick and stops only for "sends, payments and permissions".
+- **Ask what is hidden.** Henry Han would ask what the agent decided that a screenshot cannot show. Abir Das would ask which choices it is least sure about.
+- **Put the list where the review happens.** PangiumLabs finds it useful only when pinned beside the change, "otherwise it is a paragraph nobody re-reads".
+- **Keep the answers.** Julian Cabezas Triana would save approved choices in a project brief. Anton would record rejected ones, so that they do not come back the next week.
+
+Not everyone likes the idea. Answering an earlier comment by Antonio Viggiano that is not in the saved thread, Thariq says that it is hard to do this on every prompt, and that it is "opinionated enough that it's not clear everyone wants this". Viggiano replies that it feels like "a product failure" when users must learn such prompts, and no further answer is recorded. Yugander warns that with many such prompts, the agent starts to forget them [Source: raw/trq212-2136923689232855137.md].
+
+**Compiler analysis.** This is the one-way door rule from [the section on risk](#spend-attention-by-risk-blast-radius-and-one-way-doors), applied inside a single task. The list depends on the agent noticing that it made a choice, so it does not replace testing [Source: raw/trq212-2136923689232855137.md].
 
 ## Chief-of-staff approver agents
 
@@ -183,6 +228,10 @@ A Harvard study of 655 firms, as cited by Anthropic, found that coding agents ra
 - [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — comparing an observe-mode policy with what reviewers did (vendor)
 - [raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md](../raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md) — one Anthropic engineer on HTML pages for reviews and specs (opinion)
 - [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md) — Boris Cherny's thread on daily use, with replies (vendor employee)
+- [raw/ClaudeDevs-2135437432845750523.md](../raw/ClaudeDevs-2135437432845750523.md) — two months of OSS Scanner findings and how many maintainers patched, with figures from the write-up quoted in replies (vendor X post promoting its free service)
+- [raw/news-ycombinator-com-item-51019266.md](../raw/news-ycombinator-com-item-51019266.md) — human reviewers in METR's test of Anthropic's monitoring (HN thread quoting the report)
+- [raw/noahevans-2135839857742139567.md](../raw/noahevans-2135839857742139567.md) — 492 agent-filed issues sorted by who has to act, with replies (X post and screenshot)
+- [raw/trq212-2136923689232855137.md](../raw/trq212-2136923689232855137.md) — having the agent list the choices it made alone, with replies on when to ask first (X post by a vendor employee)
 
 ## Related
 
@@ -196,6 +245,10 @@ A Harvard study of 655 firms, as cited by Anthropic, found that coding agents ra
 - [HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md) — the Chief of Staff manager agent in the HPMA vision
 - [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) — which findings deserve a person's time
 - [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md) — patrols, bot-to-bot handoffs and an overflowing inbox
+- [The Outer Loop: Improving the Factory](outer-loop-improving-the-factory.md) — human attention as something the factory measures and improves
+- [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md) — why the human queue is the last coordination bottleneck
+- [Case Studies and Implementations](case-studies-and-implementations.md) — the triage app, Kiro and Anthropic in detail
+- [Agent Readiness: Preparing the Codebase](agent-readiness-preparing-the-codebase.md) — decision logs that keep answered questions closed
 
 ## Open Questions
 
@@ -203,5 +256,7 @@ A Harvard study of 655 firms, as cited by Anthropic, found that coding agents ra
 - The Sonar (NBER, Wharton) and Stack Overflow survey figures reach this KB secondhand through sponsored or opinion pieces; the primary studies are not in raw/.
 - Does a chief-of-staff approver agent reduce risk or just move the rubber stamp? The one public account is a forum post with no error rate beyond "once or twice a week".
 - Plan review vs tested-code review: which gives more assurance per minute of attention? Sources disagree and none measured it.
+- How well can a model tell which issues need a person? Noah Evans's app sorts 492 of them, but nobody has reported how often the label was wrong, and two replies ask how it decides [Source: raw/noahevans-2135839857742139567.md].
 - Is the mental-load problem transitional (better question queues, WIP limits) or inherent in a job made of only hard decisions?
 - How many of Anthropic's bad changes were repaired by fix-forward rather than reverted? Its revert rate leaves them out.
+- How much of a maintainer's time does one machine-found fix take? A reply to Anthropic's OSS Scanner post asks for hands-on review time per merged fix, and no answer is recorded [Source: raw/ClaudeDevs-2135437432845750523.md].

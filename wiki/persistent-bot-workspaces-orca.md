@@ -32,7 +32,7 @@ sources:
   - raw/bcherny-2135821781680509089.md
 source_count: 27
 status: draft
-last_compiled: 2026-12-24
+last_compiled: 2026-12-27
 ---
 
 # Persistent Bot Workspaces: Orca and What to Copy
@@ -236,6 +236,7 @@ Orca's license allows reuse of its code [Source: raw/stablyai-orca.md]. The `llm
 ## Related
 
 - [HPMA Runtime Design](hpma-runtime-design.md): the general requirements that this product meets in part
+- [HPMA: Highly Persistent Multi-Agent Models](hpma-highly-persistent-multi-agent-models.md) — the wider idea of persistent agent teams
 - [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md): the checking that Orca leaves to its users
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md): making each waiting item quick to decide
 - [Factory Reference Architecture](factory-reference-architecture.md): the same parts in a general factory
@@ -244,6 +245,7 @@ Orca's license allows reuse of its code [Source: raw/stablyai-orca.md]. The `llm
 - [Case Studies and Implementations](case-studies-and-implementations.md): Orca's team beside other factories
 - [Criticisms and Open Debates](criticisms-and-open-debates.md): the argument about many agents, and the parody of over-built factories
 - [Getting Started Playbook](getting-started-playbook.md): why persistence is Step 7 and not Step 1
+- [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) — why newer models shrank Orca's council
 
 ## Open Questions
 

@@ -248,3 +248,4 @@ Append-only log of all operations.
 - **2026-12-29T17:00:39.569Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/kuanyu/status/2137904469585400292 → raw/kuanyu-2137904469585400292.md (10 replies)
 - **2026-12-29T17:00:52.229Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=51080911 → raw/news-ycombinator-com-item-51080911.md
 - **2026-12-29T17:00:52.231Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-30T01:25:14.327Z** — Weekly compile: 24 sources. 0 new articles, 16 updated. 15 health issues (0 errors).

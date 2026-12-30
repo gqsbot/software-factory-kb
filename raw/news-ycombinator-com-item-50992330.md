@@ -5,7 +5,9 @@ author: acossta
 date: 2026-12-21
 fetched: 2026-12-23
 type: forum-thread
-status: raw
+status: compiled
+compiled_to: [wiki/factory-security-and-governance.md, wiki/getting-started-playbook.md]
+compiled_date: 2026-12-30
 source_method: hn_algolia_api
 points: 333
 linked_url: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/

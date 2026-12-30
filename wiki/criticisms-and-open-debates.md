@@ -50,9 +50,10 @@ sources:
   - raw/sunyuzheng-2134418570889351257.md
   - raw/anthropic-com-research-redesigning-source-control.md
   - raw/claude-dev-blog-solving-code-review-at-anthropic.md
-source_count: 47
+  - raw/JiachengSang-2135593889017057714.md
+source_count: 48
 status: draft
-last_compiled: 2026-12-24
+last_compiled: 2026-12-27
 ---
 
 # Criticisms and Open Debates
@@ -85,9 +86,13 @@ Some of the replies separate the label from the parts underneath, and they name 
 
 See [entropy-model-churn-and-the-bitter-lesson.md](entropy-model-churn-and-the-bitter-lesson.md) for the bitter-lesson argument in full.
 
-Two December reports put evidence behind the skeptics. Paul Iusztin ran 90 trials of Claude Code (Opus 5.5) and found that "a bare setup scored 95%, while a full-blown software factory scored 90%, at triple the price and agent coding time", although "deep down I wanted the software factory to win" [Source: raw/pauliusztin_-2133497938533884308.md]. The limits matter: each combination ran three times, the work was one benchmark application, the factory was one published skill set, and the details sit in a longer piece that is not in this KB. And ttul, building a factory inside a SaaS company, suspects it is "currently slower" than one person steering Claude Code by hand [Source: raw/news-ycombinator-com-item-50903585.md].
+Two December reports lend the skeptics some support: one is a small benchmark, the other a builder's impression. Paul Iusztin ran 90 trials of Claude Code (Opus 5.5) and reports that "a bare setup scored 95%, while a full-blown software factory scored 90%, at triple the price and agent coding time", although "deep down I wanted the software factory to win". The title and a later paragraph say instead that the factory doubled the cost, and the post does not reconcile the two figures [Source: raw/pauliusztin_-2133497938533884308.md]. The limits matter: most of the 90 trials did not test the factory, each combination ran three times, the work was one benchmark application, the factory was one published skill set, and the details sit in a longer piece that is not in this KB [Source: raw/pauliusztin_-2133497938533884308.md]. And ttul, building a factory inside a SaaS company, suspects, without giving measurements, that it is "currently slower" at creating pull requests than one person steering Claude Code by hand. ttul also says that it is "trending in the right direction" and worth the effort [Source: raw/news-ycombinator-com-item-50903585.md].
+
+**Compiler analysis.** By this wiki's count, only about 6 of Iusztin's 90 trials are left over for the factory, and the article does not give the number [Source: raw/pauliusztin_-2133497938533884308.md]. The arithmetic is in [Agent Readiness](agent-readiness-preparing-the-codebase.md).
 
 > CONTRADICTION: Iusztin's text says the factory cost "triple the price", while the title says "A Software Factory Doubled My Claude Code Bill" [Source: raw/pauliusztin_-2133497938533884308.md]. Check the full piece before quoting a ratio.
+
+A wider benchmark study supports part of the "harness work" view. On 20 benchmarks outside coding, purpose-built agents significantly beat a general coding agent, Codex, on only 3 when each pair used the same backbone (main) model. One of the winning specialists also handed work to a smaller model. Codex was significantly better on 5, and the other 12 showed no significant difference. But in two sets of cases that Codex had missed, adding specialized tools or data (in one set) or workflow steps (in the other) recovered more than running Codex again did [Source: raw/JiachengSang-2135593889017057714.md]. The figures are in [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md).
 
 ## Is "software factory" even a thing?
 
@@ -131,7 +136,7 @@ Orca, an app for running many agents, restarted this argument in December. Its C
 
 ## Hype versus evidence
 
-The most-cited HPMA (highly persistent multi-agent) numbers come from the Situational Awareness letter, an investor letter from a fund that holds AI positions; its lab usage figures are the fund's estimates [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. Checks on that and adjacent claims:
+The most-cited HPMA (highly persistent multi-agent) numbers come from the Situational Awareness letter, an investor letter from a fund that holds AI positions; its spend figures are largely the fund's own estimates, while it attributes the agent-hours, merged-code and OpenAI agent-workday figures to the labs' disclosures [Source: raw/gwern-net-doc-ai-scaling-economics-2026-11-24-leopoldaschenbrenner-sit.md]. Checks on that and adjacent claims:
 
 | Claim | Check | Source |
 |---|---|---|
@@ -187,7 +192,7 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md](../raw/reddit-com-r-ai-agents-comments-1ykukgc-how-do-you-stop-a-promptinjecte.md): measured guard-layer results.
 - [raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md](../raw/last30days-hpma-highly-persistent-multi-agent-models-2026-12-15.md): FourWeekMBA claim check (search snippet).
 - [raw/poteto-2130046873268334977.md](../raw/poteto-2130046873268334977.md): Lauren Tan's "weasel word" post (X post)
-- [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md): 90 trials: bare setup against skills, docs and a factory (X article)
+- [raw/pauliusztin_-2133497938533884308.md](../raw/pauliusztin_-2133497938533884308.md): a 90-run benchmark on one app; by this wiki's count, only about 30 runs compared a bare setup with skills, docs and a factory, and the rest compared two stacks on the bare setup (X article)
 - [raw/news-ycombinator-com-item-50903585.md](../raw/news-ycombinator-com-item-50903585.md): HN thread on loop engineering: critics, testing practice and a factory builder's account
 - [raw/claude-dev-blog-our-prs-doubled-every-45-days.md](../raw/claude-dev-blog-our-prs-doubled-every-45-days.md): how Anthropic decides which PRs skip human review, with revert rates (vendor)
 - [raw/hkarthik-2133617899084685604.md](../raw/hkarthik-2133617899084685604.md): builder who approves production PRs without reading them (X post)
@@ -213,6 +218,7 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [raw/sunyuzheng-2134418570889351257.md](../raw/sunyuzheng-2134418570889351257.md) — livestream host's summary and critical replies (discloses an investment)
 - [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md) — where adversarial review went wrong at Anthropic (vendor)
 - [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — a review loop that ran more than fifty rounds (vendor)
+- [raw/JiachengSang-2135593889017057714.md](../raw/JiachengSang-2135593889017057714.md) — purpose-built agents against a general coding agent (thread by one of the paper's authors)
 
 ## Related
 

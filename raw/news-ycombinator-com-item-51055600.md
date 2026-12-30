@@ -5,7 +5,9 @@ author: hkpatel
 date: 2026-12-26
 fetched: 2026-12-26
 type: forum-thread
-status: raw
+status: compiled
+compiled_to: [wiki/entropy-model-churn-and-the-bitter-lesson.md, wiki/factory-security-and-governance.md]
+compiled_date: 2026-12-30
 source_method: hn_algolia_api
 points: 110
 linked_url: https://ytimesy.com/blog/bash-only
