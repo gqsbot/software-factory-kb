@@ -1528,5 +1528,54 @@
     ],
     "fetched_at": "2026-12-30T17:00:35.381Z",
     "replies_fetched": 1
+  },
+  "https://x.com/addyosmani/status/2138534760326774900": {
+    "status": "fetched",
+    "file": "raw/addyosmani-2138534760326774900.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/BHolmesDev/status/2138010573598032078"
+    ],
+    "fetched_at": "2026-12-31T17:00:29.532Z",
+    "replies_fetched": 102
+  },
+  "https://x.com/BHolmesDev/status/2138414486814089223": {
+    "status": "fetched",
+    "file": "raw/BHolmesDev-2138414486814089223.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-31T17:00:30.463Z",
+    "replies_fetched": 62
+  },
+  "https://x.com/difflet/status/2138650257999429910": {
+    "status": "fetched",
+    "file": "raw/difflet-2138650257999429910.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-31T17:00:31.901Z",
+    "replies_fetched": 16
+  },
+  "https://x.com/mamad_dev/status/2138642103106445705": {
+    "status": "fetched",
+    "file": "raw/mamad_dev-2138642103106445705.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://mamad.dev/en/blog/coding-agent-context-before-prompt"
+    ],
+    "fetched_at": "2026-12-31T17:00:32.758Z",
+    "replies_fetched": 43
+  },
+  "https://x.com/reercetin/status/2138417352601469018": {
+    "status": "fetched",
+    "file": "raw/reercetin-2138417352601469018.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-31T17:00:33.582Z",
+    "replies_fetched": 22
   }
 }

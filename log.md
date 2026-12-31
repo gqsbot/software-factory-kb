@@ -256,3 +256,9 @@ Append-only log of all operations.
 - **2026-12-30T17:00:34.653Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/marekknc/status/2137866596022431882 → raw/marekknc-2137866596022431882.md (4 replies)
 - **2026-12-30T17:00:35.381Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/jvcktebvy/status/2137942917784191117 → raw/jvcktebvy-2137942917784191117.md (1 replies)
 - **2026-12-30T17:00:35.384Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-31T17:00:29.532Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/addyosmani/status/2138534760326774900 → raw/addyosmani-2138534760326774900.md (102 replies)
+- **2026-12-31T17:00:30.463Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/BHolmesDev/status/2138414486814089223 → raw/BHolmesDev-2138414486814089223.md (62 replies)
+- **2026-12-31T17:00:31.901Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/difflet/status/2138650257999429910 → raw/difflet-2138650257999429910.md (16 replies)
+- **2026-12-31T17:00:32.758Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/mamad_dev/status/2138642103106445705 → raw/mamad_dev-2138642103106445705.md (43 replies)
+- **2026-12-31T17:00:33.583Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/reercetin/status/2138417352601469018 → raw/reercetin-2138417352601469018.md (22 replies)
+- **2026-12-31T17:00:33.584Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
